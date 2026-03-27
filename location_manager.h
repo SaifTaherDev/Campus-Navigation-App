@@ -1,14 +1,14 @@
 #ifndef LOCATION_MANAGER_H
 #define LOCATION_MANAGER_H
 
-#include "Vector.h"   // include your custom vector
+#include "Vector.h"   
 #include <string>
 
 using namespace std;
 
 class LocationManager {
 private:
-    Vector<string> locations; // use your custom Vector
+    Vector<string> locations; 
 
 public:
     int addLocation(const string& name);

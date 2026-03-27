@@ -1,31 +1,35 @@
 #include "location_manager.h"
 
+// add loc & return its id
 int LocationManager::addLocation(const string& name) {
-    for (int i = 0; i < locations.getSize(); i++) {
-        if (locations[i] == name) {
-            return i; 
-        }
+    for (int i = 0; i < locations.getSize(); i++) { // loop through existing locations
+        if (locations[i] == name) { // check if location already exists 
+            return i; // if exist return id
+        } 
     }
-    locations.push_back(name); 
-    return locations.getSize() - 1; 
-}
+    locations.push_back(name);  // add new loc to vec
+    return locations.getSize() - 1; // return id of new loc added 
+} 
 
+// check if loc exists 
 bool LocationManager::hasLocation(const string& name) const {
-    for (int i = 0; i < locations.getSize(); i++) {
-        if (locations[i] == name) {
-            return true;
+    for (int i = 0; i < locations.getSize(); i++) { // loop through all locs 
+        if (locations[i] == name) { // compare every loc with its given name
+            return true; // if found return true
         }
     }
-    return false;
+    return false; // loc not found
 }
 
+// get loc name by id
 string LocationManager::getLocationName(int id) const {
-    if (id < 0 || id >= locations.getSize()) {
+    if (id < 0 || id >= locations.getSize()) { //check if ID is invalid
         return "Invalid ID";
     }
-    return locations[id];
+    return locations[id]; //  // return the location name at the given ID
 }
 
+
 int LocationManager::size() const {
-    return locations.getSize();
+    return locations.getSize(); // return size of vec
 }
