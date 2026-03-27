@@ -1,16 +1,12 @@
 #include <iostream>
 #include "Vector.h"
 #include "LevDist.h"
-#include "location_manager.h"
+#include "LocationManager.h"
 
 using namespace std;
 
 int main()
 {
-    string s1("xxxxxyyt"), s2("yyyyyz");
-
-    cout << levDist(s1, s2);
-
     // testing location manager function
     LocationManager lm;
 

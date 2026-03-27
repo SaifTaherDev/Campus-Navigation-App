@@ -9,6 +9,7 @@
                 "-g",
                 "${file}",
                 "${fileDirname}\\LevDist.cpp",
+                "${fileDirname}\\LocationManager.cpp",
                 "-o",
                 "${fileDirname}\\${fileBasenameNoExtension}.exe"
             ],

@@ -1,4 +1,4 @@
-#include "location_manager.h"
+#include "LocationManager.h"
 
 // add loc & return its id
 int LocationManager::addLocation(const string& name) {
