@@ -1,7 +1,7 @@
 #include "LocationManager.h"
 
 // add loc & return its id
-int LocationManager::addLocation(const string& name) {
+int LocationManager::addLocation(const std::string& name) {
     for (int i = 0; i < locations.getSize(); i++) { // loop through existing locations
         if (locations[i] == name) { // check if location already exists 
             return i; // if exist return id
@@ -12,7 +12,7 @@ int LocationManager::addLocation(const string& name) {
 } 
 
 // check if loc exists 
-bool LocationManager::hasLocation(const string& name) const {
+bool LocationManager::hasLocation(const std::string& name) const {
     for (int i = 0; i < locations.getSize(); i++) { // loop through all locs 
         if (locations[i] == name) { // compare every loc with its given name
             return true; // if found return true
@@ -22,7 +22,7 @@ bool LocationManager::hasLocation(const string& name) const {
 }
 
 // get loc name by id
-string LocationManager::getLocationName(int id) const {
+std::string LocationManager::getLocationName(int id) const {
     if (id < 0 || id >= locations.getSize()) { //check if ID is invalid
         return "Invalid ID";
     }

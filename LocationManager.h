@@ -4,16 +4,14 @@
 #include "Vector.h"   
 #include <string>
 
-using namespace std;
-
 class LocationManager {
 private:
-    Vector<string> locations; 
+    Vector<std::string> locations; 
 
 public:
-    int addLocation(const string& name);
-    bool hasLocation(const string& name) const;
-    string getLocationName(int id) const;
+    int addLocation(const std::string& name);
+    bool hasLocation(const std::string& name) const;
+    std::string getLocationName(int id) const;
     int size() const;
 };
 
