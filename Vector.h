@@ -1,3 +1,6 @@
+#ifndef VECTOR_H
+#define VECTOR_H
+
 template <typename T>
 class Vector {
     private:
@@ -12,7 +15,7 @@ class Vector {
 
             T* newData = new T[newCapacity];
 
-            // copying the existing elements into new array
+            // Copying the existing elements into new array
             for (int i = 0; i < size; i++){
                 newData[i] = data[i];
             }
@@ -24,14 +27,14 @@ class Vector {
         }
     
     public:
-        // Default Constructr
+        // Default Constructor
         Vector(){
             
-            //empty vector
+            // Empty vector
             size = 0;
             capacity = 2;
 
-            //allocating the initial memory
+            // Allocating the initial memory
             data = new T[capacity];
         }
 
@@ -42,7 +45,7 @@ class Vector {
             capacity = (initialSize > 0) ? initialSize : 2;
             data = new T[capacity];
 
-            //initializing the elements with default values
+            // Initializing the elements with default values
             for (int i = 0; i < size; i++){
                 data[i] = T();
             }
@@ -63,13 +66,20 @@ class Vector {
             size = other.size;
             capacity = other.capacity;
             data = new T[capacity];
-            // copying the elements from the other vector
+            // Copying the elements from the other vector
             for (int i = 0; i < size; i++){
                 data[i] = other.data[i];
             }
         }
 
-        // Assignment Operator
+        
+        // Destructor
+        ~Vector(){
+            delete[] data;
+            // rest is automatically destroyed
+        }
+
+        // Assignment operator
         Vector<T>& operator=(const Vector<T>& other){
             if (this != &other){ // so we don't self-assign
                 delete[] data;
@@ -88,10 +98,14 @@ class Vector {
             return *this; // *this is the current obj
         }
 
-        // Destructor
-        ~Vector(){
-            delete[] data;
-            // rest is automatically destroyed
+        // Equality operator
+        bool operator==(const Vector<T>& other) const{
+            if (this->size != other.getSize()) return false;
+
+            for (int i = 0; i < this->size; i++)
+                if ((*this)[i] != other[i]) return false;
+
+            return true;
         }
 
         void push_back(const T& value){
@@ -108,7 +122,7 @@ class Vector {
         }
 
         void pop_back(){
-            // removing last element if it exists
+            // Removing last element if it exists
             if (size > 0){
                 size--;
             }
@@ -120,9 +134,10 @@ class Vector {
             return data[index];
         }
 
-        const T& operator[](int index) const { // to return const ref.
+        const T& operator[](int index) const { // To return const ref.
             return data[index];
         }
+        
 
         int getSize() const {
             return size;
@@ -132,13 +147,13 @@ class Vector {
             return capacity;
         }
 
-        bool empty() const { // checks if vector is empty
+        bool empty() const { // Checks if vector is empty
             return size == 0;
         }
 
-        void clear(){ // removes all elements from the vector
+        void clear(){ // Removes all elements from the vector
             size = 0;
         }
-
-
 };
+
+#endif
