@@ -75,7 +75,6 @@ bool AdjacencyList::hasEdge(int from, int to) const {
 
 Vector<Edge> AdjacencyList::getNeighbors(int from) const {
     
-    // Returning an empty vector if 'from' is out of bounds
     if (from < 0 || from >= adj.getSize()) {
         throw std::out_of_range("'from' node ID is out of bounds");
     }
