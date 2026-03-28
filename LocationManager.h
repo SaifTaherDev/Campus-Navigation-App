@@ -9,13 +9,14 @@ private:
     Vector<std::string> locations;
 
 public:
-    LocationManager();
-    LocationManager(Vector<std::string> locations);
-    LocationManager(int n);
-    ~LocationManager();
+    // Removed the extra constructos because locations should
+    // only be added through CampusGraph::addLocation, so we can
+    // keep control over how IDs are assigned and how the HashMap stays in sync.
 
     int addLocation(const std::string& name);
-    int hasLocation(const std::string& name) const;
+
+    // hasLocation was also removed as it does lookup.
+    // Lookup should only be done with HashMap so moved to CampusGraph.
     std::string getLocationName(int id) const;
     int size() const;
 };
