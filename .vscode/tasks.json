@@ -10,6 +10,8 @@
                 "${file}",
                 "${fileDirname}\\LevDist.cpp",
                 "${fileDirname}\\LocationManager.cpp",
+                "${fileDirname}\\AdjacencyList.cpp",
+                "${fileDirname}\\Queue.cpp",
                 "-o",
                 "${fileDirname}\\${fileBasenameNoExtension}.exe"
             ],
