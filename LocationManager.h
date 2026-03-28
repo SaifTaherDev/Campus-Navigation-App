@@ -9,7 +9,7 @@ private:
     Vector<std::string> locations;
 
 public:
-    // Removed the extra constructos because locations should
+    // Removed the extra constructors because locations should
     // only be added through CampusGraph::addLocation, so we can
     // keep control over how IDs are assigned and how the HashMap stays in sync.
 

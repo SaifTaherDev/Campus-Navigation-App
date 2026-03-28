@@ -2,9 +2,9 @@
 #include "Vector.h"
 #include "LevDist.h"
 #include "LocationManager.h"
-#include "HashMap.h"
 #include "AdjacencyList.h"
 #include "Queue.h"
+#include "CampusGraph.h"
 
 void test_lev()
 {
@@ -121,26 +121,80 @@ void test_queue() {
     q.print();
 }
 
+// Test shortest path via this graph:
+// https://drive.google.com/file/d/1wvpOML2-_EfDISo6HGbxv1vUTO-hix4Q/view?usp=sharing
+void test_shortestPath()
+{
+    CampusGraph myCampus;
+
+    for (const auto &s: {"A", "B", "C", "D", "E"})
+        myCampus.addLocation(s);
+
+    myCampus.addEdge("A", "C");
+
+    for (const auto &s: {"B", "D", "E"})
+        myCampus.addEdge("C", s);
+
+    for (const auto &s: {"B", "E"})
+        myCampus.addEdge("D", s);
+
+    
+    std::string pairs[4][2] = {{"A", "C"}, {"A", "D"}, {"A", "E"}, {"B", "E"} };
+    Vector<Vector<std::string>> paths;
+
+    // Paths should be, in order: A → C, C → A, A → C → D, D → C → A,
+    // A → C → E, E → C → A, (B → D → E OR B → C → E), (E → D → B OR E → C → B)
+    for (const auto &p: pairs)
+    {
+        paths.push_back(myCampus.findShortestPath(p[0], p[1]));
+        paths.push_back(myCampus.findShortestPath(p[1], p[0]));
+    }
+
+    for (int i = 0; i < 4; i++)
+    {
+        std::cout << "Shortest path between " << pairs[i][0] << " and " << pairs[i][1] << " is: ";
+        for (int j = 0; j < paths[2 * i].getSize(); j++)
+        {
+            std::cout << paths[2 * i][j];
+            if (j != paths[2 * i].getSize() - 1) std::cout << " → ";
+            else std::cout << "\n";
+        }
+
+        std::cout << "Shortest path between " << pairs[i][1] << " and " << pairs[i][0] << " is: ";
+        for (int j = 0; j < paths[2 * i + 1].getSize(); j++)
+        {
+            std::cout << paths[2 * i + 1][j];
+            if (j != paths[2 * i + 1].getSize() - 1) std::cout << " → ";
+            else std::cout << "\n";
+        }
+
+        std::cout << '\n';
+    }
+}
+
 int main()
 {
-    // testing Levenshtein distance
-    test_lev();
-    std::cout << '\n' << '\n';
+    // // testing Levenshtein distance
+    // test_lev();
+    // std::cout << '\n' << '\n';
 
-    // testing location manager function
-    test_lm();
-    std::cout << '\n' << '\n';
+    // // testing location manager function
+    // test_lm();
+    // std::cout << '\n' << '\n';
 
-    // testing hash table
-    test_hash();
-    std::cout << '\n' << '\n';
+    // // testing hash table
+    // test_hash();
+    // std::cout << '\n' << '\n';
 
-    // testing AdjacencyList
-    test_adj();
-    std::cout << '\n' << '\n';
+    // // testing AdjacencyList
+    // test_adj();
+    // std::cout << '\n' << '\n';
 
-    // testing Queue
-    test_queue();
+    // // testing Queue
+    // test_queue();
+
+    // testing BFS shortest path
+    test_shortestPath();
 
     return 0;
 }

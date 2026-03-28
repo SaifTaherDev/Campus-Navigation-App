@@ -31,7 +31,7 @@ class HashMap{
 
 }; 
 
-int HashMap::hashFunction(const std::string& key) const {
+inline int HashMap::hashFunction(const std::string& key) const {
     int hash = 0;
     for (char c : key) {
         hash = (hash * 31 + c) % capacity;
@@ -39,7 +39,7 @@ int HashMap::hashFunction(const std::string& key) const {
     return hash;
 }
 
-void HashMap::insert(const std::string& key, const int value){
+inline void HashMap::insert(const std::string& key, const int value){
     int index = hashFunction(key);
     for (int i=0; i < table[index].getSize(); ++i) {
         if (table[index][i].key == key) {
@@ -50,7 +50,7 @@ void HashMap::insert(const std::string& key, const int value){
     table[index].push_back(Pair<std::string, int>(key, value)); // Insert new key-value pair
 }
 
-bool HashMap::contains(const std::string& key) const {
+inline bool HashMap::contains(const std::string& key) const {
     int index = hashFunction(key);
     for (int i=0; i < table[index].getSize(); ++i) {
         if (table[index][i].key == key) {
@@ -60,9 +60,7 @@ bool HashMap::contains(const std::string& key) const {
     return false; // Key not found
 }
 
-
-
-int HashMap::search(const std::string& key) const {
+inline int HashMap::search(const std::string& key) const {
     int index = hashFunction(key);
 
     for (int i=0; i < table[index].getSize(); ++i) {
