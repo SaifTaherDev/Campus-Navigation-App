@@ -1,14 +1,16 @@
-#include <iostream>
-#include <stdexcept>
 #include "AdjacencyList.h"
 
+#include <iostream>
+#include <stdexcept>
+
 void AdjacencyList::initialize(int n) {
+    
     // First, we clear the old adjacency data
     adj.clear();
 
     // Then, we create the n empty neighbor lists
     for (int i = 0; i < n; i++) {
-        adj.push_back(Vector<Edge>(n, Edge(i, -1)));
+        adj.push_back(Vector<Edge>());
     }
 }
 
@@ -19,39 +21,66 @@ void AdjacencyList::expandIfNeeded(int n) {
     }
 }
 
-// Stores edges only; Graph behavior (e.g. undirected edges) is handled in CampusGraph
+// Stores edges only; Graph behavior (e.g. symmetric paths) is handled in CampusGraph
 void AdjacencyList::addEdge(int from, int to, int weight) {
-    if (from < 0 || from >= adj.getSize() || to < 0 || to >= adj.getSize() || from == to) {
-        throw std::runtime_error("'From'/'to' ID is out of bounds OR 'From' is equal to 'To'.");
+    
+    if (from < 0 || to < 0) {
+        throw std::out_of_range("Negative node ID is invalid");
     }
 
-    adj[from][to].setWeight(weight);
+    // We first get the neededSize by finding the largest index we need
+    // neededSize is then biggestIndex + 1
+
+    int neededSize; // neededSize is to make sure that later calls on adj don't go out of bounds
+
+    if (from > to) {
+        neededSize = from + 1;
+    } else {
+        neededSize = to + 1;
+    }
+
+    // We then expand the storage if needed
+    expandIfNeeded(neededSize);
+
+    // Preventing self-loops
+    if (from == to) {
+        throw std::invalid_argument("Self-loops are not allowed");
+    }
+
+    // To Avoid inserting duplicate edges
+    if (!hasEdge(from, to)) {
+        adj[from].push_back(Edge(to, weight));
+    }
 }
 
 bool AdjacencyList::hasEdge(int from, int to) const {
-    // Returns false if 'from' or 'to' is out of bounds or if they're equal
-    if (from < 0 || from >= adj.getSize() || to < 0 || to >= adj.getSize() || from == to) {
-        throw std::runtime_error("'From'/'to' ID is out of bounds OR 'From' is equal to 'To'.");
-        return false;
+    
+    if (from < 0 || from >= adj.getSize()) {
+        throw std::out_of_range("'from' node ID is out of bounds");
     }
 
-    // Returns false if the weight of the edge is -1; otherwise, returns true 
-    return (adj[from][to].getWeight() != -1);
+    if (to < 0) {
+        throw std::out_of_range("Invalid 'to' node ID");
+    }
+
+    // Checking whether there is any edge from 'from' to 'to'
+    for (int i = 0; i < adj[from].getSize(); i++) {
+        if (adj[from][i].getTo() == to) {
+            return true;
+        }
+    }
+
+    return false;
 }
 
 Vector<Edge> AdjacencyList::getNeighbors(int from) const {
+    
     // Returning an empty vector if 'from' is out of bounds
     if (from < 0 || from >= adj.getSize()) {
-        throw std::runtime_error("'From' ID is out of bounds");
-        return Vector<Edge>();
+        throw std::out_of_range("'from' node ID is out of bounds");
     }
 
-    Vector<Edge> potential;
-    for (int i = 0; i < this->adj.getSize(); i++)
-        if (adj[from][i].getWeight() != -1)
-            potential.push_back(adj[from][i]);
-
-    return potential; // The Neighbors' List
+    return adj[from]; // The Neighbors' List
 }
 
 void AdjacencyList::display() const {
@@ -64,13 +93,11 @@ void AdjacencyList::display() const {
         // we print all the edges from it
         for (int j = 0; j < adj[i].getSize(); j++) {
 
-            if(adj[i][j].getWeight() == -1) continue;
-
             std::cout << "(" << adj[i][j].getTo()
                  << ", w=" << adj[i][j].getWeight() << ")";
 
             if (j < adj[i].getSize() - 1) {
-                std::cout << ", ";
+                std::cout << " -> ";
             }
         }
 

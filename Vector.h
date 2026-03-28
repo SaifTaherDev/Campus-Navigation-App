@@ -110,14 +110,7 @@ class Vector {
 
         // Inequality operator
         bool operator!=(const Vector<T>& other) const{
-            if (this->size != other.getSize()) return true;
-            
-            int equal_count = 0;
-
-            for (int i = 0; i < this->size; i++)
-                if ((*this)[i] == other[i]) equal_count++;
-
-            return (equal_count == this->size);
+            return !((*this) == other);
         }
 
         void push_back(const T& value){
