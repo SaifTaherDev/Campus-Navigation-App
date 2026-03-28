@@ -1,7 +1,7 @@
 #include "AdjacencyList.h"
 
 #include <iostream>
-using namespace std;
+#include <stdexcept>
 
 void AdjacencyList::initialize(int n) {
     
@@ -24,6 +24,10 @@ void AdjacencyList::expandIfNeeded(int n) {
 // Stores edges only; Graph behavior (e.g. symmetric paths) is handled in CampusGraph
 void AdjacencyList::addEdge(int from, int to, int weight) {
     
+    if (from < 0 || to < 0) {
+        throw std::out_of_range("Negative node ID is invalid");
+    }
+
     // We first get the neededSize by finding the largest index we need
     // neededSize is then biggestIndex + 1
 
@@ -38,6 +42,11 @@ void AdjacencyList::addEdge(int from, int to, int weight) {
     // We then expand the storage if needed
     expandIfNeeded(neededSize);
 
+    // Preventing self-loops
+    if (from == to) {
+        throw std::invalid_argument("Self-loops are not allowed");
+    }
+
     // To Avoid inserting duplicate edges
     if (!hasEdge(from, to)) {
         adj[from].push_back(Edge(to, weight));
@@ -46,9 +55,12 @@ void AdjacencyList::addEdge(int from, int to, int weight) {
 
 bool AdjacencyList::hasEdge(int from, int to) const {
     
-    // Returning an empty vector if 'from' is out of bounds
     if (from < 0 || from >= adj.getSize()) {
-        return false;
+        throw std::out_of_range("'from' node ID is out of bounds");
+    }
+
+    if (to < 0) {
+        throw std::out_of_range("Invalid 'to' node ID");
     }
 
     // Checking whether there is any edge from 'from' to 'to'
@@ -65,7 +77,7 @@ Vector<Edge> AdjacencyList::getNeighbors(int from) const {
     
     // Returning an empty vector if 'from' is out of bounds
     if (from < 0 || from >= adj.getSize()) {
-        return Vector<Edge>();
+        throw std::out_of_range("'from' node ID is out of bounds");
     }
 
     return adj[from]; // The Neighbors' List
@@ -76,19 +88,19 @@ void AdjacencyList::display() const {
     // For each index,
     for (int i = 0; i < adj.getSize(); i++) {
 
-        cout << i << ": ";
+        std::cout << i << ": ";
 
         // we print all the edges from it
         for (int j = 0; j < adj[i].getSize(); j++) {
 
-            cout << "(" << adj[i][j].getTo()
+            std::cout << "(" << adj[i][j].getTo()
                  << ", w=" << adj[i][j].getWeight() << ")";
 
             if (j < adj[i].getSize() - 1) {
-                cout << " -> ";
+                std::cout << " -> ";
             }
         }
 
-        cout << '\n';
+        std::cout << '\n';
     }
 }
