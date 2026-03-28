@@ -1,3 +1,6 @@
+#ifndef HASHMAP_H
+#define HASHMAP_H
+
 #include "Vector.h"
 #include <string>
 #include <stdexcept> // if we throw an exception
@@ -69,3 +72,5 @@ int HashMap::search(const std::string& key) const {
     }
     throw std::runtime_error("Key not found"); // always wrap any search queries around a try-catch block
 }
+
+#endif
