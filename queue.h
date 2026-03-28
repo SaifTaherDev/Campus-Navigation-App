@@ -26,4 +26,4 @@ public:
     void print();
 };
 
-#endif
+#endif // QUEUE_H
