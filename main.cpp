@@ -3,6 +3,7 @@
 #include "LevDist.h"
 #include "LocationManager.h"
 #include "HashMap.h"
+#include "AdjacencyList.h"
 
 void test_lev()
 {
@@ -76,6 +77,33 @@ void test_hash()
 
 }
 
+void test_adj() {
+    AdjacencyList a;
+
+    a.initialize(3);
+
+    a.addEdge(0, 1, 5);
+    a.addEdge(0, 2, 3);
+    a.addEdge(1, 2, 2);
+
+    std::cout << "Adjacency List:\n";
+    a.display();
+
+    std::cout << "\nNeighbors of 0:\n";
+    Vector<Edge> neighbors = a.getNeighbors(0);
+
+    for (int i = 0; i < neighbors.getSize(); i++) {
+        std::cout << "to = " << neighbors[i].getTo()
+                  << ", weight = " << neighbors[i].getWeight() << "\n";
+    }
+
+    std::cout << "\nHas edge 0 -> 1? "
+              << (a.hasEdge(0, 1) ? "Yes" : "No") << "\n";
+
+    std::cout << "Has edge 2 -> 1? "
+              << (a.hasEdge(2, 1) ? "Yes" : "No") << "\n";
+}
+
 int main()
 {
     // testing Levenshtein distance
@@ -88,6 +116,10 @@ int main()
 
     // testing hash table
     test_hash();
+    std::cout << '\n' << '\n';
+
+    // testing AdjacencyList
+    test_adj();
     std::cout << '\n' << '\n';
 
     return 0;
