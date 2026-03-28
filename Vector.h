@@ -168,4 +168,4 @@ class Vector {
         }
 };
 
-#endif
+#endif // VECTOR_H
