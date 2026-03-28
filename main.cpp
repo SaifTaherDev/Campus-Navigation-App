@@ -196,5 +196,33 @@ int main()
     // testing BFS shortest path
     test_shortestPath();
 
+    // testing complexity.cpp
+    // create object
+    Complexity comp;
+
+    // simulate some operations
+    comp.countNodeVisit(5);        // visited 5 nodes
+    comp.countEdgeTraversal(8);    // traversed 8 edges
+    comp.countOperation(20);       // 20 general operations
+
+    
+    comp.countNodeVisit(3);
+    comp.countEdgeTraversal(4);
+    comp.countOperation(10);
+
+    // print individual values
+    cout << "Node Visits: " << comp.getNodeVisits() << endl;
+    cout << "Edge Traversals: " << comp.getEdgeTraversals() << endl;
+    cout << "Total Operations: " << comp.getOperations() << endl;
+
+    // display report
+    comp.displayReport();
+
+    // test reset
+    comp.reset();
+    cout << "\nAfter reset:\n";
+    comp.displayReport();
+
+
     return 0;
 }

@@ -14,6 +14,7 @@
                 "${fileDirname}\\Queue.cpp",
                 "${fileDirname}\\GraphState.cpp",
                 "${fileDirname}\\CampusGraph.cpp",
+                "${fileDirname}\\complexity.cpp",
                 "-o",
                 "${fileDirname}\\${fileBasenameNoExtension}.exe"
             ],
