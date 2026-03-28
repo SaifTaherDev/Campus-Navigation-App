@@ -4,6 +4,7 @@
 #include "LocationManager.h"
 #include "HashMap.h"
 #include "AdjacencyList.h"
+#include "queue.h"
 
 void test_lev()
 {
@@ -104,6 +105,24 @@ void test_adj() {
               << (a.hasEdge(2, 1) ? "Yes" : "No") << "\n";
 }
 
+void test_queue() {
+    Queue q;
+
+    q.enqueueRear(10);
+    q.enqueueRear(20);
+    q.enqueueFront(5);
+    q.enqueueFront(1);
+
+    std::cout << "Queue after enqueues:\n";
+    q.print();
+
+    std::cout << "Dequeue front: " << q.dequeueFront() << "\n";
+    std::cout << "Dequeue rear: " << q.dequeueRear() << "\n";
+
+    std::cout << "Queue after dequeues:\n";
+    q.print();
+}
+
 int main()
 {
     // testing Levenshtein distance
@@ -121,6 +140,9 @@ int main()
     // testing AdjacencyList
     test_adj();
     std::cout << '\n' << '\n';
+
+    // testing Queue
+    test_queue();
 
     return 0;
 }
