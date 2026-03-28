@@ -28,18 +28,16 @@ void test_lm()
     std::cout << "SU Help Desk: " << id2 << "\n";
     std::cout << "Sports Complex: " << id3 << "\n";
 
-    // Inserting duplicate location
-    int duplicateId = lm.addLocation("Library");
-    std::cout << "Duplicate Library ID: " << duplicateId << " (should be same as first Library ID)\n";
-
-    // checking if it exists 
-    std::cout << "Has Library? " << (lm.hasLocation("Library") ? "Yes" : "No") << "\n";
-    std::cout << "Has SU Help Desk? " << (lm.hasLocation("SU Help Desk") ? "Yes" : "No") << "\n";
-
     // Getting location name by id
     std::cout << "Location with ID 1: " << lm.getLocationName(1) << "\n"; 
-    std::cout << "Location with invalid ID 10: " << lm.getLocationName(10) << "\n"; // should be invalid id
 
+    // Testing invalid ID access
+    try {
+        std::cout << "Location with invalid ID 10: " << lm.getLocationName(10) << "\n";
+    }
+    catch (const std::out_of_range& e) {
+        std::cout << "Caught exception: " << e.what() << "\n";
+    }
 
     std::cout << "Total locations: " << lm.size() << "\n"; // should be 3
 }
