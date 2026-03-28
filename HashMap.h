@@ -73,4 +73,4 @@ int HashMap::search(const std::string& key) const {
     throw std::runtime_error("Key not found"); // always wrap any search queries around a try-catch block
 }
 
-#endif // HASHMAP_H
+#endif

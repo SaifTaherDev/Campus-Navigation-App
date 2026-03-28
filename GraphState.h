@@ -1,7 +1,5 @@
-#ifndef GRAPH_STATE_H
-#define GRAPH_STATE_H
-
 #include "Vector.h"
+
 
 class GraphState {
     private:
@@ -27,4 +25,3 @@ class GraphState {
 
     void resetAll();
 };
-#endif // GRAPH_STATE_H

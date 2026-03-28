@@ -12,21 +12,15 @@ class Edge {
 
         // Constructor
         Edge(int destination = 0, int w = 1) : to(destination), weight(w) {}
-       
+
         // Getters
+
         int getTo() const {
             return to;
         }
 
         int getWeight() const {
             return weight;
-        }
-
-        // Setter for weight
-
-        void setWeight(int w)
-        {
-            this->weight = w;
         }
 
         // Checking if two edges are equal
@@ -56,7 +50,7 @@ public:
     void expandIfNeeded(int n);
 
     // Adding one directed edge from 'from' to 'to'
-    // We can decide to make our edges undirected, by writing two addEdges in addEdge in CampusGraph
+    // We can decide to make our path symmetric, by writing two addEdges in addPath in CampusGraph
     void addEdge(int from, int to, int weight = 1);
 
     // Checking whether an edge exists from 'from' to 'to'
@@ -69,4 +63,4 @@ public:
     void display() const;
 };
 
-#endif // ADJACENCY_LIST_H
+#endif

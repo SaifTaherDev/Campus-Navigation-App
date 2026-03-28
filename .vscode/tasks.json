@@ -12,8 +12,6 @@
                 "${fileDirname}\\LocationManager.cpp",
                 "${fileDirname}\\AdjacencyList.cpp",
                 "${fileDirname}\\Queue.cpp",
-                "${fileDirname}\\GraphState.cpp",
-                "${fileDirname}\\CampusGraph.cpp",
                 "-o",
                 "${fileDirname}\\${fileBasenameNoExtension}.exe"
             ],
