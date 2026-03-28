@@ -21,7 +21,7 @@ void AdjacencyList::expandIfNeeded(int n) {
     }
 }
 
-// Stores edges only; Graph behavior (e.g. symmetric paths) is handled in CampusGraph
+// Stores edges only; Graph behavior (e.g. undirected edges) is handled in CampusGraph
 void AdjacencyList::addEdge(int from, int to, int weight) {
     
     if (from < 0 || to < 0) {
