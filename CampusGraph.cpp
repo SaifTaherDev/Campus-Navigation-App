@@ -42,16 +42,19 @@ void CampusGraph::addLocation(const std::string& name)
 
 void CampusGraph::addEdge(const std::string& from, const std::string& to, int weight)
 {
+    // Addes locations first if they do noit already exist
     if (!hasLocation(from))
         addLocation(from);
     if (!hasLocation(to))
         addLocation(to);
 
+    // Retrieve location IDs
     int from_index = map.search(from);
     int to_index = map.search(to);
 
     comp_Search.countOperation(2);
 
+    // Checks if edges existed before in adjList before adding them to insure proper complexity tracking
     if (adjList.addEdge(from_index, to_index, weight)) 
     {
         adjList.addEdge(to_index, from_index, weight);
@@ -69,6 +72,7 @@ bool CampusGraph::hasLocation(const std::string& name)
 
 void CampusGraph::displayGraph() const
 {
+    // Identical to displaying the adjacency list; no further work needed
     adjList.display();
     std::cout << '\n';
 }
@@ -80,7 +84,7 @@ Vector<std::string> CampusGraph::findShortestPath(const std::string& from, const
     if (!hasLocation(from) || !hasLocation(to))
     {
         std::cout << "One or both of the locations do not exist in the map.\n";
-        return Vector<std::string>(); // Return an empty vector if either location is not found
+        return Vector<std::string>(); // Return an empty Vector if either location is not found
     }
 
     int from_id = map.search(from);
@@ -98,10 +102,10 @@ Vector<std::string> CampusGraph::findShortestPath(const std::string& from, const
 
     Queue Q;
 
-    state.markVisited(from_id);
-    state.setDistance(from_id, 0);
-    state.setParent(from_id, -1); // Distance from self should be 0, from parent should be -1
-    Q.enqueueRear(from_id);
+    state.markVisited(from_id); // We start with source so it is visited
+    state.setDistance(from_id, 0); // Distance from self should be 0
+    state.setParent(from_id, -1); // Parent of source should be -1 (source is parentless)
+    Q.enqueueRear(from_id); // Add source to BFS queue
     comp_BFStraverse.countNodeVisit();
 
     int u, v;
@@ -124,17 +128,16 @@ Vector<std::string> CampusGraph::findShortestPath(const std::string& from, const
 
             if (!state.isVisited(v))
             {
-                state.markVisited(v);
-                state.setParent(v, u);
-                state.setDistance(v, state.getDistance(u) + 1);
-                Q.enqueueRear(v);
+                state.markVisited(v); // V has been visited
+                state.setParent(v, u); // Parent of V is U
+                state.setDistance(v, state.getDistance(u) + 1); // Distance of V from source = Distance of U + 1, since they are neighbors
+                Q.enqueueRear(v); // Add V to queue
                 comp_BFStraverse.countNodeVisit();
             }
         }
     }
 
-    // This will only execute if no path was found
-
+    // This will only execute if no path was found; returns an empy Vector
     return Vector<std::string>();
 }
 
@@ -166,6 +169,18 @@ Vector<std::string> CampusGraph::reconstructPath(int to_id, int from_id)
     return reversed;
 }
 
+// Returns the distance 'id' is away from the source vertex
+int CampusGraph::getDist(std::string location) const
+{
+    return state.getDistance(map.search(location));
+}
+
+// Prints a comprehensive complexity report about either: graph construction, BFS traversal,
+// shortest path reconstruction, or aggregate searches. The type of report is dictated by the 'type' parameter.
+// Complexity targets:
+// Graph construction (type = 0): O(V + E)
+// BFS traversal (type = 1): O(V + E)
+// Shortest path reconstruction (type = 2): O(V)
 void CampusGraph::comp_report(int type) const
 {
     switch (type)
@@ -195,6 +210,8 @@ void CampusGraph::comp_report(int type) const
     }
 }
 
+// Resets complexity trackers for BFS traversal and shortest path reconstruction to 
+// allow for proper tracking of new BFS traversal queries 
 void CampusGraph::reset_comp()
 {
     comp_BFStraverse.reset();

@@ -1,13 +1,14 @@
 #include "Complexity.h"
 #include <iostream>
 
-// constructor
+// Empty constructor
 Complexity::Complexity() {
     operationsCount = 0;
     edgeTraversals = 0;
     nodeVisits = 0;
 }
 
+// Deep copy constructor
 Complexity::Complexity(const Complexity &other)
 { 
     operationsCount = other.operationsCount;
@@ -15,6 +16,7 @@ Complexity::Complexity(const Complexity &other)
     nodeVisits = other.nodeVisits;
 }
 
+// Returns a reference to allow for C-style chain assignment (lvalue_1 = lvalue_2  = ... = lvalue_n = rvalue)
 Complexity& Complexity::operator=(const Complexity &other)
 {
     if (this != &other) {
@@ -62,7 +64,7 @@ int Complexity::getNodeVisits() const {
     return nodeVisits;
 }
 
-// display full report
+// display full complexity report
 void Complexity::displayReport() const {
     std::cout << "\nComplexity Analysis Report \n";
     std::cout << "Node Visits      : " << nodeVisits << std::endl;

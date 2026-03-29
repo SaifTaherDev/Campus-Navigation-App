@@ -123,6 +123,7 @@ void test_queue() {
 
 // Test shortest path via this graph:
 // https://drive.google.com/file/d/1wvpOML2-_EfDISo6HGbxv1vUTO-hix4Q/view?usp=sharing
+// This fnxn tests both complexity tracking and BFS
 void test_shortestPath()
 {
     CampusGraph myCampus;
@@ -159,6 +160,7 @@ void test_shortestPath()
             if (j != paths[curr_index].getSize() - 1) std::cout << " → ";
             else std::cout << "\n";
         }
+        std::cout << pairs[i][1] << " is " << myCampus.getDist(pairs[i][1]) << " units away from " << pairs[i][0] << '\n';
         myCampus.comp_report(1); myCampus.comp_report(2); myCampus.reset_comp(); 
 
         paths.push_back(myCampus.findShortestPath(pairs[i][1], pairs[i][0]));
@@ -171,6 +173,7 @@ void test_shortestPath()
             if (j != paths[curr_index].getSize() - 1) std::cout << " → ";
             else std::cout << "\n";
         }
+        std::cout << pairs[i][0] << " is " << myCampus.getDist(pairs[i][0]) << " unit(s) away from " << pairs[i][1] << '\n';
         myCampus.comp_report(1); myCampus.comp_report(2); myCampus.reset_comp();
     }
 
