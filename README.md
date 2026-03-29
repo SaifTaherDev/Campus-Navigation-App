@@ -59,16 +59,21 @@
 ```cpp
 class CampusGraph {
 private:
-    LocationManager locManager; // owns location names and IDS
-    AdjacencyList adjList;  // owns Graph edges
-    GraphState state; // owns the traversal state
-    HashMap map; // owns the name to ID mapping
+    LocationManager locManager;
+    AdjacencyList adjList;
+    GraphState state;
+    HashMap map;
+    Complexity comp_GraphConstruct, comp_BFStraverse, comp_ShortestReconst, comp_Search;
+    int n_edges, n_vertices;
 public:
     CampusGraph();
     void addLocation(const std::string& name);
     void addEdge(const std::string& from, const std::string& to, int weight = 1);
-    bool hasLocation(const std::string& name) const;
+    bool hasLocation(const std::string& name);
     void displayGraph() const;
+    Vector<std::string> findShortestPath(const std::string& from, const std::string& to);
+    Vector<std::string> reconstructPath(int to_id, int from_id);
+    void comp_report(int type) const;
+    void reset_comp();
 };
-```
 ```
