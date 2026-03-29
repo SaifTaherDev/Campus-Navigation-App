@@ -15,6 +15,10 @@ private:
 public:
     // constructor
     Complexity();
+    // copy constructor for deep copies
+    Complexity(const Complexity &other);
+    // assignment operator
+    Complexity& operator=(const Complexity &other);
 
     // reset all counters before running an algorithm
     void reset();

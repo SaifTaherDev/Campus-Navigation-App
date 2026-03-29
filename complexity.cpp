@@ -1,4 +1,4 @@
-#include "complexity.h"
+#include "Complexity.h"
 #include <iostream>
 
 // constructor
@@ -6,6 +6,23 @@ Complexity::Complexity() {
     operationsCount = 0;
     edgeTraversals = 0;
     nodeVisits = 0;
+}
+
+Complexity::Complexity(const Complexity &other)
+{ 
+    operationsCount = other.operationsCount;
+    edgeTraversals = other.edgeTraversals;
+    nodeVisits = other.nodeVisits;
+}
+
+Complexity& Complexity::operator=(const Complexity &other)
+{
+    if (this != &other) {
+        operationsCount = other.operationsCount;
+        edgeTraversals = other.edgeTraversals;
+        nodeVisits = other.nodeVisits;
+    }
+    return *this;
 }
 
 // reset all counters
@@ -47,7 +64,7 @@ int Complexity::getNodeVisits() const {
 
 // display full report
 void Complexity::displayReport() const {
-    std::cout << "\n Complexity Analysis Report \n";
+    std::cout << "\nComplexity Analysis Report \n";
     std::cout << "Node Visits      : " << nodeVisits << std::endl;
     std::cout << "Edge Traversals  : " << edgeTraversals << std::endl;
     std::cout << "Total Operations : " << operationsCount << std::endl;
