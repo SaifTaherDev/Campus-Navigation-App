@@ -42,7 +42,7 @@ void CampusGraph::addLocation(const std::string& name)
 
 void CampusGraph::addEdge(const std::string& from, const std::string& to, int weight)
 {
-    // Addes locations first if they do noit already exist
+    // Adds locations first if they do not already exist
     if (!hasLocation(from))
         addLocation(from);
     if (!hasLocation(to))
