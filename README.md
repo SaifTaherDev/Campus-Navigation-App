@@ -23,28 +23,66 @@
 	- An ETA for the user similar to that of Google Maps
 ## System Overview (Input → Processing → Output)
 
-### Input
-- The campus map (locations and paths with weights) is predefined in the system.
-- The user enters:
-  - A source location name (the 'from')
-  - A destination location name (the 'to')
-### Processing
-1. **LocationManager** stores location names and assigns each one a numeric ID.
-2. **HashMap** maps location names → numeric IDs for fast lookup (O(1))
-3. **AdjacencyList** stores graph connections between location IDs (edges with weights).
-4. **GraphState** tracks `visited[]`, `parent[]`, and `distance[]` arrays needed during traversal.
-5. **Queue** (doubly-linked list) provides FIFO support for BFS traversal.
-6. **BFS / Dijkstra** runs on the graph to find reachable locations and shortest paths.
-7. **Path reconstruction** uses the `parent[]` array to trace the route back from destination to source.
+Below is the System Overview Diagram.  Please note that all components are orchestrated by CampusGraph.
 
-### Output
-- **On startup:**
-    - The full campus graph is displayed in adjacency-list format so the user can see all locations and connections.
-- **After the user enters source and destination:**
-    - Shortest path between the two locations
-    - The total path length (from the `distance[]` array in GraphState)
-    - List of all reachable locations from the source
-    - BFS traversal order
+```mermaid
+flowchart TD %% Top Down
+    %% User picks one of two query types
+    Input["User Input:<br/>1 - Source and Destination names<br/>2 - Find reachable locations from source"]
+
+    subgraph CampusGraph["CampusGraph"]
+        direction TB %% CampusGraph is from top to bottom
+
+        %% Phase 1: Converting loc names to numeric IDs and vice versa
+        subgraph NameRes["Name Resolution"]
+            direction LR %% Left to Right
+            HM["HashMap<br/>(name to ID)"]
+            LM["LocationManager<br/>(ID to name)"]
+            HM <-- "ID sync" --> LM
+        end
+
+        %% Phase 2: BFS explores the graph using a queue-driven loop
+        subgraph BFSEngine["BFS Traversal Engine"]
+            direction TB
+            AL["AdjacencyList<br/>(Edges with Weights)"]
+            GS["GraphState<br/>(visited / parent / distance)"]
+            Q["Queue<br/>(Doubly-linked list FIFO)"]
+            Q -- "dequeue, get neighbors" --> AL
+            AL -- "check / update" --> GS
+            GS -- "enqueue unvisited" --> Q
+        end
+
+        %% Phase 3: building the final path or collecting reachable nodes
+        subgraph OutputGen["Output Generation"]
+            direction LR
+            RP["1 - reconstructPath<br/>(traces the parent chain)"]
+            RL["2 - getReachableLocations<br/>(collects all visited nodes)"]
+            CO["Complexity<br/>(used internally for dev diagnostics)"]
+        end
+
+        %% How the Data flows between the phases in CampusGraph
+        NameRes -- "resolved IDs" --> BFSEngine
+        BFSEngine -- "parent array /<br/>visited nodes" --> OutputGen
+    end
+
+    %% The final output that gets shown to the user
+        Output["Output:1 - Shortest path and distance<br/>2 - All reachable locations from source"]
+    
+    %% Vector is our custom dynamic array used internally by
+    %% HashMap, LocationManager, AdjacencyList, and GraphState
+    Vector["Vector: <br/>(Our custom dynamic array)<br/>- Underpins HashMap, LocationManager, AdjacencyList, and GraphState"]
+
+    %% The Overall flow
+    Input --> CampusGraph
+    CampusGraph --> Output
+    Vector -. "used internally by" .-> CampusGraph
+```
+
+Note that
+   - **1 - reconstructPath**: walks backwards through the parent[] array to build the shortest path, paired with the total path length from GraphState's distance[] array.
+   - **2 - getReachableLocations**: collects all visited nodes from the completed BFS traversal.
+   - Complexity is used internally during development to track operation counts (node visits, edge traversals) across all phases, so that we can verify that the actual runtime behavior matches the theoretical Big-O targets. The user does not see it as part of his/her output.
+
 ## Data Structures and Their Roles
 
 - **Vector**: Our implementation of `std::vector`; used internally.
