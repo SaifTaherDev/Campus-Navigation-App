@@ -81,4 +81,6 @@ public:
 };
 ```
 ## How to compile the program from the command line:
+```cpp
 g++ -g AdjacencyList.cpp CampusGraph.cpp Complexity.cpp GraphState.cpp LevDist.cpp LocationManager.cpp Queue.cpp main.cpp -o main.exe
+```
