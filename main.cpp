@@ -6,6 +6,13 @@
 #include "Queue.h"
 #include "CampusGraph.h"
 
+void printHeader(const std::string& title)
+{
+    std::cout << "\n============================================\n";
+    std::cout << title << "\n";
+    std::cout << "============================================\n";
+}
+
 void test_lev()
 {
     std::string s1("zzyyxxt"), s2("yyyxxx"), s3("potato"), s4("tomatos");
@@ -210,30 +217,26 @@ void test_complexity()
 
 int main()
 {
-    // // testing Levenshtein distance
-    // test_lev();
-    // std::cout << '\n' << '\n';
+    printHeader("TESTING: LEVENSHTEIN DISTANCE");
+    test_lev();
 
-    // // testing location manager function
-    // test_lm();
-    // std::cout << '\n' << '\n';
+    printHeader("TESTING: LOCATION MANAGER");
+    test_lm();
 
-    // // testing hash table
-    // test_hash();
-    // std::cout << '\n' << '\n';
+    printHeader("TESTING: HASH TABLE");
+    test_hash();
 
-    // // testing AdjacencyList
-    // test_adj();
-    // std::cout << '\n' << '\n';
+    printHeader("TESTING: ADJACENCY LIST");
+    test_adj();
 
-    // // testing Queue
-    // test_queue();
+    printHeader("TESTING: QUEUE");
+    test_queue();
 
-    //  testing BFS shortest path
+    printHeader("TESTING: SHORTEST PATH (BFS)");
     test_shortestPath();
 
-    // // testing complexity.cpp
-    // test_complexity();
+    printHeader("TESTING: COMPLEXITY");
+    test_complexity();
 
     return 0;
 }
