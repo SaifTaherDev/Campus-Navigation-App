@@ -157,7 +157,7 @@ void test_shortestPath()
     int curr_index;
     for (int i = 0; i < 4; i++)
     {
-        paths.push_back(myCampus.findShortestPath(pairs[i][0], pairs[i][1]));
+        paths.push_back(myCampus.BFS(pairs[i][0], pairs[i][1]));
         curr_index = paths.getSize() - 1;
 
         std::cout << "\n\nShortest path between " << pairs[i][0] << " and " << pairs[i][1] << " is: ";
@@ -170,7 +170,7 @@ void test_shortestPath()
         std::cout << pairs[i][1] << " is " << myCampus.getDist(pairs[i][1]) << " units away from " << pairs[i][0] << '\n';
         myCampus.comp_report(1); myCampus.comp_report(2); myCampus.reset_comp(); 
 
-        paths.push_back(myCampus.findShortestPath(pairs[i][1], pairs[i][0]));
+        paths.push_back(myCampus.BFS(pairs[i][1], pairs[i][0]));
         curr_index++;
         
         std::cout << "\n\nShortest path between " << pairs[i][1] << " and " << pairs[i][0] << " is: ";
@@ -222,11 +222,11 @@ void test_reachable()
 
     int curr_index;
 
-    // Loop through each source/from and we run getReachableLocations on it
+    // Loop through each source/from and we run BFS in reachability mode on it
     for (int i = 0; i < 3; i++)
     {
         // Storing the result of getReachableLocations from sources[i]
-        results.push_back(myCampus.getReachableLocations(sources[i]));
+        results.push_back(myCampus.BFS(sources[i]));
         curr_index = results.getSize() - 1;
 
         std::cout << "\n\nReachable from " << sources[i] << ": ";
