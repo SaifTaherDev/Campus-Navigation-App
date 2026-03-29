@@ -80,3 +80,5 @@ public:
     void reset_comp(); // Resets BFS and shortest path complexity trackers for new BFS queries
 };
 ```
+## How to compile the program from the command line:
+## g++ -g AdjacencyList.cpp CampusGraph.cpp Complexity.cpp GraphState.cpp LevDist.cpp LocationManager.cpp Queue.cpp main.cpp -o main.exe
