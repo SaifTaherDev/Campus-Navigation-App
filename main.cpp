@@ -42,7 +42,7 @@ void test_lm()
     try {
         std::cout << "Location with invalid ID 10: " << lm.getLocationName(10) << "\n";
     }
-    catch (const std::out_of_range& e) {
+    catch (const std::runtime_error& e) {
         std::cout << "Caught exception: " << e.what() << "\n";
     }
 
