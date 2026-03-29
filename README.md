@@ -26,16 +26,19 @@
 Below is the System Overview Diagram.  Please note that all components are orchestrated by CampusGraph.
 
 ```mermaid
-flowchart TD %% Top Down
+%% Top Down
+flowchart TD 
     %% User picks one of two query types
     Input["User Input:<br/>1 - Source and Destination names<br/>2 - Find reachable locations from source"]
 
     subgraph CampusGraph["CampusGraph"]
-        direction TB %% CampusGraph is from top to bottom
+        %% CampusGraph is from top to bottom
+        direction TB 
 
         %% Phase 1: Converting loc names to numeric IDs and vice versa
         subgraph NameRes["Name Resolution"]
-            direction LR %% Left to Right
+            %% Left to Right
+            direction LR 
             HM["HashMap<br/>(name to ID)"]
             LM["LocationManager<br/>(ID to name)"]
             HM <-- "ID sync" --> LM
@@ -66,7 +69,7 @@ flowchart TD %% Top Down
     end
 
     %% The final output that gets shown to the user
-        Output["Output:1 - Shortest path and distance<br/>2 - All reachable locations from source"]
+    Output["Output:<br/>1 - Shortest path and distance<br/>2 - All reachable locations from source"]
     
     %% Vector is our custom dynamic array used internally by
     %% HashMap, LocationManager, AdjacencyList, and GraphState
