@@ -141,6 +141,71 @@ Vector<std::string> CampusGraph::findShortestPath(const std::string& from, const
     return Vector<std::string>();
 }
 
+// Adapted from findShortestPath: Same BFS logic but without a destination, 
+// no early termination, and collects all reachable nodes instead of reconstructing a path
+// Gets all reachable locations. Not just neighbors.
+Vector<std::string> CampusGraph::getReachableLocations(const std::string& from)
+{
+    // Check if location is valid first 
+    if (!hasLocation(from))
+    {
+        std::cout << "Location does not exist in the map.\n";
+        return Vector<std::string>(); // Return an empty Vector if location is not found
+    }
+
+    int from_id = map.search(from);
+    comp_Search.countOperation();
+
+    // No need to check for self-loop since there is no destination
+
+    state.resetAll(); // Reset graph state before executing new search
+
+    Queue Q;
+
+    state.markVisited(from_id); // We start with source so it is visited
+    state.setDistance(from_id, 0); // Distance from self should be 0
+    state.setParent(from_id, -1); // Parent of source should be -1 (source is parentless)
+    Q.enqueueRear(from_id); // Add source to BFS queue
+    comp_BFStraverse.countNodeVisit();
+
+    int u, v;
+    Vector<Edge> neighbors;
+
+    // This vector will hold all reachable location names in BFS traversal order
+    Vector<std::string> reachable;
+
+    while(!Q.isEmpty())
+    {
+        u = Q.dequeueFront();
+        
+        // No early termination here. We don't stop at a target.
+
+        // Collect the current node's name into the result (skip the source itself)
+        if (u != from_id)
+            reachable.push_back(locManager.getLocationName(u));
+
+        // Otherwise, explore neighbours (same as findShortestPath)
+        neighbors = adjList.getNeighbors(u);
+        for (int i = 0; i < neighbors.getSize(); i++)
+        {
+            v = neighbors[i].getTo();
+            comp_BFStraverse.countEdgeTraversal();
+
+            if (!state.isVisited(v))
+            {
+                state.markVisited(v); // V has been visited
+                state.setParent(v, u); // Parent of V is U
+                state.setDistance(v, state.getDistance(u) + 1); // Distance of V from source = Distance of U + 1, since they are neighbors
+                Q.enqueueRear(v); // Add V to queue
+                comp_BFStraverse.countNodeVisit();
+            }
+        }
+    }
+
+    // We now return all nodes BFS was able to reach from 'from'
+    return reachable;
+}
+
 Vector<std::string> CampusGraph::reconstructPath(int to_id, int from_id)
 {
     Vector<std::string> path;

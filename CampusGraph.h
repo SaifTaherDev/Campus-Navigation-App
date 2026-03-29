@@ -27,6 +27,7 @@ public:
     bool hasLocation(const std::string& name); // Checks if location exists
     void displayGraph() const; // Prints graph to console
     Vector<std::string> findShortestPath(const std::string& from, const std::string& to); // Shortest path in unweighted graph via BFS
+    Vector<std::string> getReachableLocations(const std::string& from); // All reachable locations via full BFS
     int getDist(std::string location) const; // Returns the distance 'location' is away from the source vertex
     void comp_report(int type) const; // Comprehensive complexity report
     void reset_comp(); // Resets BFS and shortest path complexity trackers for new BFS queries

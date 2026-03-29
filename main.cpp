@@ -187,6 +187,66 @@ void test_shortestPath()
     myCampus.comp_report(3);
 }
 
+void test_reachable()
+{
+    CampusGraph myCampus;
+
+    // Adding all 5 locations to the graph
+    for (const auto &s: {"A", "B", "C", "D", "E"})
+        myCampus.addLocation(s);
+
+    // A connects to C
+    myCampus.addEdge("A", "C");
+
+    // C connects to B, D, and E 
+    for (const auto &s: {"B", "D", "E"})
+        myCampus.addEdge("C", s);
+
+    // D connects to B and E
+    for (const auto &s: {"B", "E"})
+        myCampus.addEdge("D", s);
+
+    // F is isolated, so no edges connect it to the rest of the graph
+    myCampus.addLocation("F");
+
+    myCampus.comp_report(0);
+
+    // We test 3 sources
+    std::string sources[] = {"A", "C", "F"};
+    Vector<Vector<std::string>> results;
+
+    // Expected:
+    // A: Should reach C, B, D, E 
+    // C: Should reach A, B, D, E 
+    // F: Isolated
+
+    int curr_index;
+
+    // Loop through each source/from and we run getReachableLocations on it
+    for (int i = 0; i < 3; i++)
+    {
+        // Storing the result of getReachableLocations from sources[i]
+        results.push_back(myCampus.getReachableLocations(sources[i]));
+        curr_index = results.getSize() - 1;
+
+        std::cout << "\n\nReachable from " << sources[i] << ": ";
+
+        // Printing each reachable location in BFS traversal order (separated by commas)
+        for (int j = 0; j < results[curr_index].getSize(); j++)
+        {
+            std::cout << results[curr_index][j];
+            if (j != results[curr_index].getSize() - 1) std::cout << ",";
+            else std::cout << "\n";
+        }
+
+        // The total count, so we can verify the expected number of reachable locations
+        std::cout << "Total: " << results[curr_index].getSize() << " locations reachable from " << sources[i] << '\n';
+        myCampus.comp_report(1); myCampus.reset_comp();
+    }
+
+    myCampus.comp_report(3);
+}
+
 void test_complexity()
 {
      // create object
@@ -234,6 +294,9 @@ int main()
 
     printHeader("TESTING: SHORTEST PATH (BFS)");
     test_shortestPath();
+
+    printHeader("TESTING: REACHABLE");
+    test_reachable();
 
     printHeader("TESTING: COMPLEXITY");
     test_complexity();
