@@ -138,38 +138,71 @@ void test_shortestPath()
     for (const auto &s: {"B", "E"})
         myCampus.addEdge("D", s);
 
+    myCampus.comp_report(0);
     
     std::string pairs[4][2] = {{"A", "C"}, {"A", "D"}, {"A", "E"}, {"B", "E"} };
     Vector<Vector<std::string>> paths;
 
     // Paths should be, in order: A → C, C → A, A → C → D, D → C → A,
     // A → C → E, E → C → A, (B → D → E OR B → C → E), (E → D → B OR E → C → B)
-    for (const auto &p: pairs)
-    {
-        paths.push_back(myCampus.findShortestPath(p[0], p[1]));
-        paths.push_back(myCampus.findShortestPath(p[1], p[0]));
-    }
 
+    int curr_index;
     for (int i = 0; i < 4; i++)
     {
-        std::cout << "Shortest path between " << pairs[i][0] << " and " << pairs[i][1] << " is: ";
-        for (int j = 0; j < paths[2 * i].getSize(); j++)
+        paths.push_back(myCampus.findShortestPath(pairs[i][0], pairs[i][1]));
+        curr_index = paths.getSize() - 1;
+
+        std::cout << "\n\nShortest path between " << pairs[i][0] << " and " << pairs[i][1] << " is: ";
+        for (int j = 0; j < paths[curr_index].getSize(); j++)
         {
-            std::cout << paths[2 * i][j];
-            if (j != paths[2 * i].getSize() - 1) std::cout << " → ";
+            std::cout << paths[curr_index][j];
+            if (j != paths[curr_index].getSize() - 1) std::cout << " → ";
             else std::cout << "\n";
         }
+        myCampus.comp_report(1); myCampus.comp_report(2); myCampus.reset_comp(); 
 
-        std::cout << "Shortest path between " << pairs[i][1] << " and " << pairs[i][0] << " is: ";
-        for (int j = 0; j < paths[2 * i + 1].getSize(); j++)
+        paths.push_back(myCampus.findShortestPath(pairs[i][1], pairs[i][0]));
+        curr_index++;
+        
+        std::cout << "\n\nShortest path between " << pairs[i][1] << " and " << pairs[i][0] << " is: ";
+        for (int j = 0; j < paths[curr_index].getSize(); j++)
         {
-            std::cout << paths[2 * i + 1][j];
-            if (j != paths[2 * i + 1].getSize() - 1) std::cout << " → ";
+            std::cout << paths[curr_index][j];
+            if (j != paths[curr_index].getSize() - 1) std::cout << " → ";
             else std::cout << "\n";
         }
-
-        std::cout << '\n';
+        myCampus.comp_report(1); myCampus.comp_report(2); myCampus.reset_comp();
     }
+
+    myCampus.comp_report(3);
+}
+
+void test_complexity()
+{
+     // create object
+    Complexity comp;
+
+    // simulate some operations
+    comp.countNodeVisit(5);        // visited 5 nodes
+    comp.countEdgeTraversal(8);    // traversed 8 edges
+    comp.countOperation(20);       // 20 general operations
+    
+    comp.countNodeVisit(3);
+    comp.countEdgeTraversal(4);
+    comp.countOperation(10);
+
+    // print individual values
+    std::cout << "Node Visits: " << comp.getNodeVisits() << '\n';
+    std::cout << "Edge Traversals: " << comp.getEdgeTraversals() << '\n';
+    std::cout << "Total Operations: " << comp.getOperations() << '\n';
+
+    // display report
+    comp.displayReport();
+
+    // test reset
+    comp.reset();
+    std::cout << "\nAfter reset:\n";
+    comp.displayReport();
 }
 
 int main()
@@ -193,36 +226,11 @@ int main()
     // // testing Queue
     // test_queue();
 
-    // testing BFS shortest path
+    //  testing BFS shortest path
     test_shortestPath();
 
-    // testing complexity.cpp
-    // create object
-    Complexity comp;
-
-    // simulate some operations
-    comp.countNodeVisit(5);        // visited 5 nodes
-    comp.countEdgeTraversal(8);    // traversed 8 edges
-    comp.countOperation(20);       // 20 general operations
-
-    
-    comp.countNodeVisit(3);
-    comp.countEdgeTraversal(4);
-    comp.countOperation(10);
-
-    // print individual values
-    cout << "Node Visits: " << comp.getNodeVisits() << endl;
-    cout << "Edge Traversals: " << comp.getEdgeTraversals() << endl;
-    cout << "Total Operations: " << comp.getOperations() << endl;
-
-    // display report
-    comp.displayReport();
-
-    // test reset
-    comp.reset();
-    cout << "\nAfter reset:\n";
-    comp.displayReport();
-
+    // // testing complexity.cpp
+    // test_complexity();
 
     return 0;
 }
