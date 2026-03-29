@@ -22,7 +22,7 @@ void AdjacencyList::expandIfNeeded(int n) {
 }
 
 // Stores edges only; Graph behavior (e.g. undirected edges) is handled in CampusGraph
-void AdjacencyList::addEdge(int from, int to, int weight) {
+bool AdjacencyList::addEdge(int from, int to, int weight) {
     
     if (from < 0 || to < 0) {
         throw std::out_of_range("Negative node ID is invalid");
@@ -50,7 +50,10 @@ void AdjacencyList::addEdge(int from, int to, int weight) {
     // To Avoid inserting duplicate edges
     if (!hasEdge(from, to)) {
         adj[from].push_back(Edge(to, weight));
+        return true;
     }
+
+    return false;
 }
 
 bool AdjacencyList::hasEdge(int from, int to) const {
@@ -102,4 +105,9 @@ void AdjacencyList::display() const {
 
         std::cout << '\n';
     }
+}
+
+int AdjacencyList::getSize() const
+{
+    return adj.getSize();
 }

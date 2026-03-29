@@ -57,7 +57,7 @@ public:
 
     // Adding one directed edge from 'from' to 'to'
     // We can decide to make our edges undirected, by writing two addEdges in addEdge in CampusGraph
-    void addEdge(int from, int to, int weight = 1);
+    bool addEdge(int from, int to, int weight = 1);
 
     // Checking whether an edge exists from 'from' to 'to'
     bool hasEdge(int from, int to) const;
@@ -67,6 +67,9 @@ public:
 
     // Displaying adjacency list using node ids
     void display() const;
+
+    // Getter for list size
+    int getSize() const;
 };
 
 #endif // ADJACENCY_LIST_H
