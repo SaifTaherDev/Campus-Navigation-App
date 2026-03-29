@@ -98,3 +98,8 @@ void GraphState::resetAll(){
     resetParent();
     resetDistance();
 }
+
+int GraphState::getSize() const
+{
+    return visited.getSize();
+}

@@ -24,6 +24,7 @@ class GraphState {
     void resetDistance();
     void setDistance(int id, int value);
     int getDistance(int id) const;
+    int getSize() const;
 
     void resetAll();
 };
