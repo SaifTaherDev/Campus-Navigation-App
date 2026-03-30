@@ -59,7 +59,7 @@ flowchart TD
         subgraph OutputGen["Output Generation"]
             direction LR
             RP["1 - reconstructPath<br/>(traces the parent chain)"]
-            RL["2 - getReachableLocations<br/>(collects all visited nodes)"]
+            RL["2 - BFS reachability mode<br/>(collects all visited nodes)"]
             CO["Complexity<br/>(used internally for dev diagnostics)"]
         end
 
@@ -83,7 +83,8 @@ flowchart TD
 
 Note that
    - **1 - reconstructPath**: walks backwards through the parent[] array to build the shortest path, paired with the total path length from GraphState's distance[] array.
-   - **2 - getReachableLocations**: collects all visited nodes from the completed BFS traversal.
+   - **2 - BFS reachability mode**: when no destination is given, BFS runs to completion and collects all visited nodes.
+   - Both modes are handled by a single BFS() function. If a destination is provided, it runs the shortest path with early termination. If no destination is provided, it runs in reachability mode.
    - Complexity is used internally during development to track operation counts (node visits, edge traversals) across all phases, so that we can verify that the actual runtime behavior matches the theoretical Big-O targets. The user does not see it as part of his/her output.
 
 ## Data Structures and Their Roles
@@ -115,11 +116,13 @@ public:
     void addEdge(const std::string& from, const std::string& to, int weight = 1); // Adds a new edge if not already present 
     bool hasLocation(const std::string& name); // Checks if location exists
     void displayGraph() const; // Prints graph to console
-    Vector<std::string> findShortestPath(const std::string& from, const std::string& to); // Shortest path in unweighted graph via BFS
+    // Shortest path via BFS if 'to' is given; all reachable locations via full BFS if 'to' is empty
+    Vector<std::string> BFS(const std::string& from, const std::string& to = ""); 
     int getDist(std::string location) const; // Returns the distance 'location' is away from the source vertex
     void comp_report(int type) const; // Comprehensive complexity report
     void reset_comp(); // Resets BFS and shortest path complexity trackers for new BFS queries
 };
+
 ```
 ## How to compile the program from the command line:
 ```cpp

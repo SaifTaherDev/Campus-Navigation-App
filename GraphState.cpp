@@ -107,7 +107,7 @@ int GraphState::getDistance(int id) const{
     return distance[id];
 }
 
-// Used in CampusGraph::findShortestPath() to prepare GraphState object for new BFS query
+// Used in CampusGraph::BFS() to prepare GraphState object for new BFS query
 void GraphState::resetAll(){
     resetVisited();
     resetParent();
