@@ -235,7 +235,7 @@ void test_reachable()
         for (int j = 0; j < results[curr_index].getSize(); j++)
         {
             std::cout << results[curr_index][j];
-            if (j != results[curr_index].getSize() - 1) std::cout << ",";
+            if (j != results[curr_index].getSize() - 1) std::cout << ", ";
             else std::cout << "\n";
         }
 
