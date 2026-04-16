@@ -2,41 +2,34 @@
 #define ADJACENCY_LIST_H
 
 #include "Vector.h"
+#include <string>
 
 class Edge {
     private:
         int to;
         int weight;
+        std::string label;  // NEW: "stairs", "hallway", etc.
 
     public:
-
-        // Constructor
-        Edge(int destination = 0, int w = 1) : to(destination), weight(w) {}
+        // Constructor with label
+        Edge(int destination = 0, int w = 1, const std::string& lbl = "") 
+            : to(destination), weight(w), label(lbl) {}
        
         // Getters
-        int getTo() const {
-            return to;
-        }
+        int getTo() const { return to; }
+        int getWeight() const { return weight; }
+        std::string getLabel() const { return label; }
 
-        int getWeight() const {
-            return weight;
-        }
+        // Setters
+        void setWeight(int w) { this->weight = w; }
+        void setLabel(const std::string& lbl) { this->label = lbl; }
 
-        // Setter for weight
-
-        void setWeight(int w)
-        {
-            this->weight = w;
-        }
-
-        // Checking if two edges are equal
+        // Equality operators
         bool operator==(const Edge& other) const {
-            return (to == other.to) && (weight == other.weight);
+            return (to == other.to) && (weight == other.weight) && (label == other.label);
         }
 
-        // Checking if two edges are not equal
         bool operator!=(const Edge& other) const {
-            // *this is this object
             return !(*this == other);
         }
 };
@@ -57,7 +50,7 @@ public:
 
     // Adding one directed edge from 'from' to 'to'
     // We can decide to make our edges undirected, by writing two addEdges in addEdge in CampusGraph
-    bool addEdge(int from, int to, int weight = 1);
+    bool addEdge(int from, int to, int weight = 1, const std::string& label = "");
 
     // Checking whether an edge exists from 'from' to 'to'
     bool hasEdge(int from, int to) const;

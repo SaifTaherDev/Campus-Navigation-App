@@ -11,53 +11,45 @@ CampusGraph::CampusGraph()
     n_vertices = n_edges = 0;
 }
 
-void CampusGraph::addLocation(const std::string& name)
+void CampusGraph::addLocation(const std::string& name, int level, const std::string& type)
 {
-    // Checking if the loc already exists using the HashMap.
-    // The Hashmap is our source of truth for name to ID lookup.
-    
     if (hasLocation(name)){
         return;
     }
 
-    // We then add the loc to LocationManger, assigning a 
-    // new ID based on the insertion order.
-    int id = locManager.addLocation(name);
+    int id = locManager.addLocation(name, level, type);
     comp_GraphConstruct.countOperation();
     n_vertices++;
 
-    // Storing the mapping
     map.insert(name, id);
     comp_GraphConstruct.countOperation();
 
-    // Expanding to make sure that the graph can store the
-    // new loc
     int op_count = std::max(locManager.size() - adjList.getSize(), 0) + std::max(locManager.size() - state.getSize(), 0);
 
     adjList.expandIfNeeded(locManager.size());
     state.expandIfNeeded(locManager.size());
-    // Tracking # of total operations necessary to expand both 'adjList' and 'state'
     comp_GraphConstruct.countOperation(op_count);
 }
 
 void CampusGraph::addEdge(const std::string& from, const std::string& to, int weight)
 {
-    // Adds locations first if they do not already exist
     if (!hasLocation(from))
         addLocation(from);
     if (!hasLocation(to))
         addLocation(to);
 
-    // Retrieve location IDs
     int from_index = map.search(from);
     int to_index = map.search(to);
 
     comp_Search.countOperation(2);
 
-    // Checks if edges existed before in adjList before adding them to insure proper complexity tracking
-    if (adjList.addEdge(from_index, to_index, weight)) 
+    // Auto-tag cross-level edges as "stairs"
+    bool crossLevel = locManager.isCrossLevel(from_index, to_index);
+    std::string edgeLabel = crossLevel ? "stairs" : "hallway";
+
+    if (adjList.addEdge(from_index, to_index, weight, edgeLabel)) 
     {
-        adjList.addEdge(to_index, from_index, weight);
+        adjList.addEdge(to_index, from_index, weight, edgeLabel);
         n_edges++;
         comp_GraphConstruct.countOperation(2);
     }
@@ -76,7 +68,23 @@ void CampusGraph::displayGraph() const
     adjList.display();
     std::cout << '\n';
 }
+int CampusGraph::getLocationLevel(const std::string& name) const
+{
+    if (!hasLocation(name)) {
+        throw std::runtime_error("Location not found: " + name);
+    }
+    int id = map.search(name);
+    return locManager.getLocationLevel(id);
+}
 
+std::string CampusGraph::getLocationType(const std::string& name) const
+{
+    if (!hasLocation(name)) {
+        throw std::runtime_error("Location not found: " + name);
+    }
+    int id = map.search(name);
+    return locManager.getLocationType(id);
+}
 Vector<std::string> CampusGraph::BFS(const std::string& from, const std::string& to)
 {
     // Check if locations are valid first
