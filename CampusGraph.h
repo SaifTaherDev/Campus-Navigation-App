@@ -6,8 +6,8 @@
 #include "AdjacencyList.h"
 #include "GraphState.h"
 #include "HashMap.h"
-#include "Complexity.h"
-#include "Queue.h"
+#include "complexity.h"
+#include "queue.h"
 
 class CampusGraph {
 private:
@@ -22,8 +22,11 @@ private:
     Vector<std::string> reconstructPath(int to_id, int from_id); // Reconstructing shortest path between 2 points in O(V)
 public:
     CampusGraph();
-    void addLocation(const std::string& name); // Adds a new location if not already present 
-    void addEdge(const std::string& from, const std::string& to, int weight = 1); // Adds a new edge if not already present 
+    void addLocation(const std::string& name, int level = 0, const std::string& type = "general");
+    void addEdge(const std::string& from, const std::string& to, int weight = 1); // Adds a new edge if not already present
+        // Getters for level and type
+    int getLocationLevel(const std::string& name) const;
+    std::string getLocationType(const std::string& name) const; 
     bool hasLocation(const std::string& name); // Checks if location exists
     void displayGraph() const; // Prints graph to console
     // Shortest path via BFS if 'to' is given; all reachable locations via full BFS if 'to' is empty
