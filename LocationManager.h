@@ -22,7 +22,7 @@ public:
     // Lookup should only be done with HashMap so moved to CampusGraph.
 
     // Returns name of location based on ID in O(1)
-    std::string getLocationName(int id) const;
+    
     // Getter for 'locations' Vector size
     int size() const;
     bool isCrossLevel(int id1, int id2) const;

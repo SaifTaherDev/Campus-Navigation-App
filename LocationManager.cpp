@@ -1,22 +1,39 @@
 #include <stdexcept>
 #include "LocationManager.h"
 
-// add loc & return its id
-int LocationManager::addLocation(const std::string& name) {
-    // Checking if Loc. already exists is delegated to CampusGraph::addLocation
-    locations.push_back(name);  // add new loc to vec
-    return locations.getSize() - 1; // return id of new loc added 
+int LocationManager::addLocation(const std::string& name, int level, const std::string& type) {
+    locations.push_back(Location(name, level, type));
+    return locations.getSize() - 1;
 } 
 
-// get loc name by id in O(1)
 std::string LocationManager::getLocationName(int id) const {
-    if (id < 0 || id >= locations.getSize()) { //check if ID is invalid
+    if (id < 0 || id >= locations.getSize()) {
         throw std::runtime_error("Invalid Location ID");
     }
-    return locations[id]; //  // return the location name at the given ID
+    return locations[id].name;
 }
 
-// Getter for locations Vector size
+int LocationManager::getLocationLevel(int id) const {
+    if (id < 0 || id >= locations.getSize()) {
+        throw std::runtime_error("Invalid Location ID");
+    }
+    return locations[id].level;
+}
+
+std::string LocationManager::getLocationType(int id) const {
+    if (id < 0 || id >= locations.getSize()) {
+        throw std::runtime_error("Invalid Location ID");
+    }
+    return locations[id].type;
+}
+
+bool LocationManager::isCrossLevel(int id1, int id2) const {
+    if (id1 < 0 || id1 >= locations.getSize() || id2 < 0 || id2 >= locations.getSize()) {
+        throw std::runtime_error("Invalid Location ID(s) for cross-level check");
+    }
+    return locations[id1].level != locations[id2].level;
+}
+
 int LocationManager::size() const {
-    return locations.getSize(); // return size of vec
+    return locations.getSize();
 }
