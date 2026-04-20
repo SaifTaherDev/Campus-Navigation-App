@@ -3,7 +3,7 @@
 #include "LevDist.h"
 #include "LocationManager.h"
 #include "AdjacencyList.h"
-#include "Queue.h"
+#include "queue.h"
 #include "CampusGraph.h"
 
 void printHeader(const std::string& title)
@@ -26,14 +26,14 @@ void test_lm()
 {
     LocationManager lm;
     
-    int id1 = lm.addLocation("Library");
-    int id2 = lm.addLocation("SU Help Desk");
-    int id3 = lm.addLocation("Sports Complex");
-
+    int id1 = lm.addLocation("Study Room G001", 0, "Library");
+    int id2 = lm.addLocation("SU Help Desk", 0, "Service");
+    int id3 = lm.addLocation("ATM121", 1, "ATM");
+    
     std::cout << "IDs assigned:\n";
-    std::cout << "Library: " << id1 << "\n";
+    std::cout << "Study Room G001: " << id1 << "\n";
     std::cout << "SU Help Desk: " << id2 << "\n";
-    std::cout << "Sports Complex: " << id3 << "\n";
+    std::cout << "ATM121: " << id3 << "\n";
 
     // Getting location name by id
     std::cout << "Location with ID 1: " << lm.getLocationName(1) << "\n"; 
@@ -135,24 +135,23 @@ void test_shortestPath()
 {
     CampusGraph myCampus;
 
-    for (const auto &s: {"A", "B", "C", "D", "E"})
-        myCampus.addLocation(s);
-
-    myCampus.addEdge("A", "C");
-
-    for (const auto &s: {"B", "D", "E"})
-        myCampus.addEdge("C", s);
-
-    for (const auto &s: {"B", "E"})
-        myCampus.addEdge("D", s);
+    myCampus.addLocation("CP001", 0, "building");
+    myCampus.addLocation("CP019", 0, "building");
+    myCampus.addLocation("CP072", 0, "building");
+    myCampus.addLocation("P124", 1, "building");  
+    myCampus.addLocation("P109", 1, "building");  
+    
+    // Add edges between locations
+    myCampus.addEdge("CP001", "CP072");
+    myCampus.addEdge("CP072", "CP019");
+    myCampus.addEdge("CP072", "P124");
+    myCampus.addEdge("CP072", "P109");
+    myCampus.addEdge("P124", "P109");
 
     myCampus.comp_report(0);
     
-    std::string pairs[4][2] = {{"A", "C"}, {"A", "D"}, {"A", "E"}, {"B", "E"} };
+    std::string pairs[4][2] = {{"CP001", "CP072"}, {"CP001", "P124"}, {"CP001", "P109"}, {"CP019", "P109"}};
     Vector<Vector<std::string>> paths;
-
-    // Paths should be, in order: A → C, C → A, A → C → D, D → C → A,
-    // A → C → E, E → C → A, (B → D → E OR B → C → E), (E → D → B OR E → C → B)
 
     int curr_index;
     for (int i = 0; i < 4; i++)
@@ -168,7 +167,9 @@ void test_shortestPath()
             else std::cout << "\n";
         }
         std::cout << pairs[i][1] << " is " << myCampus.getDist(pairs[i][1]) << " units away from " << pairs[i][0] << '\n';
-        myCampus.comp_report(1); myCampus.comp_report(2); myCampus.reset_comp(); 
+        myCampus.comp_report(1); 
+        myCampus.comp_report(2); 
+        myCampus.reset_comp(); 
 
         paths.push_back(myCampus.BFS(pairs[i][1], pairs[i][0]));
         curr_index++;
@@ -181,7 +182,9 @@ void test_shortestPath()
             else std::cout << "\n";
         }
         std::cout << pairs[i][0] << " is " << myCampus.getDist(pairs[i][0]) << " unit(s) away from " << pairs[i][1] << '\n';
-        myCampus.comp_report(1); myCampus.comp_report(2); myCampus.reset_comp();
+        myCampus.comp_report(1); 
+        myCampus.comp_report(2); 
+        myCampus.reset_comp();
     }
 
     myCampus.comp_report(3);
@@ -191,41 +194,40 @@ void test_reachable()
 {
     CampusGraph myCampus;
 
-    // Adding all 5 locations to the graph
-    for (const auto &s: {"A", "B", "C", "D", "E"})
-        myCampus.addLocation(s);
-
-    // A connects to C
-    myCampus.addEdge("A", "C");
-
-    // C connects to B, D, and E 
-    for (const auto &s: {"B", "D", "E"})
-        myCampus.addEdge("C", s);
-
-    // D connects to B and E
-    for (const auto &s: {"B", "E"})
-        myCampus.addEdge("D", s);
+    // Adding all locations to the graph
+    myCampus.addLocation("CP001", 0, "building");
+    myCampus.addLocation("CP019", 0, "building");
+    myCampus.addLocation("CP072", 0, "building");
+    myCampus.addLocation("P124", 1, "building");  
+    myCampus.addLocation("P109", 1, "building");  
+    
+    // Add edges
+    myCampus.addEdge("CP001", "CP072");
+    myCampus.addEdge("CP072", "CP019");
+    myCampus.addEdge("CP072", "P124");
+    myCampus.addEdge("CP072", "P109");
+    myCampus.addEdge("P124", "P109");
 
     // F is isolated, so no edges connect it to the rest of the graph
-    myCampus.addLocation("F");
+    myCampus.addLocation("F001", 2, "isolated");
 
     myCampus.comp_report(0);
 
     // We test 3 sources
-    std::string sources[] = {"A", "C", "F"};
+    std::string sources[] = {"CP001", "P124", "F001"};
     Vector<Vector<std::string>> results;
 
     // Expected:
-    // A: Should reach C, B, D, E 
-    // C: Should reach A, B, D, E 
-    // F: Isolated
+    // CP001: Should reach CP072, CP019, P124, P109
+    // P124: Should reach P109, CP072, CP001, CP019
+    // F001: Isolated (no reachable locations)
 
     int curr_index;
 
-    // Loop through each source/from and we run BFS in reachability mode on it
+    // Loop through each source/from and run BFS in reachability mode
     for (int i = 0; i < 3; i++)
     {
-        // Storing the result of getReachableLocations from sources[i]
+        // Storing the result of BFS reachability from sources[i]
         results.push_back(myCampus.BFS(sources[i]));
         curr_index = results.getSize() - 1;
 
@@ -241,7 +243,8 @@ void test_reachable()
 
         // The total count, so we can verify the expected number of reachable locations
         std::cout << "Total: " << results[curr_index].getSize() << " locations reachable from " << sources[i] << '\n';
-        myCampus.comp_report(1); myCampus.reset_comp();
+        myCampus.comp_report(1); 
+        myCampus.reset_comp();
     }
 
     myCampus.comp_report(3);
