@@ -98,31 +98,30 @@ Note that
 - **GraphState** : Holds `visited[]`, `parent[]`, and `distance[]` arrays for traversal
 - **Queue**:  For BFS traversal (implemented using doubly-linked list)
 - **Complexity** : Its main aim aim is to track the algorithm operations to demonstrate actual time complexity. It is used with BFS and shortest path algorithms.
-## How Our Data Structures Connect (CampusGraph)
 
 ## Why We Used a Binary Min-Heap with Lazy Deletion
 
 For Dijkstra’s algorithm, we used a binary min-heap with lazy deletion instead of a Fibonacci heap.
 
-On paper, Fibonacci heaps have a better theoretical complexity. Their main advantage is that `decrease-key` takes \(O(1)\) amortized time instead of \(O(\log V)\). Since Dijkstra may update distances many times while relaxing edges, this gives Fibonacci heap Dijkstra a theoretical complexity of:
+On paper, Fibonacci heaps have a better theoretical complexity. Their main advantage is that `decrease-key` takes $O(1)$ amortized time instead of $O(\log V)$. Since Dijkstra may update distances many times while relaxing edges, this gives Fibonacci heap Dijkstra a theoretical complexity of:
 
-\[
+$$
 O(V \log V + E)
-\]
+$$
 
 instead of the binary heap version, which is usually:
 
-\[
+$$
 O((V + E)\log V)
-\]
+$$
 
-This matters more when the graph is dense. For example, if a floor has many rooms and many direct paths between them, the number of edges can grow close to \(V^2\). With 20 rooms, a fully connected floor could have:
+This matters more when the graph is dense. For example, if a floor has many rooms and many direct paths between them, the number of edges can grow close to $V^2$. With 20 rooms, a fully connected floor could have:
 
-\[
+$$
 \frac{20(20-1)}{2} = 190
-\]
+$$
 
-edges on that floor alone. So, in theory, Fibonacci heaps look attractive when \(E\) becomes much larger than \(V\).
+edges on that floor alone. So, in theory, Fibonacci heaps look attractive when $E$ becomes much larger than $V$.
 
 However, the better asymptotic complexity does not always translate into faster performance in practice. Lewis (2023), in *A Comparison of Dijkstra's Algorithm Using Fibonacci Heaps, Binary Heaps, and Self-Balancing Binary Trees*, compares several Dijkstra implementations and notes that the fastest method is not always the one with the lowest asymptotic complexity. The paper supports this with empirical results across different graph types.  
 Link: https://arxiv.org/abs/2303.10034
@@ -139,6 +138,9 @@ Lazy deletion avoids this. When Dijkstra finds a better distance, we simply push
 In other words, lazy deletion trades a small amount of extra heap storage for a much simpler implementation. Instead of modifying an old heap entry in place, we allow the heap to temporarily contain both the old distance and the improved distance for the same node. Because the heap always removes the smallest distance first, the better entry will be processed before the outdated one. When the outdated entry appears later, Dijkstra can recognize that the node has already been finalized and ignore it.
 
 This makes the implementation much simpler. The heap may contain extra old entries, but for our campus graph this is not a serious memory issue. The result is still efficient, easier to debug, and more appropriate for the scope of this project.
+
+## How Our Data Structures Connect (CampusGraph)
+
 
 ```cpp
 class CampusGraph {
