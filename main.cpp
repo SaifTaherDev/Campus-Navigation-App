@@ -13,6 +13,52 @@ void printHeader(const std::string& title)
     std::cout << "============================================\n";
 }
 
+void printPath(const Vector<std::string>& path)
+{
+    if (path.getSize() == 0)
+    {
+        std::cout << "No path returned.\n";
+        return;
+    }
+
+    for (int i = 0; i < path.getSize(); i++)
+    {
+        std::cout << path[i];
+
+        if (i != path.getSize() - 1)
+            std::cout << " -> ";
+    }
+
+    std::cout << "\n";
+}
+
+void buildCampus(CampusGraph& myCampus)
+{
+    // Floor 0 locations
+    myCampus.addLocation("CP001",     0, "building");
+    myCampus.addLocation("CP019",     0, "building");
+    myCampus.addLocation("CP072",     0, "building");
+    myCampus.addLocation("STAIRS_F0", 0, "stairs");
+
+    // Floor 1 locations
+    myCampus.addLocation("STAIRS_F1", 1, "stairs");
+    myCampus.addLocation("P124",      1, "building");
+    myCampus.addLocation("P109",      1, "building");
+
+    // Floor 0 hallway connections
+    myCampus.addEdge("CP001", "CP072",     4);
+    myCampus.addEdge("CP072", "CP019",     2);
+    myCampus.addEdge("CP072", "STAIRS_F0", 2);
+
+    // Stair crossing (auto-labeled "stairs" by isCrossLevel)
+    myCampus.addEdge("STAIRS_F0", "STAIRS_F1", 3);
+
+    // Floor 1 hallway connections
+    myCampus.addEdge("STAIRS_F1", "P124", 4);
+    myCampus.addEdge("STAIRS_F1", "P109", 2);
+    myCampus.addEdge("P124",      "P109", 1);
+}
+
 void test_lev()
 {
     std::string s1("zzyyxxt"), s2("yyyxxx"), s3("potato"), s4("tomatos");
@@ -25,24 +71,26 @@ void test_lev()
 void test_lm()
 {
     LocationManager lm;
-    
+
     int id1 = lm.addLocation("Study Room G001", 0, "Library");
     int id2 = lm.addLocation("SU Help Desk", 0, "Service");
     int id3 = lm.addLocation("ATM121", 1, "ATM");
-    
+
     std::cout << "IDs assigned:\n";
     std::cout << "Study Room G001: " << id1 << "\n";
     std::cout << "SU Help Desk: " << id2 << "\n";
     std::cout << "ATM121: " << id3 << "\n";
 
-    // Getting location name by id
-    std::cout << "Location with ID 1: " << lm.getLocationName(1) << "\n"; 
+    // Getting location name by id.
+    std::cout << "Location with ID 1: " << lm.getLocationName(1) << "\n";
 
-    // Testing invalid ID access
-    try {
+    // Checking that invalid IDs are handled correctly.
+    try
+    {
         std::cout << "Location with invalid ID 10: " << lm.getLocationName(10) << "\n";
     }
-    catch (const std::runtime_error& e) {
+    catch (const std::runtime_error& e)
+    {
         std::cout << "Caught exception: " << e.what() << "\n";
     }
 
@@ -59,9 +107,9 @@ void test_hash()
 
     std::string tests[] = {"Reyna", "Raze", "Aatrox", "Yone", "Centurion AX", "Obj. 260"};
 
-    for (const std::string &s: tests)
+    for (const std::string& s : tests)
     {
-        if(table.contains(s))
+        if (table.contains(s))
             std::cout << "Table contains " << s;
         else
             std::cout << "Table does not contain " << s;
@@ -69,21 +117,24 @@ void test_hash()
         std::cout << '\n';
     }
 
-    for (const std::string &s: tests)
+    for (const std::string& s : tests)
     {
-        try{
+        try
+        {
             int val = table.search(s);
             std::cout << "The value for " << s << " is " << val;
-        } catch(std::exception e)
+        }
+        catch (const std::exception& e)
         {
             std::cout << "The table does not contain " << s;
         }
+
         std::cout << '\n';
     }
-
 }
 
-void test_adj() {
+void test_adj()
+{
     AdjacencyList a;
 
     a.initialize(3);
@@ -98,7 +149,8 @@ void test_adj() {
     std::cout << "\nNeighbors of 0:\n";
     Vector<Edge> neighbors = a.getNeighbors(0);
 
-    for (int i = 0; i < neighbors.getSize(); i++) {
+    for (int i = 0; i < neighbors.getSize(); i++)
+    {
         std::cout << "to = " << neighbors[i].getTo()
                   << ", weight = " << neighbors[i].getWeight() << "\n";
     }
@@ -110,7 +162,8 @@ void test_adj() {
               << (a.hasEdge(2, 1) ? "Yes" : "No") << "\n";
 }
 
-void test_queue() {
+void test_queue()
+{
     Queue q;
 
     q.enqueueRear(10);
@@ -128,62 +181,48 @@ void test_queue() {
     q.print();
 }
 
-// Test shortest path via this graph:
-// https://drive.google.com/file/d/1wvpOML2-_EfDISo6HGbxv1vUTO-hix4Q/view?usp=sharing
-// This fnxn tests both complexity tracking and BFS
 void test_shortestPath()
 {
     CampusGraph myCampus;
-
-    myCampus.addLocation("CP001", 0, "building");
-    myCampus.addLocation("CP019", 0, "building");
-    myCampus.addLocation("CP072", 0, "building");
-    myCampus.addLocation("P124", 1, "building");  
-    myCampus.addLocation("P109", 1, "building");  
-    
-    // Add edges between locations
-    myCampus.addEdge("CP001", "CP072");
-    myCampus.addEdge("CP072", "CP019");
-    myCampus.addEdge("CP072", "P124");
-    myCampus.addEdge("CP072", "P109");
-    myCampus.addEdge("P124", "P109");
+    buildCampus(myCampus);
 
     myCampus.comp_report(0);
-    
-    std::string pairs[4][2] = {{"CP001", "CP072"}, {"CP001", "P124"}, {"CP001", "P109"}, {"CP019", "P109"}};
-    Vector<Vector<std::string>> paths;
 
-    int curr_index;
+    std::string pairs[4][2] = {
+        {"CP001", "CP072"},
+        {"CP001", "P124"},
+        {"CP001", "P109"},
+        {"CP019", "P109"}
+    };
+
     for (int i = 0; i < 4; i++)
     {
-        paths.push_back(myCampus.BFS(pairs[i][0], pairs[i][1]));
-        curr_index = paths.getSize() - 1;
+        Vector<std::string> path = myCampus.BFS(pairs[i][0], pairs[i][1]);
 
-        std::cout << "\n\nShortest path between " << pairs[i][0] << " and " << pairs[i][1] << " is: ";
-        for (int j = 0; j < paths[curr_index].getSize(); j++)
-        {
-            std::cout << paths[curr_index][j];
-            if (j != paths[curr_index].getSize() - 1) std::cout << " → ";
-            else std::cout << "\n";
-        }
-        std::cout << pairs[i][1] << " is " << myCampus.getDist(pairs[i][1]) << " units away from " << pairs[i][0] << '\n';
-        myCampus.comp_report(1); 
-        myCampus.comp_report(2); 
-        myCampus.reset_comp(); 
+        std::cout << "\n\nShortest BFS path between "
+                  << pairs[i][0] << " and " << pairs[i][1] << " is: ";
+        printPath(path);
 
-        paths.push_back(myCampus.BFS(pairs[i][1], pairs[i][0]));
-        curr_index++;
-        
-        std::cout << "\n\nShortest path between " << pairs[i][1] << " and " << pairs[i][0] << " is: ";
-        for (int j = 0; j < paths[curr_index].getSize(); j++)
-        {
-            std::cout << paths[curr_index][j];
-            if (j != paths[curr_index].getSize() - 1) std::cout << " → ";
-            else std::cout << "\n";
-        }
-        std::cout << pairs[i][0] << " is " << myCampus.getDist(pairs[i][0]) << " unit(s) away from " << pairs[i][1] << '\n';
-        myCampus.comp_report(1); 
-        myCampus.comp_report(2); 
+        std::cout << pairs[i][1] << " is "
+                  << myCampus.getDist(pairs[i][1])
+                  << " unit(s) away from " << pairs[i][0] << '\n';
+
+        myCampus.comp_report(1);
+        myCampus.comp_report(2);
+        myCampus.reset_comp();
+
+        Vector<std::string> reversePath = myCampus.BFS(pairs[i][1], pairs[i][0]);
+
+        std::cout << "\n\nShortest BFS path between "
+                  << pairs[i][1] << " and " << pairs[i][0] << " is: ";
+        printPath(reversePath);
+
+        std::cout << pairs[i][0] << " is "
+                  << myCampus.getDist(pairs[i][0])
+                  << " unit(s) away from " << pairs[i][1] << '\n';
+
+        myCampus.comp_report(1);
+        myCampus.comp_report(2);
         myCampus.reset_comp();
     }
 
@@ -193,86 +232,151 @@ void test_shortestPath()
 void test_reachable()
 {
     CampusGraph myCampus;
+    buildCampus(myCampus);
 
-    // Adding all locations to the graph
-    myCampus.addLocation("CP001", 0, "building");
-    myCampus.addLocation("CP019", 0, "building");
-    myCampus.addLocation("CP072", 0, "building");
-    myCampus.addLocation("P124", 1, "building");  
-    myCampus.addLocation("P109", 1, "building");  
-    
-    // Add edges
-    myCampus.addEdge("CP001", "CP072");
-    myCampus.addEdge("CP072", "CP019");
-    myCampus.addEdge("CP072", "P124");
-    myCampus.addEdge("CP072", "P109");
-    myCampus.addEdge("P124", "P109");
-
-    // F is isolated, so no edges connect it to the rest of the graph
+    // Adding one isolated location to test the empty reachable case.
     myCampus.addLocation("F001", 2, "isolated");
 
     myCampus.comp_report(0);
 
-    // We test 3 sources
     std::string sources[] = {"CP001", "P124", "F001"};
-    Vector<Vector<std::string>> results;
 
-    // Expected:
-    // CP001: Should reach CP072, CP019, P124, P109
-    // P124: Should reach P109, CP072, CP001, CP019
-    // F001: Isolated (no reachable locations)
-
-    int curr_index;
-
-    // Loop through each source/from and run BFS in reachability mode
     for (int i = 0; i < 3; i++)
     {
-        // Storing the result of BFS reachability from sources[i]
-        results.push_back(myCampus.BFS(sources[i]));
-        curr_index = results.getSize() - 1;
+        Vector<std::string> reachable = myCampus.BFS(sources[i]);
 
         std::cout << "\n\nReachable from " << sources[i] << ": ";
 
-        // Printing each reachable location in BFS traversal order (separated by commas)
-        for (int j = 0; j < results[curr_index].getSize(); j++)
+        if (reachable.getSize() == 0)
         {
-            std::cout << results[curr_index][j];
-            if (j != results[curr_index].getSize() - 1) std::cout << ", ";
-            else std::cout << "\n";
+            std::cout << "No reachable locations";
+        }
+        else
+        {
+            for (int j = 0; j < reachable.getSize(); j++)
+            {
+                std::cout << reachable[j];
+
+                if (j != reachable.getSize() - 1)
+                    std::cout << ", ";
+            }
         }
 
-        // The total count, so we can verify the expected number of reachable locations
-        std::cout << "Total: " << results[curr_index].getSize() << " locations reachable from " << sources[i] << '\n';
-        myCampus.comp_report(1); 
+        std::cout << "\nTotal: "
+                  << reachable.getSize()
+                  << " locations reachable from " << sources[i] << '\n';
+
+        myCampus.comp_report(1);
         myCampus.reset_comp();
     }
 
     myCampus.comp_report(3);
 }
 
+void test_dijkstra()
+{
+    CampusGraph myCampus;
+    buildCampus(myCampus);
+
+    std::string pairs[4][2] = {
+        {"CP001", "CP072"},
+        {"CP001", "P124"},
+        {"CP001", "P109"},
+        {"CP019", "P109"}
+    };
+
+    for (int i = 0; i < 4; i++)
+    {
+        Vector<std::string> path = myCampus.dijkstra(pairs[i][0], pairs[i][1]);
+
+        std::cout << "\n\nShortest weighted path between "
+                  << pairs[i][0] << " and " << pairs[i][1] << " is: ";
+        printPath(path);
+
+        if (path.getSize() > 0)
+        {
+            std::cout << pairs[i][1] << " is "
+                      << myCampus.getDist(pairs[i][1])
+                      << " unit(s) away from " << pairs[i][0] << '\n';
+        }
+
+        std::cout << "Cache size: " << myCampus.getCacheSize() << "\n";
+        myCampus.comp_report(2);
+        myCampus.comp_report(3);
+        myCampus.reset_comp();
+    }
+}
+
+void test_pathCache()
+{
+    CampusGraph myCampus;
+    buildCampus(myCampus);
+
+    std::cout << "Cache size before Dijkstra: "
+              << myCampus.getCacheSize() << "\n";
+
+    Vector<std::string> firstPath = myCampus.dijkstra("CP001", "P109");
+
+    std::cout << "\nFirst path from CP001 to P109:\n";
+    printPath(firstPath);
+
+    std::cout << "Cache size after first call: "
+              << myCampus.getCacheSize() << "\n";
+
+    Vector<std::string> secondPath = myCampus.dijkstra("CP001", "P109");
+
+    std::cout << "\nSecond path from CP001 to P109, should come from cache:\n";
+    printPath(secondPath);
+
+    std::cout << "Cache size after second call: "
+              << myCampus.getCacheSize() << "\n";
+
+    Vector<std::string> reversePath = myCampus.dijkstra("P109", "CP001");
+
+    std::cout << "\nReverse path from P109 to CP001, should also use the cache:\n";
+    printPath(reversePath);
+
+    std::cout << "Cache size after reverse call: "
+              << myCampus.getCacheSize() << "\n";
+}
+
+void test_noPath()
+{
+    CampusGraph myCampus;
+
+    myCampus.addLocation("A", 0, "building");
+    myCampus.addLocation("B", 0, "building");
+    myCampus.addLocation("C", 0, "building");
+    myCampus.addLocation("D", 0, "building");
+
+    myCampus.addEdge("A", "B", 1);
+    myCampus.addEdge("C", "D", 1);
+
+    std::cout << "Trying to find a weighted path from A to D:\n";
+
+    Vector<std::string> path = myCampus.dijkstra("A", "D");
+    printPath(path);
+}
+
 void test_complexity()
 {
-     // create object
     Complexity comp;
 
-    // simulate some operations
-    comp.countNodeVisit(5);        // visited 5 nodes
-    comp.countEdgeTraversal(8);    // traversed 8 edges
-    comp.countOperation(20);       // 20 general operations
-    
+    // Simulating some counted work.
+    comp.countNodeVisit(5);
+    comp.countEdgeTraversal(8);
+    comp.countOperation(20);
+
     comp.countNodeVisit(3);
     comp.countEdgeTraversal(4);
     comp.countOperation(10);
 
-    // print individual values
     std::cout << "Node Visits: " << comp.getNodeVisits() << '\n';
     std::cout << "Edge Traversals: " << comp.getEdgeTraversals() << '\n';
     std::cout << "Total Operations: " << comp.getOperations() << '\n';
 
-    // display report
     comp.displayReport();
 
-    // test reset
     comp.reset();
     std::cout << "\nAfter reset:\n";
     comp.displayReport();
@@ -295,11 +399,20 @@ int main()
     printHeader("TESTING: QUEUE");
     test_queue();
 
-    printHeader("TESTING: SHORTEST PATH (BFS)");
+    printHeader("TESTING: SHORTEST PATH USING BFS");
     test_shortestPath();
 
-    printHeader("TESTING: REACHABLE");
+    printHeader("TESTING: REACHABLE LOCATIONS");
     test_reachable();
+
+    printHeader("TESTING: DIJKSTRA");
+    test_dijkstra();
+
+    printHeader("TESTING: PATH CACHE");
+    test_pathCache();
+
+    printHeader("TESTING: NO PATH CASE");
+    test_noPath();
 
     printHeader("TESTING: COMPLEXITY");
     test_complexity();
