@@ -100,6 +100,46 @@ Note that
 - **Complexity** : Its main aim aim is to track the algorithm operations to demonstrate actual time complexity. It is used with BFS and shortest path algorithms.
 ## How Our Data Structures Connect (CampusGraph)
 
+## Why We Used a Binary Min-Heap with Lazy Deletion
+
+For Dijkstra’s algorithm, we used a binary min-heap with lazy deletion instead of a Fibonacci heap.
+
+On paper, Fibonacci heaps have a better theoretical complexity. Their main advantage is that `decrease-key` takes \(O(1)\) amortized time instead of \(O(\log V)\). Since Dijkstra may update distances many times while relaxing edges, this gives Fibonacci heap Dijkstra a theoretical complexity of:
+
+\[
+O(V \log V + E)
+\]
+
+instead of the binary heap version, which is usually:
+
+\[
+O((V + E)\log V)
+\]
+
+This matters more when the graph is dense. For example, if a floor has many rooms and many direct paths between them, the number of edges can grow close to \(V^2\). With 20 rooms, a fully connected floor could have:
+
+\[
+\frac{20(20-1)}{2} = 190
+\]
+
+edges on that floor alone. So, in theory, Fibonacci heaps look attractive when \(E\) becomes much larger than \(V\).
+
+However, the better asymptotic complexity does not always translate into faster performance in practice. Lewis (2023), in *A Comparison of Dijkstra's Algorithm Using Fibonacci Heaps, Binary Heaps, and Self-Balancing Binary Trees*, compares several Dijkstra implementations and notes that the fastest method is not always the one with the lowest asymptotic complexity. The paper supports this with empirical results across different graph types.  
+Link: https://arxiv.org/abs/2303.10034
+
+A major reason for this is how the heap is stored in memory. A binary heap is stored as a flat array, which makes it simple and cache-friendly. When the CPU loads part of the array into cache, nearby elements are likely to be loaded too, making later accesses faster. A Fibonacci heap, on the other hand, is made of separate nodes connected by pointers. These nodes may be scattered in memory, so following pointers can cause more cache misses. Larkin, Sen, and Tarjan (2014), in *A Back-to-Basics Empirical Study of Priority Queues*, found that L1 cache miss rate is strongly correlated with wall-clock time in priority queue implementations.  
+Link: https://arxiv.org/abs/1403.0252
+
+There is also a code complexity issue. Fibonacci heaps are much harder to implement correctly, especially compared to a binary heap. Since this project already uses custom data structures, keeping Dijkstra understandable and reliable was more important than using a more complicated structure for a theoretical gain that may not appear at our scale.
+
+Within binary heaps, we also chose lazy deletion instead of implementing a full `decrease-key` operation. With proper `decrease-key`, whenever we find a better distance to a node, we would need to find that node inside the heap and update its value. That means the heap would need an extra lookup table tracking where each node currently sits in the heap array. Every swap inside the heap would then also need to update that lookup table.
+
+Lazy deletion avoids this. When Dijkstra finds a better distance, we simply push the new distance into the heap and leave the older entry there. Later, if the old entry is popped, we check whether that node was already finalized. If it was, we skip it.
+
+In other words, lazy deletion trades a small amount of extra heap storage for a much simpler implementation. Instead of modifying an old heap entry in place, we allow the heap to temporarily contain both the old distance and the improved distance for the same node. Because the heap always removes the smallest distance first, the better entry will be processed before the outdated one. When the outdated entry appears later, Dijkstra can recognize that the node has already been finalized and ignore it.
+
+This makes the implementation much simpler. The heap may contain extra old entries, but for our campus graph this is not a serious memory issue. The result is still efficient, easier to debug, and more appropriate for the scope of this project.
+
 ```cpp
 class CampusGraph {
 private:
