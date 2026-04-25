@@ -113,16 +113,31 @@ class Vector {
             return !((*this) == other);
         }
 
-        void push_back(const T& value){
-            // If Capacity is full, resize
-            if (size == capacity){
-                resize(capacity * 2);
+        // reserve() is used when we want to make sure there is enough space before adding elements.
+        // It still uses resize(), but lets us choose how aggressively the array should grow.
+        void reserve(int newCapacity, float expansionCoeff = 2.0) {
+            if (newCapacity <= capacity) return;
+
+            // Making sure the growth factor is at least 1,
+            // so the final capacity does not end up smaller than what we need.
+            if (expansionCoeff < 1.0) expansionCoeff = 1.0;
+
+            // Growing based on the current capacity.
+            // If that is still not enough, growing exactly to newCapacity.
+            int expandedCapacity = static_cast<int>(capacity * expansionCoeff);
+            if (expandedCapacity < newCapacity) expandedCapacity = newCapacity;
+
+            resize(expandedCapacity);
+        }
+
+        void push_back(const T& value) {
+            // Checking if the array is full before adding the new value.
+            if (size == capacity) {
+                reserve(size + 1, 2.0);
             }
 
-            // Inserting new element at the end
+            // Adding the value at the first empty position.
             data[size] = value;
-
-            // Increasing size
             size++;
         }
 
