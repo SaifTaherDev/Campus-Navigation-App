@@ -6,6 +6,9 @@
 #include "queue.h"
 #include "CampusGraph.h"
 
+// Forward declare the function from campusData.cpp
+void loadNodes(CampusGraph& graph, const std::string& filename);
+
 void printHeader(const std::string& title)
 {
     std::cout << "\n============================================\n";
@@ -34,29 +37,22 @@ void printPath(const Vector<std::string>& path)
 
 void buildCampus(CampusGraph& myCampus)
 {
-    // Floor 0 locations
-    myCampus.addLocation("CP001",     0, "building");
-    myCampus.addLocation("CP019",     0, "building");
-    myCampus.addLocation("CP072",     0, "building");
-    myCampus.addLocation("STAIRS_F0", 0, "stairs");
+    // Each loadNodes call reads a CSV and adds all its locations to the graph.
+    // No edges are created here. loadNodes only populates nodes.
+    loadNodes(myCampus, "Plaza.csv");    
+    loadNodes(myCampus, "First.csv");    
+    loadNodes(myCampus, "Second.csv");   
+    loadNodes(myCampus, "classes.csv");  
+    loadNodes(myCampus, "stairs.csv");   
 
-    // Floor 1 locations
-    myCampus.addLocation("STAIRS_F1", 1, "stairs");
-    myCampus.addLocation("P124",      1, "building");
-    myCampus.addLocation("P109",      1, "building");
-
-    // Floor 0 hallway connections
-    myCampus.addEdge("CP001", "CP072",     4);
-    myCampus.addEdge("CP072", "CP019",     2);
-    myCampus.addEdge("CP072", "STAIRS_F0", 2);
-
-    // Stair crossing (auto-labeled "stairs" by isCrossLevel)
-    myCampus.addEdge("STAIRS_F0", "STAIRS_F1", 3);
-
-    // Floor 1 hallway connections
-    myCampus.addEdge("STAIRS_F1", "P124", 4);
-    myCampus.addEdge("STAIRS_F1", "P109", 2);
-    myCampus.addEdge("P124",      "P109", 1);
+    // Temporary test edges until real edge data is available.
+    // Weights are auto-computed from code numbers (no explicit weight passed).
+    myCampus.addEdge("CP16", "CP17");   // Floor 0: classroom to classroom
+    myCampus.addEdge("CP17", "CP18");   // Floor 0: classroom to classroom
+    myCampus.addEdge("CP18", "CP19");   // Floor 0: classroom to classroom
+    myCampus.addEdge("CP17", "ST00");   // Floor 0: classroom to staircase
+    myCampus.addEdge("ST00", "1001");   // Stairs: ground to floor 1
+    myCampus.addEdge("1001", "1002");   // Floor 1: office to office
 }
 
 void test_lev()
@@ -72,14 +68,14 @@ void test_lm()
 {
     LocationManager lm;
 
-    int id1 = lm.addLocation("Study Room G001", 0, "Library");
-    int id2 = lm.addLocation("SU Help Desk", 0, "Service");
-    int id3 = lm.addLocation("ATM121", 1, "ATM");
+    int id1 = lm.addLocation("Computer",           "Lab",    "Engineering Service Center", "P006", 0);
+    int id2 = lm.addLocation("Department Office",  "Office", "Petroleum Dpt.",             "1001", 1);
+    int id3 = lm.addLocation("Stairs #0",          "Stairs", "Quick",                      "ST00", -1);
 
     std::cout << "IDs assigned:\n";
-    std::cout << "Study Room G001: " << id1 << "\n";
-    std::cout << "SU Help Desk: " << id2 << "\n";
-    std::cout << "ATM121: " << id3 << "\n";
+    std::cout << "Computer (P006): " << id1 << "\n";
+    std::cout << "Department Office (1001): " << id2 << "\n";
+    std::cout << "Stairs #0 (ST00): " << id3 << "\n";
 
     // Getting location name by id.
     std::cout << "Location with ID 1: " << lm.getLocationName(1) << "\n";
@@ -189,10 +185,10 @@ void test_shortestPath()
     myCampus.comp_report(0);
 
     std::string pairs[4][2] = {
-        {"CP001", "CP072"},
-        {"CP001", "P124"},
-        {"CP001", "P109"},
-        {"CP019", "P109"}
+        {"CP16", "CP18"},
+        {"CP16", "1001"},
+        {"CP16", "1002"},
+        {"CP19", "1002"}
     };
 
     for (int i = 0; i < 4; i++)
@@ -235,11 +231,11 @@ void test_reachable()
     buildCampus(myCampus);
 
     // Adding one isolated location to test the empty reachable case.
-    myCampus.addLocation("F001", 2, "isolated");
+    myCampus.addLocation("Isolated Room", "building", "", "F001", 2);
 
     myCampus.comp_report(0);
 
-    std::string sources[] = {"CP001", "P124", "F001"};
+    std::string sources[] = {"CP16", "1001", "F001"};
 
     for (int i = 0; i < 3; i++)
     {
@@ -279,10 +275,10 @@ void test_dijkstra()
     buildCampus(myCampus);
 
     std::string pairs[4][2] = {
-        {"CP001", "CP072"},
-        {"CP001", "P124"},
-        {"CP001", "P109"},
-        {"CP019", "P109"}
+        {"CP16", "CP18"},
+        {"CP16", "1001"},
+        {"CP16", "1002"},
+        {"CP19", "1002"}
     };
 
     for (int i = 0; i < 4; i++)
@@ -315,25 +311,25 @@ void test_pathCache()
     std::cout << "Cache size before Dijkstra: "
               << myCampus.getCacheSize() << "\n";
 
-    Vector<std::string> firstPath = myCampus.dijkstra("CP001", "P109");
+    Vector<std::string> firstPath = myCampus.dijkstra("CP16", "1002");
 
-    std::cout << "\nFirst path from CP001 to P109:\n";
+    std::cout << "\nFirst path from CP16 to 1002:\n";
     printPath(firstPath);
 
     std::cout << "Cache size after first call: "
               << myCampus.getCacheSize() << "\n";
 
-    Vector<std::string> secondPath = myCampus.dijkstra("CP001", "P109");
+    Vector<std::string> secondPath = myCampus.dijkstra("CP16", "1002");
 
-    std::cout << "\nSecond path from CP001 to P109, should come from cache:\n";
+    std::cout << "\nSecond path from CP16 to 1002, should come from cache:\n";
     printPath(secondPath);
 
     std::cout << "Cache size after second call: "
               << myCampus.getCacheSize() << "\n";
 
-    Vector<std::string> reversePath = myCampus.dijkstra("P109", "CP001");
+    Vector<std::string> reversePath = myCampus.dijkstra("1002", "CP16");
 
-    std::cout << "\nReverse path from P109 to CP001, should also use the cache:\n";
+    std::cout << "\nReverse path from 1002 to CP16, should also use the cache:\n";
     printPath(reversePath);
 
     std::cout << "Cache size after reverse call: "
@@ -344,13 +340,13 @@ void test_noPath()
 {
     CampusGraph myCampus;
 
-    myCampus.addLocation("A", 0, "building");
-    myCampus.addLocation("B", 0, "building");
-    myCampus.addLocation("C", 0, "building");
-    myCampus.addLocation("D", 0, "building");
+    myCampus.addLocation("A", "building", "", "A", 0);
+    myCampus.addLocation("B", "building", "", "B", 0);
+    myCampus.addLocation("C", "building", "", "C", 0);
+    myCampus.addLocation("D", "building", "", "D", 0);
 
-    myCampus.addEdge("A", "B", 1);
-    myCampus.addEdge("C", "D", 1);
+    myCampus.addEdge("A", "B");
+    myCampus.addEdge("C", "D");
 
     std::cout << "Trying to find a weighted path from A to D:\n";
 
@@ -380,6 +376,19 @@ void test_complexity()
     comp.reset();
     std::cout << "\nAfter reset:\n";
     comp.displayReport();
+}
+
+
+void load_and_dump()
+{
+    CampusGraph myCampus;
+
+
+    buildCampus(myCampus);
+
+    std::cout << "Writing all nodes to ALLNODES.txt...\n";
+    myCampus.dumpNodesToFile("ALLNODES.txt");
+    std::cout << "Done!\n";
 }
 
 int main()
@@ -416,6 +425,9 @@ int main()
 
     printHeader("TESTING: COMPLEXITY");
     test_complexity();
+
+    printHeader("TESTING: DATA LOADING AND DUMPING");
+    load_and_dump();
 
     return 0;
 }

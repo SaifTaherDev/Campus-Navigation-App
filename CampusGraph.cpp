@@ -1,6 +1,7 @@
 #include <iostream>
 #include "CampusGraph.h"
 #include "PathCache.h"
+#include "Node.h"
 
 CampusGraph::CampusGraph()
 {
@@ -12,19 +13,27 @@ CampusGraph::CampusGraph()
     n_vertices = n_edges = 0;
 }
 
-void CampusGraph::addLocation(const std::string& name, int level, const std::string& type)
+void CampusGraph::addLocation(const std::string& name, const std::string& type, const std::string& section, const std::string& code, int level)
 {
-    if (hasLocation(name)){
+    // Define the unique key as the code
+    std::string key = code;
+
+    // Checking if the loc already exists using the HashMap.
+    // The Hashmap is our source of truth for key to ID lookup.
+    if (hasLocation(key)){
         return;
     }
 
-    int id = locManager.addLocation(name, level, type);
+    int id = locManager.addLocation(name, type, section, code, level);
+
     comp_GraphConstruct.countOperation();
     n_vertices++;
 
-    map.insert(name, id);
+    // Storing the mapping
+    map.insert(key, id);
     comp_GraphConstruct.countOperation();
 
+    // Expanding to make sure that the graph can store the new loc
     int op_count = std::max(locManager.size() - adjList.getSize(), 0) + std::max(locManager.size() - state.getSize(), 0);
 
     adjList.expandIfNeeded(locManager.size());
@@ -33,6 +42,15 @@ void CampusGraph::addLocation(const std::string& name, int level, const std::str
 
     // Any cached paths are now potentially stale (new node may create shorter routes)
     pathCache.invalidate();
+}
+
+// Strips the letter prefix from a location code and returns the number.
+// ex: "P014" -> 14
+static int numericSuffix(const std::string& code)
+{
+    size_t start = code.find_first_of("0123456789");
+    if (start == std::string::npos) return 0;
+    return std::stoi(code.substr(start));
 }
 
 void CampusGraph::addEdge(const std::string& from, const std::string& to, int weight)
@@ -47,9 +65,26 @@ void CampusGraph::addEdge(const std::string& from, const std::string& to, int we
 
     comp_Search.countOperation(2);
 
-    // Auto-tag cross-level edges as "stairs"
     bool crossLevel = locManager.isCrossLevel(from_index, to_index);
     std::string edgeLabel = crossLevel ? "stairs" : "hallway";
+
+    // If no weight was given, approximate it from data we have.
+    // Stairs always cost more than the longest same-floor walk.
+    // Same-floor edges use the difference in code numbers as a distance proxy,
+    // since rooms are numbered sequentially along the physical layout.
+    if (weight == -1)
+    {
+        if (crossLevel)
+        {
+            weight = 15;
+        }
+        else
+        {
+            int fromNum = numericSuffix(locManager.getLocationCode(from_index));
+            int toNum   = numericSuffix(locManager.getLocationCode(to_index));
+            weight = std::max(1, std::abs(fromNum - toNum));
+        }
+    }
 
     if (adjList.addEdge(from_index, to_index, weight, edgeLabel)) 
     {
@@ -74,6 +109,11 @@ void CampusGraph::displayGraph() const
     // Identical to displaying the adjacency list; no further work needed
     adjList.display();
     std::cout << '\n';
+}
+
+void CampusGraph::dumpNodesToFile(const std::string& filename) const
+{
+    locManager.writeAllToFile(filename);
 }
 
 int CampusGraph::getLocationLevel(const std::string& name) const
@@ -163,7 +203,7 @@ Vector<std::string> CampusGraph::BFS(const std::string& from, const std::string&
 
         // If reachability mode, collect every visited node except the source
         if (to.empty() && u != from_id)
-            reachable.push_back(locManager.getLocationName(u));
+            reachable.push_back(locManager.getLocationCode(u));
 
         // Explore neighbours
         neighbors = adjList.getNeighbors(u);
@@ -201,7 +241,7 @@ Vector<std::string> CampusGraph::reconstructPath(int to_id, int from_id)
 
     while (current != -1)
     {
-        path.push_back(locManager.getLocationName(current));
+        path.push_back(locManager.getLocationCode(current));
         current = state.getParent(current);
         comp_Search.countOperation();
         comp_ShortestReconst.countOperation();
