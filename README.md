@@ -25,7 +25,7 @@
 
 Below is the System Overview Diagram. Please note that all components are orchestrated by CampusGraph.
 
-To download an SVG of the Diagram, please go here: https://drive.google.com/file/d/1W-18caM3dFMweyMqIG_uPylF1jceO2LU/view?usp=sharing.
+To download an SVG of the Diagram, please go here: https://drive.google.com/file/d/1eFfk9YrZy5pbWgwx67LKU8aV-Qs7dpBY/view?usp=sharing.
 
 ```mermaid
 %% Top Down
