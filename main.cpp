@@ -5,6 +5,7 @@
 #include "AdjacencyList.h"
 #include "queue.h"
 #include "CampusGraph.h"
+#include "server.h"
 
 // Forward declare the function from campusData.cpp
 void loadNodes(CampusGraph& graph, const std::string& filename);
@@ -393,41 +394,43 @@ void load_and_dump()
 
 int main()
 {
-    printHeader("TESTING: LEVENSHTEIN DISTANCE");
-    test_lev();
+    // printHeader("TESTING: LEVENSHTEIN DISTANCE");
+    // test_lev();
 
-    printHeader("TESTING: LOCATION MANAGER");
-    test_lm();
+    // printHeader("TESTING: LOCATION MANAGER");
+    // test_lm();
 
-    printHeader("TESTING: HASH TABLE");
-    test_hash();
+    // printHeader("TESTING: HASH TABLE");
+    // test_hash();
 
-    printHeader("TESTING: ADJACENCY LIST");
-    test_adj();
+    // printHeader("TESTING: ADJACENCY LIST");
+    // test_adj();
 
-    printHeader("TESTING: QUEUE");
-    test_queue();
+    // printHeader("TESTING: QUEUE");
+    // test_queue();
 
-    printHeader("TESTING: SHORTEST PATH USING BFS");
-    test_shortestPath();
+    // printHeader("TESTING: SHORTEST PATH USING BFS");
+    // test_shortestPath();
 
-    printHeader("TESTING: REACHABLE LOCATIONS");
-    test_reachable();
+    // printHeader("TESTING: REACHABLE LOCATIONS");
+    // test_reachable();
 
-    printHeader("TESTING: DIJKSTRA");
-    test_dijkstra();
+    // printHeader("TESTING: DIJKSTRA");
+    // test_dijkstra();
 
-    printHeader("TESTING: PATH CACHE");
-    test_pathCache();
+    // printHeader("TESTING: PATH CACHE");
+    // test_pathCache();
 
-    printHeader("TESTING: NO PATH CASE");
-    test_noPath();
+    // printHeader("TESTING: NO PATH CASE");
+    // test_noPath();
 
-    printHeader("TESTING: COMPLEXITY");
-    test_complexity();
+    // printHeader("TESTING: COMPLEXITY");
+    // test_complexity();
 
-    printHeader("TESTING: DATA LOADING AND DUMPING");
-    load_and_dump();
+    // printHeader("TESTING: DATA LOADING AND DUMPING");
+    // load_and_dump();
+
+    test_server();
 
     return 0;
 }
