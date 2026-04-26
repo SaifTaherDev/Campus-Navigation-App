@@ -10,98 +10,118 @@
 ## Our Proposed Solution
 
 - We model the campus as an *undirected weighted graph*:
-  - Locations are represented as vertices.
-  - Paths between locations are represented as edges, each carrying a weight.
-  -  We plan on the system providing:
+  - Locations are represented as vertices, each carrying a name, room code, floor level, type, and section.
+  - Paths between locations are represented as edges, each carrying a walking distance in meters and a label (e.g. `"stairs"` for cross-level connections).
+  - The current implementation focuses on the SSE building.
+  - The system provides:
   1. Reachability queries: Finds all locations reachable from a given starting point using BFS.
-  2. Shortest path computation:  Finds the shortest route between two locations (unweighted via BFS; weighted via Dijkstra's algorithm as an extension).
-  3. Graph display: Prints the campus map in a clear adjacency-list format.
-- 'Challenge' Features that we later plan on adding
-	-  Interactive map where the user can move around
-	- "Best match" search functionality via which the user can look up location names
-	- Shortest path between the user's current location and the selected location from the search result
-	- An ETA for the user similar to that of Google Maps
+  2. Shortest path computation: Finds the shortest route between two locations, either unweighted (hop-count) via BFS, or weighted (walking distance in meters) via Dijkstra's algorithm.
+  3. Path caching: Previously computed shortest paths, and all of their sub-paths, are stored and reused on repeat queries without re-running any algorithm.
+  4. Graph display: Prints the campus map in a clear adjacency-list format.
+  5. Web interface: A browser-based interactive map for querying and visualising the campus graph.
+  6. HTTP server: A C++ backend that serves the web interface and exposes the graph and algorithm results as a JSON API.
+
 ## System Overview (Input → Processing → Output)
 
-Below is the System Overview Diagram.  Please note that all components are orchestrated by CampusGraph.
+Below is the System Overview Diagram. Please note that all components are orchestrated by CampusGraph.
 
-To download an SVG of the Diagram, please go here: https://drive.google.com/file/d/1W-18caM3dFMweyMqIG_uPylF1jceO2LU/view?usp=drive_link.
+To download an SVG of the Diagram, please go here: https://drive.google.com/file/d/1W-18caM3dFMweyMqIG_uPylF1jceO2LU/view?usp=sharing.
 
 ```mermaid
 %% Top Down
-flowchart TD 
-    %% User picks one of two query types
-    Input["User Input:<br/>1 - Source and Destination names<br/>2 - Find reachable locations from source"]
+flowchart TD
+
+    Browser["Browser / Web UI"]
+    Server["HTTP Server"]
 
     subgraph CampusGraph["CampusGraph"]
-        %% CampusGraph is from top to bottom
-        direction TB 
+        direction TB
 
-        %% Phase 1: Converting loc names to numeric IDs and vice versa
+        %% Phase 1: name ↔ ID resolution
         subgraph NameRes["Name Resolution"]
-            %% Left to Right
-            direction LR 
-            HM["HashMap<br/>(name to ID)"]
-            LM["LocationManager<br/>(ID to name)"]
+            direction LR
+            HM["HashMap<br/>(name → ID, O(n) chain scan)"]
+            LM["LocationManager<br/>(ID → GraphNode, O(1))<br/>name · code · level · type · section"]
             HM <-- "ID sync" --> LM
         end
 
-        %% Phase 2: BFS explores the graph using a queue-driven loop
+        %% Path cache sits between resolution and the traversal engines
+        PC["PathCache<br/>(from|to → full path + all sub-paths)<br/>invalidated on addEdge / addLocation"]
+
+        %% Phase 2a: BFS
         subgraph BFSEngine["BFS Traversal Engine"]
             direction TB
-            AL["AdjacencyList<br/>(Edges with Weights)"]
-            GS["GraphState<br/>(visited / parent / distance)"]
-            Q["Queue<br/>(Doubly-linked list FIFO)"]
-            Q -- "dequeue, get neighbors" --> AL
-            AL -- "check / update" --> GS
-            GS -- "enqueue unvisited" --> Q
+            Q["Queue<br/>(doubly-linked FIFO)"]
+            AL_B["AdjacencyList<br/>(Edge: to · weight · label)"]
+            GS_B["GraphState<br/>(visited / parent / distance)"]
+            Q -- "dequeue, get neighbors" --> AL_B
+            AL_B -- "check / update" --> GS_B
+            GS_B -- "enqueue unvisited" --> Q
         end
 
-        %% Phase 3: building the final path or collecting reachable nodes
+        %% Phase 2b: Dijkstra
+        subgraph DijkstraEngine["Dijkstra Traversal Engine"]
+            direction TB
+            MH["MinHeap<br/>(binary array heap · lazy deletion)"]
+            AL_D["AdjacencyList<br/>(Edge: to · weight · label)"]
+            GS_D["GraphState<br/>(visited / parent / distance)"]
+            MH -- "popMin, get neighbors" --> AL_D
+            AL_D -- "relax / update" --> GS_D
+            GS_D -- "push improved distances" --> MH
+        end
+
+        %% Phase 3: build the result from the traversal state
         subgraph OutputGen["Output Generation"]
             direction LR
-            RP["1 - reconstructPath<br/>(traces the parent chain)"]
-            RL["2 - BFS reachability mode<br/>(collects all visited nodes)"]
-            CO["Complexity<br/>(used internally for dev diagnostics)"]
+            RP["1 · reconstructPath<br/>(traces parent chain, O(V))"]
+            RL["2 · reachability mode<br/>(collects all visited nodes)"]
+            CO["Complexity<br/>(node visits · edge traversals<br/>per query, dev diagnostics)"]
         end
 
-        %% How the Data flows between the phases in CampusGraph
-        NameRes -- "resolved IDs" --> BFSEngine
-        BFSEngine -- "parent array /<br/>visited nodes" --> OutputGen
+        %% Data flow inside CampusGraph
+        NameRes -- "resolved IDs" --> PC
+        PC -- "cache miss" --> BFSEngine
+        PC -- "cache miss" --> DijkstraEngine
+        BFSEngine -- "parent array / visited nodes" --> OutputGen
+        DijkstraEngine -- "parent array / visited nodes" --> OutputGen
+        OutputGen -- "store result + sub-paths" --> PC
     end
 
-    %% The final output that gets shown to the user
-    Output["Output:<br/>1 - Shortest path and distance<br/>2 - All reachable locations from source"]
-    
-    %% Vector is our custom dynamic array used internally by
-    %% HashMap, LocationManager, AdjacencyList, and GraphState
-    Vector["Vector: <br/>(Our custom dynamic array)<br/>- Underpins HashMap, LocationManager, AdjacencyList, and GraphState"]
+    %% Vector underpins all DS
+    Vector["Vector<br/>(custom dynamic array)<br/>underpins HashMap · LocationManager · AdjacencyList<br/>GraphState · PathCache · MinHeap"]
 
-    %% The Overall flow
-    Input --> CampusGraph
-    CampusGraph --> Output
+    %% Overall flow
+    Browser <-- "fetch() / JSON" --> Server
+    Server --> CampusGraph
+    CampusGraph --> Server
     Vector -. "used internally by" .-> CampusGraph
 ```
 
 Note that
-   - **1 - reconstructPath**: walks backwards through the parent[] array to build the shortest path, paired with the total path length from GraphState's distance[] array.
-   - **2 - BFS reachability mode**: when no destination is given, BFS runs to completion and collects all visited nodes.
-   - Both modes are handled by a single BFS() function. If a destination is provided, it runs the shortest path with early termination. If no destination is provided, it runs in reachability mode.
-   - Complexity is used internally during development to track operation counts (node visits, edge traversals) across all phases, so that we can verify that the actual runtime behavior matches the theoretical Big-O targets. The user does not see it as part of his/her output.
+   - **BFS uses a Queue; Dijkstra uses a MinHeap**: the two engines are structurally identical in their loop, each driving its own `AdjacencyList` and `GraphState`. BFS optimises for hop-count (unweighted); Dijkstra optimises for walking distance in meters.
+   - **PathCache wraps both algorithms**: before either BFS or Dijkstra runs, `CampusGraph` checks the cache. On a hit the stored path is returned immediately. On a miss the algorithm runs, and the result (plus every intermediate sub-path, since every sub-path of a shortest path is itself a shortest path) is stored before returning. The cache is invalidated whenever the graph is mutated (`addEdge` or `addLocation`).
+   - **1 · reconstructPath**: walks backwards through the `parent[]` array to build the shortest path, paired with the total path length from `GraphState`'s `distance[]` array.
+   - **2 · BFS reachability mode**: when no destination is given, BFS runs to completion and collects all visited nodes.
+   - Both modes are handled by a single `BFS()` function. If a destination is provided it runs with early termination; otherwise it runs in reachability mode.
+   - **Edge labeling and weight inference**: every edge is automatically labeled when added. If the two endpoints are on different floors it gets the label `"stairs"`; if they are on the same floor it gets `"hallway"`. Weights work the same way: if none is provided, staircase edges are given a fixed cost of 15, and same-floor edges are estimated from the room codes by taking the numeric difference between the two suffixes (e.g. `"P014"` to `"P017"` gives a weight of 3).
+   - **Complexity** is used internally during development to track operation counts (node visits, edge traversals) across all phases, so we can verify that actual runtime behaviour matches the theoretical Big-O targets. The user does not see it as part of output.
 
 ## Data Structures and Their Roles
 
-- **Vector**: Our implementation of `std::vector`; used internally.
-- **LocationManager**: Stores location names and assigns numeric IDs on insertions.
-- **HashMap** : Maps location name → location ID using hash function with chaining for collision resolution.
-- **AdjacencyList**: Stores directed edges between location IDs (with weights); undirected behavior is handled by CampusGraph adding edges in both directions
-- **GraphState** : Holds `visited[]`, `parent[]`, and `distance[]` arrays for traversal
-- **Queue**:  For BFS traversal (implemented using doubly-linked list)
-- **Complexity** : Its main aim aim is to track the algorithm operations to demonstrate actual time complexity. It is used with BFS and shortest path algorithms.
+- **Vector**: Our implementation of `std::vector`; a heap-allocated dynamic array with amortized O(1) push. Used internally by every other data structure in the project.
+- **GraphNode**: Represents a campus location. Each node carries a `name`, a `code` (room/building identifier, e.g. `"P147"`), a `level` (floor number), a `type` (e.g. `"building"`, `"gate"`, `"facility"`), and a `section` (department or area). This replaces the plain string that was previously stored.
+- **LocationManager**: Stores a `Vector<GraphNode>` and assigns each location a sequential numeric ID on insertion. Provides O(1) lookup of any field (name, code, level, type, section) by ID, and an `isCrossLevel(id1, id2)` helper used by `addEdge` to auto-label staircase connections.
+- **HashMap**: Maps location name → location ID using a hash function with chaining for collision resolution. Search is O(n) in the worst case due to chain scanning.
+- **AdjacencyList**: Stores directed edges between location IDs. Each `Edge` carries a destination ID, a `weight` (walking distance), and a `label` (`"stairs"` for cross-level edges, `"hallway"` for same-floor edges). Undirected behaviour is achieved by `CampusGraph` inserting each edge in both directions.
+- **GraphState**: Holds the `visited[]`, `parent[]`, and `distance[]` arrays that both BFS and Dijkstra write to during traversal. Shared between the two algorithms.
+- **Queue**: FIFO frontier for BFS traversal, implemented as a doubly-linked list.
+- **MinHeap**: A binary array-based min-heap storing `(distance, nodeID)` pairs. Used by Dijkstra with the lazy-deletion strategy: stale entries are left in the heap and skipped when popped. Supports `push` and `popMin` only; no `decrease-key` required.
+- **PathCache**: Stores previously computed shortest paths keyed by a canonical `"from|to"` string. On a store, all intermediate sub-paths are extracted and cached as well (since every sub-path of a shortest path is itself a shortest path). Supports bidirectional lookup (automatically reverses the stored path if queried in the opposite direction). Invalidated in full whenever the graph is mutated.
+- **Complexity**: Tracks node visits, edge traversals, and total operations per query phase. Used during development to verify that actual runtime behaviour matches theoretical Big-O targets.
 
 ## Why We Used a Binary Min-Heap with Lazy Deletion
 
-For Dijkstra’s algorithm, we used a binary min-heap with lazy deletion instead of a Fibonacci heap.
+For Dijkstra's algorithm, we used a binary min-heap with lazy deletion instead of a Fibonacci heap.
 
 On paper, Fibonacci heaps have a better theoretical complexity. Their main advantage is that `decrease-key` takes $O(1)$ amortized time instead of $O(\log V)$. Since Dijkstra may update distances many times while relaxing edges, this gives Fibonacci heap Dijkstra a theoretical complexity of:
 
@@ -135,34 +155,46 @@ Within binary heaps, we also chose lazy deletion instead of implementing a full 
 
 ## How Our Data Structures Connect (CampusGraph)
 
-
 ```cpp
 class CampusGraph {
 private:
-    LocationManager locManager; // Gives an index to each location; provides (index → name) access in O(1)
-    AdjacencyList adjList; // Representation for graph
-    GraphState state; // Algorithm state object to facilitate BFS
-    HashMap map; // Provides (name → index) search in O(n)
-    Complexity comp_GraphConstruct, comp_BFStraverse, comp_ShortestReconst, comp_Search;
-    // Complexity trackers for graph construction, BFS traversal, shortest path reconstruction, and aggregate searches, respectively
-    int n_edges, n_vertices; // # of edges and # of vertices for big-O complexity appraisal
+    LocationManager locManager; // Stores GraphNode objects (name, code, level, type, section); ID → node in O(1)
+    AdjacencyList adjList;      // Stores directed edges (to, weight, label); undirected via double insertion
+    GraphState state;           // Shared traversal state: visited[], parent[], distance[]
+    HashMap map;                // Provides name → ID lookup in O(n) via chain scan
+    // Complexity trackers for graph construction, BFS, Dijkstra, path reconstruction, and aggregate searches
+    Complexity comp_GraphConstruct, comp_BFStraverse, comp_DijkstraTraverse, comp_ShortestReconst;
+    mutable Complexity comp_Search;
+    int n_edges, n_vertices;    // Edge and vertex counts for Big-O reporting
+    PathCache pathCache;        // Caches computed paths and sub-paths; invalidated on graph mutation
 
-    Vector<std::string> reconstructPath(int to_id, int from_id); // Reconstructing shortest path between 2 points in O(V)
+    Vector<std::string> reconstructPath(int to_id, int from_id); // Traces parent[] chain in O(V)
+    Vector<int> buildNodeDistances(const Vector<std::string>& path) const; // Builds per-node distances for sub-path caching
+
 public:
     CampusGraph();
-    void addLocation(const std::string& name); // Adds a new location if not already present 
-    void addEdge(const std::string& from, const std::string& to, int weight = 1); // Adds a new edge if not already present 
-    bool hasLocation(const std::string& name); // Checks if location exists
-    void displayGraph() const; // Prints graph to console
-    // Shortest path via BFS if 'to' is given; all reachable locations via full BFS if 'to' is empty
-    Vector<std::string> BFS(const std::string& from, const std::string& to = ""); 
-    int getDist(std::string location) const; // Returns the distance 'location' is away from the source vertex
-    void comp_report(int type) const; // Comprehensive complexity report
-    void reset_comp(); // Resets BFS and shortest path complexity trackers for new BFS queries
+    void addLocation(const std::string& name, const std::string& type = "",
+                     const std::string& section = "", const std::string& code = "",
+                     int level = 0);                     // Adds a new location if not already present
+    void addEdge(const std::string& from, const std::string& to,
+                 int weight = -1);                       // Adds a new edge; weight auto-computed from codes if omitted; cross-level edges auto-labeled "stairs"
+    bool hasLocation(const std::string& name) const;    // Checks if location exists
+    void displayGraph() const;                          // Prints graph to console
+    void dumpNodesToFile(const std::string& filename) const; // Writes all node data to file (testing/demo only)
+    Vector<std::string> BFS(const std::string& from,
+                            const std::string& to = ""); // Shortest path (with dest) or reachability (without)
+    Vector<std::string> dijkstra(const std::string& from,
+                                 const std::string& to); // Weighted shortest path via MinHeap + lazy deletion, O((V+E) log V)
+    int getDist(std::string location) const;            // Distance from last traversal's source to 'location'
+    int getLocationLevel(const std::string& name) const;
+    std::string getLocationType(const std::string& name) const;
+    void comp_report(int type) const;                   // Prints complexity report for the requested phase
+    void reset_comp();                                  // Resets per-query complexity counters
+    int getCacheSize() const;                           // Number of paths currently stored in the cache
 };
-
 ```
+
 ## How to compile the program from the command line:
-```cpp
-g++ -g AdjacencyList.cpp CampusGraph.cpp Complexity.cpp GraphState.cpp LevDist.cpp LocationManager.cpp Queue.cpp main.cpp -o main.exe
+```
+g++ -g *.cpp -o main.exe
 ```
