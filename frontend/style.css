@@ -108,12 +108,14 @@ html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(-
 }
 
 /* FLOOR TABS */
-.floor-tabs {
+.floor-tabs,
+.mode-tabs {
   display: flex;
   gap: 4px;
 }
 
-.floor-btn {
+.floor-btn,
+.mode-btn {
   flex: 1;
   padding: 6px 4px;
   background: var(--bg3);
@@ -128,6 +130,31 @@ html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(-
 
 .floor-btn:hover { border-color: var(--accent); color: var(--accent); }
 .floor-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 500; }
+.mode-btn:hover { border-color: var(--accent); color: var(--accent); }
+.mode-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 500; }
+
+body.campus-mode {
+  --bg: #eef7f3;
+  --bg3: #e3f0ea;
+  --accent: #187b63;
+  --accent2: #12644f;
+}
+
+body.campus-mode .map-stage {
+  background: #dceee8;
+}
+
+body.campus-mode .floor-sel {
+  display: none;
+}
+
+body.campus-mode .route-pick {
+  grid-template-columns: 1fr;
+}
+
+body.campus-mode .stairs-sq {
+  background: #285c4d;
+}
 
 /* FIELDS */
 .field-group { margin-bottom: 10px; }
@@ -179,40 +206,6 @@ html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(-
   min-width: 0;
 }
 
-/* ALGO TOGGLE */
-.algo-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 12px;
-}
-
-.algo-label {
-  font-size: 11px;
-  color: var(--text2);
-  font-family: var(--font-mono);
-}
-
-.toggle-group {
-  display: flex;
-  background: var(--bg3);
-  border: 1px solid var(--border2);
-  border-radius: 7px;
-  overflow: hidden;
-}
-
-.algo-btn {
-  padding: 5px 14px;
-  background: transparent;
-  border: none;
-  color: var(--text2);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  cursor: pointer;
-  transition: all 0.18s;
-}
-.algo-btn.active { background: var(--accent); color: #fff; }
-
 /* BUTTONS */
 .find-btn {
   width: 100%;
@@ -231,6 +224,56 @@ html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(-
 }
 .find-btn:hover { background: var(--accent2); }
 .find-btn:active { transform: scale(0.98); }
+
+/* Bathroom button includes the M/F selector inside it to save space. */
+.bathroom-btn {
+  width: 100%;
+  padding: 9px 10px; /* 9px top/bottom, 10px left/right */
+  background: var(--bg3);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  color: var(--accent);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600; /* looks a bit bolder */
+  cursor: pointer; /* cursor */
+  display: flex; /* puts the text and M/F on one line */
+  align-items: center; /* centers them vertically */
+  justify-content: space-between; /* pushes text left and M/F right */
+  transition: all 0.18s;
+  margin-bottom: 6px;
+}
+
+/* M/F is smaller so it reads like a setting inside the button. */
+.bathroom-choice {
+  display: flex;
+  gap: 3px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+/* The active gender gets filled so the user knows which one is selected. */
+.bathroom-option {
+  padding: 2px 5px;
+  border-radius: 4px;
+}
+.bathroom-option.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Fills with main color if hovered above. Shows it is clickable. */
+.bathroom-btn:hover { background: var(--accent); color: #fff; }
+
+.bathroom-btn:hover .bathroom-option.active {
+  background: #fff;
+  color: var(--accent);
+}
+
+/* Campus has no bathroom search yet, so the bathroom button shows in SSE mode only. */
+body.campus-mode .bathroom-btn {
+  display: none;
+}
 
 .clear-btn {
   width: 100%;
@@ -594,3 +637,198 @@ html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(-
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 10px; }
+
+/* FOR MOBILE */
+
+/* Hide the mobile 'route' btn when on desktop. */
+.mobile-route-toggle {
+  display: none;
+}
+
+/* Mobile Styles (run only on screens 768px wide or smaller, so will not affect desktop) */
+@media (max-width: 768px) {
+  /* Uses all phone screen height */
+  html,
+  body {
+    height: 100dvh;
+  }
+
+  /* Fill phone screen */
+  .app-shell {
+    height: 100dvh;
+  }
+
+  /* Map uses full phone width. */
+  .main-area {
+    width: 100%;
+    height: 100dvh;
+  }
+
+  /* Route button is a floating button */
+  .mobile-route-toggle {
+    display: block;
+    position: fixed; /* will not move with scroll */
+    left: 12px; /* 12px away from left */
+    bottom: 12px; /* 12px away from bottom*/
+    z-index: 500; /* on top of other content*/
+    min-width: 74px;
+    height: 44px;
+    padding: 0 14px; /* Inside the button to the left and right*/
+    background: var(--accent); /* BG is accent color*/
+    border: none;
+    border-radius: 10px; /* eound button*/
+    color: #fff; /* txt color*/
+    font-family: var(--font-head);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer; /* cursor changes to hand*/
+    box-shadow: 0 10px 28px rgba(0,0,0,0.18);
+  }
+
+  /* Desktop sidebar is now a bottom drawer on mobile. */
+  .sidebar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%; /* full width of phone*/
+    min-width: 0; /* avoid overflow*/
+    max-height: 72dvh;
+    z-index: 400; /* above map but below button*/
+    border-right: none; /* removes the side border*/
+    border-top: 1px solid var(--border); 
+    border-radius: 14px 14px 0 0; /* rounds top left and top right*/
+    transform: translateY(calc(100% - 18px)); /* offscreen but peeks out*/
+    transition: transform 0.22s ease; /* sliding animation*/
+  }
+
+  /* Move the drawer up when Route btn clicked. */
+  .sidebar.mobile-open {
+    transform: translateY(0);
+  }
+
+  /* Add a small handle at the top of the mobile drawer. */
+  .sidebar::before {
+    content: "";
+    width: 44px;
+    height: 4px;
+    margin: 8px auto 0;
+    background: var(--border2);
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+
+  /* Reducing the header padding */
+  .sidebar-header {
+    padding: 12px 16px;
+  }
+
+  /* Reducing the panel padding */
+  .panel {
+    padding: 12px 16px;
+  }
+
+  /* Stacking the floor select and room select*/
+  .route-pick {
+    grid-template-columns: 1fr;
+  }
+
+  /* Make form controls smaller */
+  .sel,
+  .find-btn,
+  .bathroom-btn,
+  .clear-btn,
+  .reach-btn,
+  .live-btn {
+    min-height: 42px;
+    font-size: 13px;
+  }
+
+  /* Make smaller buttons  */
+  .floor-btn,
+  .mode-btn,
+  .map-action-btn,
+  .icon-btn {
+    min-height: 40px;
+  }
+
+  .topbar {
+    height: auto;
+    min-height: var(--topbar-h);
+    padding: 8px 10px;
+    align-items: flex-start; /* align items to top*/
+    gap: 8px; /* 8px space between items*/
+  }
+
+  /* Stack the floor name and node count  */
+  .topbar-left {
+    flex-direction: column; /* side by side are now on top*/
+    align-items: flex-start; /* aligned stacked text to left*/
+    gap: 4px;
+  }
+
+  /* Let the top-right buttons wrap */
+  .topbar-right {
+    flex-wrap: wrap; 
+    justify-content: flex-end; /* flushed against right*/
+    gap: 5px;
+  }
+
+  /* Keep path floor buttons aligned to right*/
+  .path-floor-controls {
+    width: 100%;
+    justify-content: flex-end;
+    margin-right: 0; /* rm margin from desktop*/
+  }
+
+  /* Smaller buttons */
+  .map-action-btn {
+    padding: 0 8px;
+    font-size: 10px;
+  }
+
+  .icon-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  /* Res Card*/
+
+  .result-card {
+    left: 10px;
+    right: 10px;
+    bottom: 68px;
+    width: auto; /* override fixed*/
+    max-height: 38dvh;
+    overflow-y: auto; /* vert scrollbar if needed*/
+    border-radius: 12px; /* all rounded*/
+  }
+
+  /* Reduce result card padding  */
+  .result-body {
+    padding: 12px;
+  }
+
+  /* Let long paths scroll  */
+  .path-trail {
+    max-height: 22dvh;
+    overflow-y: auto;
+  }
+}
+
+/* For very small phone */
+@media (max-width: 420px) {
+  .logo-title {
+    font-size: 15px;
+  }
+
+  .logo-sub,
+  .node-count {
+    font-size: 9px;
+  }
+
+  /* Putting legend items in one column */
+  .legend-grid {
+    grid-template-columns: 1fr;
+  }
+}

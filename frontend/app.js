@@ -8,18 +8,21 @@ const SHOW_REACHABLE_FROM = false; // unneeded since every room is reachable if 
 const FLOORS = {
   plaza:  { name: 'Plaza',  image: 'plaza.png',  width: 10235, height: 9274 },
   first:  { name: 'First',  image: 'first.png',  width: 10158, height: 8899 },
-  second: { name: 'Second', image: 'second.png', width: 10283, height: 9298 }
+  second: { name: 'Second', image: 'second.png', width: 10283, height: 9298 },
+  campus: { name: 'Campus Map', image: '2scale.png', width: 899, height: 554 }
 };
 
 const FLOOR_PREFIX = {
-  plaza: 'plaza_',
-  first: 'first_',
+  campus: 'cmp_',
+  plaza: 'plz_',
+  first: 'fst_',
   second: 'sec_'
 };
 
 const TYPE_COLOR = {
   internal: '#607D8B',
   room: '#3B6FE0',
+  campus: '#187B63',
   stairs: '#7C3AED',
   elevator: '#009688',
   path: '#FFD600'
@@ -28,8 +31,11 @@ const TYPE_COLOR = {
 // Global State
 let cy;
 let graphData = { nodes: [], edges: [] };
+let sseGraphData = { nodes: [], edges: [] };
+let campusGraphData = { nodes: [], edges: [] };
+let currentView = 'sse';
 let currentFloor = 'second';
-let currentMode = 'bfs';
+const PATHFINDING_MODE = 'dijkstra';
 let liveLocationId = null;
 let activePathIds = [];
 
@@ -42,21 +48,23 @@ async function loadTextFile(path) {
 
 // Finding which floor a node id belongs to from its prefix.
 function floorFromId(id) {
+  if (id.startsWith('cmp_')) return 'campus';
   if (id.startsWith('sec_')) return 'second';
-  if (id.startsWith('first_')) return 'first';
-  if (id.startsWith('plaza_')) return 'plaza';
+  if (id.startsWith('fst_')) return 'first';
+  if (id.startsWith('plz_')) return 'plaza';
   return 'second';
 }
 
 // Internal x nodes stay small while stairs and elevators get special shapes.
-function nodeType(label) {
+function nodeType(label, id) {
   if (label === 'x') return 'internal';
+  if (id.startsWith('cmp_')) return 'campus';
   if (label.startsWith('ST')) return 'stairs';
   if (label.startsWith('ET')) return 'elevator';
   return 'room';
 }
 
-// Reading sec_vertices.txt into node objects 
+// Reading one floor vertices file into node objects.
 function parseVertices(text, floor) {
   const nodes = [];
   const lines = text.split(/\r?\n/);
@@ -68,7 +76,7 @@ function parseVertices(text, floor) {
 
     const id = parts[0];
     const label = parts.slice(3).join(' ');
-    const type = nodeType(label);
+    const type = nodeType(label, id);
 
     nodes.push({
       id,
@@ -84,7 +92,7 @@ function parseVertices(text, floor) {
   return nodes;
 }
 
-// Reading sec_edges.txt into undirected edges 
+// Reading one floor edges file into undirected edges.
 function parseEdges(text) {
   const edges = [];
   const seen = new Set();
@@ -108,28 +116,64 @@ function parseEdges(text) {
   return edges;
 }
 
-// Loading the second floor graph from the extracted text files.
-// Plaza and first should be added
-async function loadLocalGraph() {
-  const vertexText = await loadTextFile('sec_vertices.txt');
-  const edgeText = await loadTextFile('sec_edges.txt');
+// Loading all SSE floor graph files and combining them into one graph.
+async function loadSseGraph() {
+  const floorFiles = [
+    { floor: 'plaza', vertices: 'plz_vertices.txt', edges: 'plz_edges.txt' },
+    { floor: 'first', vertices: 'fst_vertices.txt', edges: 'fst_edges.txt' },
+    { floor: 'second', vertices: 'sec_vertices.txt', edges: 'sec_edges.txt' }
+  ];
+
+  const graphParts = await Promise.all(floorFiles.map(async file => {
+    const vertexText = await loadTextFile(file.vertices);
+    const edgeText = await loadTextFile(file.edges);
+
+    return {
+      nodes: parseVertices(vertexText, file.floor),
+      edges: parseEdges(edgeText)
+    };
+  }));
 
   return {
-    nodes: parseVertices(vertexText, 'second'),
+    nodes: graphParts.flatMap(part => part.nodes),
+    edges: graphParts.flatMap(part => part.edges)
+  };
+}
+
+// Loading the campus graph files into their own graph.
+async function loadCampusGraph() {
+  const vertexText = await loadTextFile('cmp_vertices.txt');
+  const edgeText = await loadTextFile('cmp_edges.txt');
+
+  return {
+    nodes: parseVertices(vertexText, 'campus'),
     edges: parseEdges(edgeText)
   };
+}
+
+// Returns the graph for the current map mode.
+function activeGraphData() {
+  return currentView === 'campus' ? campusGraphData : sseGraphData;
 }
 
 //  MOCK API
 const MockAPI = {
   async getGraph() {
-    if (graphData.nodes.length === 0) graphData = await loadLocalGraph();
+    if (graphData.nodes.length === 0) {
+      sseGraphData = await loadSseGraph();
+      campusGraphData = await loadCampusGraph();
+      graphData = {
+        nodes: [...sseGraphData.nodes, ...campusGraphData.nodes],
+        edges: [...sseGraphData.edges, ...campusGraphData.edges]
+      };
+    }
     return structuredClone(graphData);
   },
 
   async shortest(fromId, toId, mode) {
-    const nodes = graphData.nodes;
-    const edges = graphData.edges;
+    const activeGraph = activeGraphData();
+    const nodes = activeGraph.nodes;
+    const edges = activeGraph.edges;
 
     const adj = {};
     nodes.forEach(n => { adj[n.id] = []; });
@@ -226,9 +270,10 @@ const MockAPI = {
   },
 
   async reachable(fromId) {
+    const activeGraph = activeGraphData();
     const adj = {};
-    graphData.nodes.forEach(n => { adj[n.id] = []; });
-    graphData.edges.forEach(e => {
+    activeGraph.nodes.forEach(n => { adj[n.id] = []; });
+    activeGraph.edges.forEach(e => {
       adj[e.from].push(e.to);
       adj[e.to].push(e.from);
     });
@@ -251,9 +296,9 @@ const MockAPI = {
 
     const ids = [...visited];
     return {
-      from: graphData.nodes.find(n => n.id === fromId)?.name || fromId,
+      from: activeGraph.nodes.find(n => n.id === fromId)?.name || fromId,
       reachable_ids: ids,
-      reachable: ids.map(id => graphData.nodes.find(n => n.id === id)?.name || id),
+      reachable: ids.map(id => activeGraph.nodes.find(n => n.id === id)?.name || id),
       count: ids.length,
       complexity: {
         node_visits: ids.length + 1,
@@ -325,6 +370,7 @@ function cytoscapeStyle() {
       }
     },
     { selector: 'node[type="internal"]', style: { width: 26, height: 26, label: '' } },
+    { selector: 'node[type="campus"]', style: { width: 38, height: 38, 'border-width': 3 } },
     { selector: 'node[type="stairs"]', style: { shape: 'diamond' } },
     { selector: 'node[type="elevator"]', style: { shape: 'round-rectangle' } },
     {
@@ -338,6 +384,7 @@ function cytoscapeStyle() {
         'z-index': 10
       }
     },
+    { selector: 'edge[floor="campus"]', style: { width: 4, 'line-color': '#285C4D', opacity: 0.82 } },
     { selector: '.hidden-floor', style: { display: 'none' } },
     { selector: 'node.highlighted', style: { 'border-color': '#F59E0B', 'border-width': 8, 'z-index': 50 } },
     { selector: 'node.start', style: { 'background-color': '#16A34A', 'border-width': 10, 'z-index': 60 } },
@@ -409,6 +456,7 @@ async function initGraph() {
     syncFloorBackground();
     updateVisibleLabels();
   });
+  updateModeText();
   applyFloorFilter(currentFloor);
   populateSelects();
   updateNodeCount();
@@ -416,7 +464,7 @@ async function initGraph() {
 
 // Internal nodes hidden
 function visibleRoomNodes() {
-  return graphData.nodes.filter(node => node.label !== 'x');
+  return activeGraphData().nodes.filter(node => node.label !== 'x');
 }
 
 // Filling every sidebar select after graph data has loaded.
@@ -433,7 +481,9 @@ function populateSelects() {
     visibleRoomNodes().forEach(node => {
       const option = document.createElement('option');
       option.value = node.id;
-      option.textContent = `[${FLOORS[node.floor].name}] ${node.name}`;
+      option.textContent = currentView === 'campus'
+        ? node.name
+        : `[${FLOORS[node.floor].name}] ${node.name}`;
       select.appendChild(option);
     });
   });
@@ -443,7 +493,9 @@ function populateSelects() {
 function populateRouteSelect(selectId, floorSelectId, placeholder) {
   const select = document.getElementById(selectId);
   const floor = document.getElementById(floorSelectId).value;
-  const rooms = visibleRoomNodes().filter(node => node.floor === floor);
+  const rooms = currentView === 'campus'
+    ? visibleRoomNodes()
+    : visibleRoomNodes().filter(node => node.floor === floor);
 
   select.innerHTML = '';
   const placeholderOption = document.createElement('option');
@@ -462,6 +514,37 @@ function populateRouteSelect(selectId, floorSelectId, placeholder) {
 // Key to Text
 function floorLabel(floor) {
   return FLOORS[floor]?.name || floor;
+}
+
+// Updating the sidebar text and legend for the selected map mode.
+function updateModeText() {
+  const isCampus = currentView === 'campus';
+
+  document.body.classList.toggle('campus-mode', isCampus);
+  document.title = isCampus ? 'Campus Navigator - AUC Campus' : 'SSE Navigator - AUC Campus';
+  document.getElementById('logoIcon').textContent = isCampus ? 'AUC' : 'SSE';
+  document.getElementById('logoTitle').textContent = isCampus ? 'Campus Navigator' : 'SSE Navigator';
+  document.getElementById('logoSub').textContent = isCampus
+    ? 'AUC Campus Map'
+    : 'AUC - School of Sciences & Engineering';
+
+  document.getElementById('floorPanel').style.display = isCampus ? 'none' : '';
+  document.getElementById('legendRoom').innerHTML = isCampus
+    ? '<span class="leg-dot" style="background:#187B63"></span>Campus location'
+    : '<span class="leg-dot" style="background:#3B6FE0"></span>Room / Label';
+  document.getElementById('legendInternal').style.display = isCampus ? 'none' : '';
+  document.getElementById('legendStairs').style.display = isCampus ? 'none' : '';
+  document.getElementById('legendElevator').style.display = isCampus ? 'none' : '';
+  document.getElementById('legendEdge').innerHTML = isCampus
+    ? '<span class="leg-sq stairs-sq"></span>Walk path'
+    : '<span class="leg-sq stairs-sq"></span>Graph edge';
+  document.getElementById('legendPath').innerHTML = isCampus
+    ? '<span class="leg-sq path-sq"></span>Active route'
+    : '<span class="leg-sq path-sq"></span>Active path';
+
+  document.querySelectorAll('.mode-btn').forEach(button => {
+    button.classList.toggle('active', button.dataset.view === currentView);
+  });
 }
 
 // Updating the count in the top bar for the visible floor.
@@ -509,7 +592,11 @@ function labelPriority(node) {
 // This keeps the map readable when many rooms are close together.
 function updateVisibleLabels() {
   const zoom = cy.zoom();
-  const fontSize = Math.max(18, Math.min(44, 13 / zoom));
+  let labelBase = 13;
+  if (currentView === 'campus') {
+    labelBase = 16;
+  }
+  const fontSize = Math.max(18, Math.min(48, labelBase / zoom));
   const padding = Math.max(4, Math.min(12, 4 / zoom));
   const usedBoxes = [];
 
@@ -570,7 +657,8 @@ function fitFloor(floor) {
 // It also refreshes the matching PNG and labels.
 function applyFloorFilter(floor) {
   currentFloor = floor;
-  document.getElementById('floorBadge').textContent = `${floorLabel(floor)} Floor`;
+  document.getElementById('floorBadge').textContent =
+    floor === 'campus' ? 'Campus Map' : `${floorLabel(floor)} Floor`;
 
   cy.elements().forEach(element => {
     if (element.data('floor') === floor) {
@@ -637,6 +725,11 @@ function highlightPath(pathIds) {
 // Adding floor jump buttons when a path crosses floors.
 function updatePathFloorButtons(pathIds) {
   const holder = document.getElementById('pathFloorControls');
+  if (currentView === 'campus') {
+    holder.innerHTML = '';
+    return;
+  }
+
   const floors = [...new Set(pathIds.map(id => floorFromId(id)))];
   holder.innerHTML = '';
 
@@ -662,7 +755,39 @@ function setActiveFloorButton(floor) {
   });
 }
 
+// Switching between the SSE floor maps and the campus map.
+function setActiveView(view) {
+  currentView = view;
+  currentFloor = view === 'campus' ? 'campus' : 'second';
+  activePathIds = [];
+
+  cy.nodes('.map-node').removeClass('highlighted start end reachable dimmed');
+  cy.edges().removeClass('path-edge dimmed');
+  document.getElementById('resultCard').style.display = 'none';
+  document.getElementById('pathFloorControls').innerHTML = '';
+
+  updateModeText();
+  setActiveFloorButton(currentFloor);
+  if (currentView === 'sse') {
+    document.getElementById('fromFloorSelect').value = currentFloor;
+    document.getElementById('toFloorSelect').value = currentFloor;
+  }
+  populateSelects();
+  applyFloorFilter(currentFloor);
+}
+
 // Pathfinding
+
+// On mobile, close 'route'  after  path is found.
+function closeMobileRoutePanel() {
+  if (window.innerWidth > 768) return;
+
+  const sidebar = document.querySelector('.sidebar');
+  const routeToggle = document.getElementById('routeToggleBtn');
+
+  sidebar.classList.remove('mobile-open');
+  routeToggle.textContent = 'Route';
+}
 
 // Reading the selected rooms, asking for a path, and drawing it.
 // The UI accepts server ids directly, so no name matching is needed here.
@@ -674,7 +799,7 @@ async function findPath() {
 
   clearHighlights();
 
-  const result = await API.shortest(fromId, toId, currentMode);
+  const result = await API.shortest(fromId, toId, PATHFINDING_MODE);
   const pathIds = result.path_ids;
   if (pathIds.length === 0) { alert('No path found.'); return; }
 
@@ -686,6 +811,7 @@ async function findPath() {
   setActiveFloorButton(firstFloor);
   applyFloorFilter(firstFloor);
   showResult({ ...result, path_ids: pathIds });
+  closeMobileRoutePanel();
 }
 
 // Filling the result card with the path 
@@ -705,7 +831,7 @@ function showResult(r) {
   trail.innerHTML = '';
 
   r.path_ids.forEach((id, index) => {
-    const node = graphData.nodes.find(n => n.id === id);
+    const node = activeGraphData().nodes.find(n => n.id === id);
     const label = node?.name || id;
     const item = document.createElement('span');
 
@@ -788,7 +914,7 @@ async function setLiveLocation() {
   const id = document.getElementById('liveSelect').value;
   if (!id) { alert('Select a location first.'); return; }
 
-  const node = graphData.nodes.find(n => n.id === id);
+  const node = activeGraphData().nodes.find(n => n.id === id);
   await API.setLocation(node.name);
 
   if (liveLocationId !== null) cy.getElementById(liveLocationId).removeClass('live');
@@ -815,25 +941,47 @@ document.addEventListener('DOMContentLoaded', async () => {
     await initGraph();
   } catch (error) {
     document.getElementById('nodeCount').textContent = 'Could not load graph files';
-    alert('Could not load sec_vertices.txt and sec_edges.txt. Run the page from a local web server.');
+    alert('Could not load the floor graph text files. Run the page from a local web server.');
     return;
   }
 
   const reachablePanel = document.getElementById('reachablePanel');
   if (reachablePanel) reachablePanel.style.display = SHOW_REACHABLE_FROM ? '' : 'none';
 
+  // Opens and closes the mobile route menu.
+  const sidebar = document.querySelector('.sidebar');
+  const routeToggle = document.getElementById('routeToggleBtn');
+  routeToggle.addEventListener('click', () => {
+    const isOpen = sidebar.classList.toggle('mobile-open');
+    routeToggle.textContent = isOpen ? 'Hide' : 'Route';
+  });
+
   document.querySelectorAll('.floor-btn').forEach(button => {
     button.addEventListener('click', () => {
+      currentView = 'sse';
+      updateModeText();
       setActiveFloorButton(button.dataset.floor);
       applyFloorFilter(button.dataset.floor);
+      populateSelects();
     });
   });
 
-  document.querySelectorAll('.algo-btn').forEach(button => {
-    button.addEventListener('click', () => {
-      document.querySelectorAll('.algo-btn').forEach(b => b.classList.remove('active'));
-      button.classList.add('active');
-      currentMode = button.dataset.mode;
+  document.querySelectorAll('.mode-btn').forEach(button => {
+    button.addEventListener('click', () => setActiveView(button.dataset.view));
+  });
+
+  document.getElementById('bathroomBtn').addEventListener('click', () => {
+    // This is intentionally empty. Will be implemented server side. Currently M and F only allow gender choice
+    // and will not trigger on this trigger (supposedly).
+  });
+
+  document.querySelectorAll('.bathroom-option').forEach(option => {
+    option.addEventListener('click', event => {
+      event.stopPropagation();
+      document.querySelectorAll('.bathroom-option').forEach(item => {
+        item.classList.remove('active');
+      });
+      option.classList.add('active');
     });
   });
 

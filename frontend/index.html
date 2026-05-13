@@ -11,21 +11,32 @@
 <body>
 
 <div class="app-shell">
+  <!-- This button only appears on mobile and opens the route menu. -->
+  <button class="mobile-route-toggle" id="routeToggleBtn" type="button">Route</button>
 
   <!-- SIDEBAR -->
   <aside class="sidebar">
     <div class="sidebar-header">
       <div class="logo-block">
-        <span class="logo-icon">SSE</span>
+        <span class="logo-icon" id="logoIcon">SSE</span>
         <div>
-          <div class="logo-title">SSE Navigator</div>
-          <div class="logo-sub">AUC - School of Sciences &amp; Engineering</div>
+          <div class="logo-title" id="logoTitle">SSE Navigator</div>
+          <div class="logo-sub" id="logoSub">AUC - School of Sciences &amp; Engineering</div>
         </div>
       </div>
     </div>
 
-    <!-- Floor Filter -->
+    <!-- View Mode -->
     <div class="panel">
+      <div class="panel-label">MAP</div>
+      <div class="mode-tabs">
+        <button class="mode-btn active" data-view="sse">SSE Building</button>
+        <button class="mode-btn" data-view="campus">Campus</button>
+      </div>
+    </div>
+
+    <!-- Floor Filter -->
+    <div class="panel" id="floorPanel">
       <div class="panel-label">FLOOR</div>
       <div class="floor-tabs">
         <button class="floor-btn" data-floor="plaza">Plaza</button>
@@ -66,15 +77,15 @@
         </div>
       </div>
 
-      <div class="algo-row">
-        <span class="algo-label">Algorithm</span>
-        <div class="toggle-group">
-          <button class="algo-btn active" id="bfsBtn" data-mode="bfs">BFS</button>
-          <button class="algo-btn" id="dijkBtn" data-mode="dijkstra">Dijkstra</button>
-        </div>
-      </div>
-
       <button class="find-btn" id="findBtn">Find Path</button>
+      <!-- This button is only for SSE mode for now and is not functional yet. -->
+      <button class="bathroom-btn" id="bathroomBtn" type="button">
+        <span>Find Nearest Bathroom</span>
+        <span class="bathroom-choice" aria-label="Bathroom gender choice">
+          <span class="bathroom-option active" data-gender="M">M</span>
+          <span class="bathroom-option" data-gender="F">F</span>
+        </span>
+      </button>
       <button class="clear-btn" id="clearBtn">Clear</button>
     </div>
 
@@ -104,12 +115,12 @@
     <div class="panel legend-panel">
       <div class="panel-label">LEGEND</div>
       <div class="legend-grid">
-        <div class="legend-item"><span class="leg-dot" style="background:#3B6FE0"></span>Room / Label</div>
-        <div class="legend-item"><span class="leg-dot" style="background:#607D8B"></span>Internal node</div>
-        <div class="legend-item"><span class="leg-dot" style="background:#7C3AED"></span>Stairs</div>
-        <div class="legend-item"><span class="leg-dot" style="background:#009688"></span>Elevator</div>
-        <div class="legend-item"><span class="leg-sq stairs-sq"></span>Graph edge</div>
-        <div class="legend-item"><span class="leg-sq path-sq"></span>Active path</div>
+        <div class="legend-item" id="legendRoom"><span class="leg-dot" style="background:#3B6FE0"></span>Room / Label</div>
+        <div class="legend-item" id="legendInternal"><span class="leg-dot" style="background:#607D8B"></span>Internal node</div>
+        <div class="legend-item" id="legendStairs"><span class="leg-dot" style="background:#7C3AED"></span>Stairs</div>
+        <div class="legend-item" id="legendElevator"><span class="leg-dot" style="background:#009688"></span>Elevator</div>
+        <div class="legend-item" id="legendEdge"><span class="leg-sq stairs-sq"></span>Graph edge</div>
+        <div class="legend-item" id="legendPath"><span class="leg-sq path-sq"></span>Active path</div>
       </div>
     </div>
   </aside>
@@ -135,6 +146,7 @@
       <img class="floor-image" data-floor="plaza" src="plaza.png" alt="Plaza floor plan">
       <img class="floor-image" data-floor="first" src="first.png" alt="First floor plan">
       <img class="floor-image" data-floor="second" src="second.png" alt="Second floor plan">
+      <img class="floor-image" data-floor="campus" src="2scale.png" alt="Campus map">
       <div id="cy"></div>
     </div>
 
