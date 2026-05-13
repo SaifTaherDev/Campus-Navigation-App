@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SSE Navigator - AUC Campus</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.28.1/cytoscape.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo-block">
+        <span class="logo-icon">SSE</span>
+        <div>
+          <div class="logo-title">SSE Navigator</div>
+          <div class="logo-sub">AUC - School of Sciences &amp; Engineering</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floor Filter -->
+    <div class="panel">
+      <div class="panel-label">FLOOR</div>
+      <div class="floor-tabs">
+        <button class="floor-btn" data-floor="plaza">Plaza</button>
+        <button class="floor-btn" data-floor="first">First</button>
+        <button class="floor-btn active" data-floor="second">Second</button>
+      </div>
+    </div>
+
+    <!-- Route Planner -->
+    <div class="panel">
+      <div class="panel-label">ROUTE PLANNER</div>
+
+      <div class="field-group">
+        <label class="field-label">From</label>
+        <div class="route-pick">
+          <select id="fromFloorSelect" class="sel floor-sel">
+            <option value="plaza">Plaza</option>
+            <option value="first">First</option>
+            <option value="second" selected>Second</option>
+          </select>
+          <select id="fromSelect" class="sel room-sel">
+            <option value="">- select origin -</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">To</label>
+        <div class="route-pick">
+          <select id="toFloorSelect" class="sel floor-sel">
+            <option value="plaza">Plaza</option>
+            <option value="first">First</option>
+            <option value="second" selected>Second</option>
+          </select>
+          <select id="toSelect" class="sel room-sel">
+            <option value="">- select destination -</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="algo-row">
+        <span class="algo-label">Algorithm</span>
+        <div class="toggle-group">
+          <button class="algo-btn active" id="bfsBtn" data-mode="bfs">BFS</button>
+          <button class="algo-btn" id="dijkBtn" data-mode="dijkstra">Dijkstra</button>
+        </div>
+      </div>
+
+      <button class="find-btn" id="findBtn">Find Path</button>
+      <button class="clear-btn" id="clearBtn">Clear</button>
+    </div>
+
+    <!-- Reachable -->
+    <div class="panel" id="reachablePanel" style="display:none">
+      <div class="panel-label">REACHABLE FROM</div>
+      <select id="reachableSelect" class="sel">
+        <option value="">- pick a location -</option>
+      </select>
+      <button class="reach-btn" id="reachBtn">Show Reachable</button>
+    </div>
+
+    <!-- Live Location -->
+    <div class="panel">
+      <div class="panel-label">LIVE LOCATION</div>
+      <div class="live-row">
+        <div class="live-dot" id="liveDot"></div>
+        <span id="liveLabel">Not set</span>
+      </div>
+      <select id="liveSelect" class="sel" style="margin-top:8px">
+        <option value="">- set my location -</option>
+      </select>
+      <button class="live-btn" id="setLiveBtn">Set Location</button>
+    </div>
+
+    <!-- Legend -->
+    <div class="panel legend-panel">
+      <div class="panel-label">LEGEND</div>
+      <div class="legend-grid">
+        <div class="legend-item"><span class="leg-dot" style="background:#3B6FE0"></span>Room / Label</div>
+        <div class="legend-item"><span class="leg-dot" style="background:#607D8B"></span>Internal node</div>
+        <div class="legend-item"><span class="leg-dot" style="background:#7C3AED"></span>Stairs</div>
+        <div class="legend-item"><span class="leg-dot" style="background:#009688"></span>Elevator</div>
+        <div class="legend-item"><span class="leg-sq stairs-sq"></span>Graph edge</div>
+        <div class="legend-item"><span class="leg-sq path-sq"></span>Active path</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <main class="main-area">
+    <!-- Top bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="floor-badge" id="floorBadge">Second Floor</div>
+        <div class="node-count" id="nodeCount">Loading graph files</div>
+      </div>
+      <div class="topbar-right">
+        <div class="path-floor-controls" id="pathFloorControls"></div>
+        <button class="icon-btn" id="zoomOutBtn" title="Zoom out">-</button>
+        <button class="icon-btn" id="zoomInBtn" title="Zoom in">+</button>
+        <button class="map-action-btn" id="resetViewBtn">Reset view</button>
+      </div>
+    </header>
+
+    <!-- Graph canvas -->
+    <div class="map-stage">
+      <img class="floor-image" data-floor="plaza" src="plaza.png" alt="Plaza floor plan">
+      <img class="floor-image" data-floor="first" src="first.png" alt="First floor plan">
+      <img class="floor-image" data-floor="second" src="second.png" alt="Second floor plan">
+      <div id="cy"></div>
+    </div>
+
+    <!-- Result overlay -->
+    <div class="result-card" id="resultCard" style="display:none">
+      <div class="result-header">
+        <span class="result-title" id="resultTitle">Shortest Path</span>
+        <button class="result-close" id="resultClose">x</button>
+      </div>
+      <div class="result-body">
+        <div class="result-stats" id="resultStats">
+          <div class="stat-box">
+            <div class="stat-val" id="statDist">-</div>
+            <div class="stat-key">meters</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statTime">-</div>
+            <div class="stat-key">minutes</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statHops">-</div>
+            <div class="stat-key">hops</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statMode">-</div>
+            <div class="stat-key">algorithm</div>
+          </div>
+        </div>
+        <div class="path-label" id="pathLabel" style="display:none">Path</div>
+        <div class="path-trail" id="pathTrail"></div>
+        <div class="complexity-bar" id="complexityBar">
+          <span class="comp-label">Complexity report</span>
+          <span id="compText"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Node info tooltip kept for future server/frontend wiring. -->
+    <div class="node-tooltip" id="nodeTooltip" style="display:none">
+      <div class="tooltip-name" id="ttName"></div>
+      <div class="tooltip-meta" id="ttMeta"></div>
+    </div>
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
