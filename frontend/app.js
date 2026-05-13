@@ -1,7 +1,7 @@
 //  Config
 const MOCK_MODE = true; // flip to false when connecting server
 const API_BASE = 'http://localhost:8080/api';
-const SHOW_COMPLEXITY_REPORT = true; // flip to false for user
+const SHOW_COMPLEXITY_REPORT = false; // flip to false for user
 const SHOW_REACHABLE_FROM = false; // unneeded since every room is reachable if in building
 
 //  Floor Images
