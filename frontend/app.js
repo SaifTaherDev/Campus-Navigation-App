@@ -260,12 +260,13 @@ const MockAPI = {
 
       distance = dist[toId] === INF ? 0 : dist[toId];
     }
-
+    dist_meters = nodes[0].floor == "campus" ? distance : distance * 3 / 200;
+    console.log(dist_meters)
     return {
       path: path.map(id => nodes.find(n => n.id === id)?.name || id),
       path_ids: path,
-      distance_meters: Math.round(distance * 3 / 200),
-      walk_time_seconds: Math.round(distance * 3 / 200 / 1.2),
+      distance_meters: Math.round(dist_meters),
+      walk_time_seconds: Math.round(dist_meters / 1.2),
       mode,
       complexity: {
         node_visits: nodeVisits,
