@@ -1,0 +1,222 @@
+﻿Section ,Node name,Code,Type,Level
+Mechanical Dpt.,Faculty Office,2001,Office,2
+Mechanical Dpt.,Director of the Office of Sustainable Development,2002,Office,2
+Mechanical Dpt.,Adjunct Office,2003,Office,2
+Mechanical Dpt.,GTA,2004,Office,2
+Mechanical Dpt.,Faculty Office,2005,Office,2
+Mechanical Dpt.,Adjunct Office,2006,Office,2
+Mechanical Dpt.,Adjunct Office,2007,Office,2
+Mechanical Dpt.,Technical Operations Manager,2008,Office,2
+Mechanical Dpt.,Faculty Office,2009,Office,2
+Mechanical Dpt.,Women Restroom,2010,Office,2
+Mechanical Dpt.,Men Restroom,2011,Office,2
+Mechanical Dpt.,Faculty Office,2012,Office,2
+Mechanical Dpt.,Faculty Office,2013,Office,2
+Mechanical Dpt.,Faculty Office,2014,Office,2
+Mechanical Dpt.,Faculty Office,2015,Office,2
+Mechanical Dpt.,Kitchenette,2016,Kitchenette,2
+Mechanical Dpt.,Faculty Office,2017,Office,2
+Mechanical Dpt.,Faculty Office,2018,Office,2
+Mechanical Dpt.,Faculty Office,2019,Office,2
+Mechanical Dpt.,Faculty Office,2020,Office,2
+Mechanical Dpt.,Faculty Office,2021,Office,2
+Mechanical Dpt.,Director of Robotics & Control & Smart Systems Program,2022,Office,2
+Mechanical Dpt.,Faculty Office,2023,Office,2
+,IT Room,2024,,2
+Mechanical Dpt.,Faculty Office,2025,Office,2
+,Electrical Room,2026,,2
+Mechanical Dpt.,Faculty Office,2027,Office,2
+Mechanical Dpt.,Meeting Room,2028,Office,2
+Mechanical Dpt.,Faculty Office,2029,Office,2
+Mechanical Dpt.,Faculty Office,2030,Office,2
+Mechanical Dpt.,Faculty Office,2031,Office,2
+,Adjunct Faculty Scientific Thinking,2037,,2
+,Women Restroom,2038,,2
+,Director of the Biotechnology Graduate Program,2039,,2
+,Men Restroom,2040,,2
+,Director of the Enviromental Engineering Graduate Program,2041,,2
+,Meeting Room STRC,2042,,2
+,YJ-STRC Financial & Administrative Manager,2043,,2
+,Enviromental Engineering Water Quality,2044,Lab,2
+Technology Transfer,TTO Office,2045,Office,2
+Technology Transfer,OFFICE,2046,Office,2
+Technology Transfer,Storage Workroom,2047,Office,2
+,Enviromental Engineering Lab,2048,Lab,2
+,Sustainable Development I,2049,Lab,2
+,General For Undergrad,2050,Lab,2
+,Engines & Energy Conversion Lab ,2051,Lab,2
+,Graduate General Computation ,2052,Lab,2
+,IT Room,2053,IT,2
+,Electrical Room,2054,,2
+Mechanical Dpt.,Technology & Innovation Lab,2055,Lab,2
+Mechanical Dpt.,Sustainable Development II,2056,Lab,2
+Mechanical Dpt.,Sustainable Development III,2057,Lab,2
+Mechanical Dpt.,ROOM,2058,,2
+Mechanical Dpt.,Polymers Lab,2059,Lab,2
+Mechanical Dpt.,ROOM,2060,,2
+Mechanical Dpt.,Ceramics Lab,2061,Lab,2
+Mechanical Dpt.,Lab Supervisor,2062,Office,2
+Mechanical Dpt.,CAD Lab III,2063,,2
+,PPDU Lab,2064,,2
+Mechanical Dpt.,CAD Lab II,2065,,2
+,ROOM,2066,,2
+Mechanical Dpt.,CAD Lab I,2067,,2
+Mechanical Dpt.,Lab Engineer,2068,Office,2
+Electronics Dpt.,Faculty Office,2069,Office,2
+Electronics Dpt.,Chair Office,2070,Office,2
+Electronics Dpt.,Faculty Office,2071,Office,2
+Electronics Dpt.,Department Office,2072,Office,2
+Electronics Dpt.,Faculty Office,2073,Office,2
+Electronics Dpt.,Meeting Room,2074,Office,2
+Electronics Dpt.,Adjunct Faculty,2075,Office,2
+Electronics Dpt.,Storage Workroom,2076,Office,2
+Electronics Dpt.,Faculty Office,2077,Office,2
+Electronics Dpt.,Faculty Office,2078,Office,2
+Electronics Dpt.,Research Staff,2079,Office,2
+Electronics Dpt.,Lab Engineer,2080,Office,2
+,Electrical Room,2081,,2
+,Trash Room,2082,,2
+,Men Restroom,2083,,2
+,Women Restroom,2084,,2
+,HSKP,2085,,2
+Electronics Dpt.,Research Lab ,2086,Lab,2
+Electronics Dpt.,VLSI Lab,2087,Lab,2
+Electronics Dpt.,Communications Lab ,2088,Lab,2
+Electronics Dpt.,Server Room,2089,Lab Support,2
+Electronics Dpt.,VSI Lab,2090,Lab,2
+Electronics Dpt.,Senior Project Lab,2091,Lab,2
+,Student Lounge,2092,,2
+Electronics Dpt.,Senior Project Lab,2093,Lab,2
+Electronics Dpt.,Control Waves PLC Lab,2094,Lab,2
+Electronics Dpt.,Server Room,2095,Server,2
+Electronics Dpt.,Electronics Department Student Club,2096,Club,2
+Electronics Dpt.,Lab Engineer,2097,Office,2
+Electronics Dpt.,ROOM,2098,ROOM,2
+,Electrical Room,2099,Service,2
+,IT Room,2100,IT,2
+Electronics Dpt.,Microcontroller System Design Lab,2101,,2
+Electronics Dpt.,Electronics Lab,2102,,2
+Electronics Dpt.,Store,2103,Lab Support,2
+Electronics Dpt.,Store,2104,Lab Support,2
+Electronics Dpt.,Logic Design Lab,2105,Lab,2
+Electronics Dpt.,Circuit Analysis Lab,2106,Lab,2
+Electronics Dpt.,Preparation Lab,2107,Lab Support,2
+Electronics Dpt.,Preparation Lab,2108,Lab Support,2
+,Associate Dean,2109,Office,2
+,ROOM,2110,,2
+STRC,Associate Dean for Graduate Studies & Research,2111,Office,2
+STRC,ROOM,2112,,2
+STRC,Graduate Program Manager,2113,Office,2
+STRC,Administrative Affairs Assistant,2114,Office,2
+STRC,Grant Financial & Administration Manager,2115,Office,2
+STRC,Director of Study Abroad Program,2116,Office,2
+STRC,Director of External Affairs,2117,Office,2
+STRC,OFFICE,2118,Office,2
+STRC,External Liaison ,2119,Office,2
+SSE Dean Dpt.,SSE IT Specialist,2120,Office,2
+SSE Dean Dpt.,Professional Office,2121,Office,2
+SSE Dean Dpt.,SSE Dean ,2122,Office,2
+SSE Dean Dpt.,Copy Room,2123,Office,2
+SSE Dean Dpt.,Reception Office,2124,Office,2
+SSE Dean Dpt.,SSE Dean Department ,2125,Office,2
+SSE Dean Dpt.,Kitchenette,2126,Kitchenette,2
+SSE Dean Dpt.,Professional Office,2127,Office,2
+SSE Dean Dpt.,Storage,2128,Storage,2
+SSE Dean Dpt.,Storage Workroom,2129,Office,2
+SSE Dean Dpt.,Electrical Room,2130,Service,2
+SSE Dean Dpt.,Conference Room,2131,Office,2
+CSE Dpt.,Department Office,2132,Office,2
+CSE Dpt.,Chair Assistant,2133,Office,2
+CSE Dpt.,Technical Manager,2134,Office,2
+CSE Dpt.,Technical Manager,2135,Office,2
+CSE Dpt.,Lab Engineer,2136,Office,2
+CSE Dpt.,Faculty Office,2137,Office,2
+CSE Dpt.,GRA,2138,Office,2
+CSE Dpt.,GTA,2139,Office,2
+CSE Dpt.,Video Room,2140,,2
+CSE Dpt.,Adjunct Faculty,2141,Office,2
+CSE Dpt.,Adjunct Faculty,2142,Office,2
+CSE Dpt.,Printing Room,2143,Office,2
+CSE Dpt.,Faculty Office,2144,Office,2
+CSE Dpt.,Faculty Office,2145,Office,2
+CSE Dpt.,Faculty Office,2146,Office,2
+CSE Dpt.,Faculty Office,2147,Office,2
+CSE Dpt.,Faculty Office,2148,Office,2
+CSE Dpt.,Faculty Office,2149,Office,2
+CSE Dpt.,Faculty Office,2150,Office,2
+CSE Dpt.,Faculty Office,2151,Office,2
+CSE Dpt.,Faculty Office,2152,Office,2
+CSE Dpt.,Faculty Office,2153,Office,2
+CSE Dpt.,Faculty Office,2154,Office,2
+CSE Dpt.,Faculty Office,2155,Office,2
+CSE Dpt.,Faculty Office,2156,Office,2
+CSE Dpt.,Meeting Room,2157,Office,2
+CSE Dpt.,Chair,2158,Office,2
+CSE Dpt.,Department Office,2159,Office,2
+CSE Dpt.,Storage Workroom,2160,Office,2
+,Electrical Room,2161,,2
+,Trash Room,2162,,2
+,Men Restroom,2163,WC,2
+,Women Restroom,2164,WC,2
+CSE Dpt.,Digital Design Lab,2165,Lab,2
+CSE Dpt.,Mobile & Pervasive Computing Lab,2166,Lab,2
+CSE Dpt.,Systems Engineering Lab,2167,Lab,2
+CSE Dpt.,Computer Architecture Lab,2168,Lab,2
+CSE Dpt.,IT Room,2169,IT,2
+CSE Dpt.,Workshop ,2170,Lab Support,2
+CSE Dpt.,Graduate & Research Lab,2171,Lab,2
+CSE Dpt.,Server Room,2172,Lab Support,2
+CSE Dpt.,BYOD Lab,2173,Lab,2
+CSE Dpt.,Social Computing Lab,2174,Lab,2
+CSE Dpt.,General Lab I,2175,Lab,2
+CSE Dpt.,General Lab II,2176,Lab,2
+CSE Dpt.,Embedded Systems Lab,2177,Lab,2
+CSE Dpt.,Senior Project I,2178,Lab,2
+CSE Dpt.,Senior Project II,2179,Lab,2
+Biology Dpt.,Bio-Informatics Lab,2180,Lab,2
+Biology Dpt.,Faculty Office,2181,Office,2
+Biology Dpt.,GRA,2182,Office,2
+Biology Dpt.,Faculty Office,2183,Office,2
+Biology Dpt.,GTA,2184,Office,2
+Biology Dpt.,Faculty Office,2185,Office,2
+Biology Dpt.,Post Doctoral Office,2186,Office,2
+Biology Dpt.,Faculty Office,2187,Office,2
+Biology Dpt.,Adjunct Faculty,2188,Office,2
+Biology Dpt.,Faculty Office,2189,Office,2
+Biology Dpt.,Staff Office,2190,Office,2
+Biology Dpt.,Faculty Office,2191,Office,2
+Biology Dpt.,Faculty Office,2192,Office,2
+Biology Dpt.,Faculty Office,2193,Office,2
+Biology Dpt.,Chair Assistant,2194,Office,2
+Biology Dpt.,Chair,2195,Office,2
+Biology Dpt.,Meeting Room,2196,Office,2
+Biology Dpt.,Storage Workroom,2197,Office,2
+Biology Dpt.,Cell Biology Lab,2198,Lab,2
+Biology Dpt.,Plant Tissue Culture Lab,2199,Lab,2
+,Men Restroom,2200,WC,2
+,Women Restroom,2201,WC,2
+,HSKP,2202,,2
+Biology Dpt.,Anatomy & Physiology & Developmental Biology Lab,2203,Lab,2
+Biology Dpt.,Mammalian Tissue Culture Lab,2204,Lab,2
+Biology Dpt.,Tissue Culture Clean Room Lab,2205,Lab,2
+Biology Dpt.,Lab Specialist,2206,Office,2
+,IT Room,2207,,2
+,Electrical Room,2209,,2
+Biology Dpt.,Molecular Biology & Microbiology & Immunology Lab,2210,,2
+Biology Dpt.,General Biology Lab,2211,,2
+Biology Dpt.,Lab Aids,2212,Office,2
+Biology Dpt.,Lab Supervisor,2213,Office,2
+Biology Dpt.,Preparation Lab,2214,Lab Support,2
+Biology Dpt.,Preparation Lab,2215,Lab Support,2
+Biology Dpt.,Cell Biology Genetics Lab,2216,Lab,2
+Biology Dpt.,Biology Diversity of Life Lab ,2217,Lab,2
+Biology Dpt.,Preparation Lab,2218,Lab Support,2
+Biology Dpt.,Preparation Lab,2219,Lab Support,2
+Biology Dpt.,Genomics Lab,2220,Lab,2
+Biology Dpt.,Aquatic Biology Lab,2221,Lab,2
+Biology Dpt.,Botany Lab,2222,Lab,2
+Biology Dpt.,YJ-STRC Biotechonogy Lab,2223,Lab,2
+Mechanical Dpt.,Kitchenette,2224,Kitchenette,2
+Architecture Dpt.,Studio Design VI,2225,VI,2
+,PHD Computer,2227,Lab,2
+,ROOM,2230,ROOM,2
