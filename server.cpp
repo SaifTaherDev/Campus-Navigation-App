@@ -28,7 +28,6 @@ int test_server() {
     svr.set_post_routing_handler([](const httplib::Request& req, httplib::Response& res) {
         res.set_header("Access-Control-Allow-Origin", "*"); // Allows any domain
         res.set_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-        // Crucial: Must allow the ngrok skip header if your JS is sending it
         res.set_header("Access-Control-Allow-Headers", "Content-Type, ngrok-skip-browser-warning"); 
     });
 

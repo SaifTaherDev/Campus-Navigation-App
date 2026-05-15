@@ -1340,7 +1340,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('reachBtn').addEventListener('click', showReachable);
   document.getElementById('setLiveBtn').addEventListener('click', setLiveLocation);
   document.getElementById('phoneLocationBtn').addEventListener('click', async function updateToPhoneLocation() {
-    const url = 'https://localhost:8080/get-location'; // Replace with your public URL
+    const url = 'https://localhost:8080/get-location'; // Replace with public URL if desired
 
     // Campus image bounds and dimensions
     const IMG_WIDTH  = 899;
