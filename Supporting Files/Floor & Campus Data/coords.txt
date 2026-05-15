@@ -1,0 +1,8 @@
+Top-Left:
+30°01'23.45"N 31°29'57.61"E
+30.023181, 31.499336
+Bottom-Right:
+30°00'59.1"N 31°30'04.4"E
+30.016417, 31.501222
+
+https://lifter-traffic-obstacle.ngrok-free.dev
