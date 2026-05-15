@@ -1,0 +1,600 @@
+ID: 0, Name: Electrical Room, Code: P001, Type: Service, Section: Engineering Service Center, Level: 0
+ID: 1, Name: Women Restroom, Code: P002, Type: WC, Section: Engineering Service Center, Level: 0
+ID: 2, Name: Men Restroom, Code: P003, Type: WC, Section: Engineering Service Center, Level: 0
+ID: 3, Name: Men Restroom, Code: P004, Type: WC, Section: Engineering Service Center, Level: 0
+ID: 4, Name: Women Restroom, Code: P005, Type: WC, Section: Engineering Service Center, Level: 0
+ID: 5, Name: Computer, Code: P006, Type: Lab, Section: Engineering Service Center, Level: 0
+ID: 6, Name: Offices, Code: P007, Type: Office, Section: Engineering Service Center, Level: 0
+ID: 7, Name: Computer, Code: P008, Type: Lab, Section: Engineering Service Center, Level: 0
+ID: 8, Name: Advanced Manufacturing Systems, Code: P009, Type: Lab, Section: Mechanical Engineering Dpt., Level: 0
+ID: 9, Name: Advanced Material Testing, Code: P010, Type: Lab, Section: Mechanical Engineering Dpt., Level: 0
+ID: 10, Name: Composites, Code: P011, Type: Lab, Section: Mechanical Engineering Dpt., Level: 0
+ID: 11, Name: Material Handling, Code: P012, Type: Lab, Section: Mechanical Engineering Dpt., Level: 0
+ID: 12, Name: Material Testing, Code: P013, Type: Lab, Section: Mechanical Engineering Dpt., Level: 0
+ID: 13, Name: Surveying, Code: P014, Type: Lab, Section: Construction Engineering Dpt., Level: 0
+ID: 14, Name: Lounge Mechanical Engineering, Code: P015, Type: Lounge, Section: Mechanical Engineering Dpt., Level: 0
+ID: 15, Name: Electrical Room, Code: P016, Type: Service, Section: Mechanical Engineering Dpt., Level: 0
+ID: 16, Name: Lab Engineer, Code: P017, Type: Office, Section: Mechanical Engineering Dpt., Level: 0
+ID: 17, Name: Powder Metallugry & Metallisation Flamespray, Code: P018, Type: Lab, Section: Mechanical Engineering Dpt., Level: 0
+ID: 18, Name: Heat Treatment and Sample Preparation, Code: P019, Type: Lab, Section: Mechanical Engineering Dpt., Level: 0
+ID: 19, Name: Robotics, Code: P020, Type: Lab, Section: Mechanical Engineering Dpt., Level: 0
+ID: 20, Name: Additive Manufacturing, Code: P021, Type: Lab, Section: Mechanical Engineering Dpt., Level: 0
+ID: 21, Name: Workshop Supervisor, Code: P022, Type: Office, Section: Mechanical Engineering Dpt., Level: 0
+ID: 22, Name: Advanced Characterization & Electron Microscope, Code: P023, Type: Lab, Section: Mechanical Engineering Dpt., Level: 0
+ID: 23, Name: Metallugry, Code: P024, Type: Lab, Section: Mechanical Engineering Dpt., Level: 0
+ID: 24, Name: Workroom, Code: P025, Type: Lab Support, Section: Mechanical Engineering Dpt., Level: 0
+ID: 25, Name: Machine Shop, Code: P026, Type: Lab Support, Section: Mechanical Engineering Dpt., Level: 0
+ID: 26, Name: Technical Support Shop, Code: P027, Type: Lab Support, Section: Mechanical Engineering Dpt., Level: 0
+ID: 27, Name: Lab Engineer, Code: P028, Type: Office, Section: Mechanical Engineering Dpt., Level: 0
+ID: 28, Name: Technical Support Shop, Code: P029, Type: Lab Support, Section: Mechanical Engineering Dpt., Level: 0
+ID: 29, Name: Lab Supervisor, Code: P030, Type: Office, Section: Mechanical Engineering Dpt., Level: 0
+ID: 30, Name: Basic Fluid Mechanics, Code: P031, Type: Lab, Section: Mechanical Engineering Dpt., Level: 0
+ID: 31, Name: Material Processing, Code: P032, Type: Lab, Section: Mechanical Engineering Dpt., Level: 0
+ID: 32, Name: Applied Fluid Mechanics, Code: P033, Type: Lab, Section: Mechanical Engineering Dpt., Level: 0
+ID: 33, Name: Welding, Code: P034, Type: Lab, Section: Mechanical Engineering Dpt., Level: 0
+ID: 34, Name: Media Services Support, Code: P035, Type: Office, Section: Classrooms, Level: 0
+ID: 35, Name: Storage Area, Code: P036, Type: Storage, Section: Architecture Engineering Dpt., Level: 0
+ID: 36, Name: Electrical Room, Code: P037, Type: Service, Section: Construction Engineering Dpt., Level: 0
+ID: 37, Name: Men Restroom, Code: P038, Type: WC, Section: Construction Engineering Dpt., Level: 0
+ID: 38, Name: Women Restroom, Code: P039, Type: WC, Section: Construction Engineering Dpt., Level: 0
+ID: 39, Name: Janitor Washroom, Code: P040, Type: WC, Section: Construction Engineering Dpt., Level: 0
+ID: 40, Name: Janitor Washroom, Code: P041, Type: WC, Section: Construction Engineering Dpt., Level: 0
+ID: 41, Name: Hydraulics Fluid Mechanics, Code: P042, Type: Lab, Section: Construction Engineering Dpt., Level: 0
+ID: 42, Name: Research Staff, Code: P043, Type: Office, Section: Construction Engineering Dpt., Level: 0
+ID: 43, Name: Technician, Code: P044, Type: Office, Section: Construction Engineering Dpt., Level: 0
+ID: 44, Name: Soils, Code: P045, Type: Lab, Section: Construction Engineering Dpt., Level: 0
+ID: 45, Name: Lab Materials, Code: P048, Type: Lab, Section: Construction Engineering Dpt., Level: 0
+ID: 46, Name: Los Anglos Machine Room, Code: P049, Type: Lab Support, Section: Construction Engineering Dpt., Level: 0
+ID: 47, Name: Aggregate, Code: P050, Type: Lab, Section: Construction Engineering Dpt., Level: 0
+ID: 48, Name: Concrete/Aggregate, Code: P051, Type: Lab, Section: Construction Engineering Dpt., Level: 0
+ID: 49, Name: Asphalt, Code: P052, Type: Lab, Section: Construction Engineering Dpt., Level: 0
+ID: 50, Name: Humidity Room, Code: P053, Type: Lab Support, Section: Construction Engineering Dpt., Level: 0
+ID: 51, Name: IT Room, Code: P054, Type: Service, Section: , Level: 0
+ID: 52, Name: Electrical Room, Code: P055, Type: Service, Section: , Level: 0
+ID: 53, Name: Construction Methods, Code: P056, Type: Lab, Section: Construction Engineering Dpt., Level: 0
+ID: 54, Name: Structural Testing Facility, Code: P057, Type: Lab, Section: Construction Engineering Dpt., Level: 0
+ID: 55, Name: Buidling Sciences, Code: P058, Type: Lab, Section: Architecture Engineering Dpt., Level: 0
+ID: 56, Name: Lab Engineer, Code: P060, Type: Office, Section: Construction Engineering Dpt., Level: 0
+ID: 57, Name: Media Services Support, Code: P061, Type: , Section: , Level: 0
+ID: 58, Name: Electrical Room, Code: P062, Type: Service, Section: , Level: 0
+ID: 59, Name: Machines Room, Code: P063, Type: , Section: , Level: 0
+ID: 60, Name: Photonics, Code: P064, Type: Lab, Section: Physics Dpt., Level: 0
+ID: 61, Name: Men Restroom, Code: P065, Type: WC, Section: , Level: 0
+ID: 62, Name: Women Restroom, Code: P066, Type: WC, Section: , Level: 0
+ID: 63, Name: Photonics Research, Code: P067, Type: Lab, Section: Physics Dpt., Level: 0
+ID: 64, Name: Solar Energy & Research, Code: P068, Type: Lab, Section: Physics Dpt., Level: 0
+ID: 65, Name: Optics, Code: P069, Type: Lab, Section: Physics Dpt., Level: 0
+ID: 66, Name: IT Room, Code: P070, Type: Service, Section: , Level: 0
+ID: 67, Name: Energy Materials, Code: P071, Type: Lab, Section: Physics Dpt., Level: 0
+ID: 68, Name: Workshop, Code: P072, Type: Workshop, Section: Physics Dpt., Level: 0
+ID: 69, Name: Solid State & Modern Physics, Code: P073, Type: Lab, Section: Physics Dpt., Level: 0
+ID: 70, Name: Nuclear, Code: P074, Type: Lab, Section: Physics Dpt., Level: 0
+ID: 71, Name: PPDU, Code: P075, Type: Lab, Section: Physics Dpt., Level: 0
+ID: 72, Name: PPDU, Code: P076, Type: Lab, Section: Physics Dpt., Level: 0
+ID: 73, Name: Gowning Room, Code: P078, Type: Lab Support, Section: Physics Dpt., Level: 0
+ID: 74, Name: PPDU, Code: P080, Type: Lab, Section: Physics Dpt., Level: 0
+ID: 75, Name: Nano Material Fabrication, Code: P081, Type: Lab, Section: Physics Dpt., Level: 0
+ID: 76, Name: Spark Sintering, Code: P082, Type: Lab, Section: Physics Dpt., Level: 0
+ID: 77, Name: SEM, Code: P083, Type: , Section: Physics Dpt., Level: 0
+ID: 78, Name: TEM, Code: P084, Type: , Section: Physics Dpt., Level: 0
+ID: 79, Name: CVD Biology, Code: P085, Type: , Section: Physics Dpt., Level: 0
+ID: 80, Name: Fluid Visualization, Code: P086, Type: , Section: Physics Dpt., Level: 0
+ID: 81, Name: Laser, Code: P087, Type: , Section: Physics Dpt., Level: 0
+ID: 82, Name: IT Room, Code: P088, Type: Service, Section: , Level: 0
+ID: 83, Name: Men Restroom, Code: P089, Type: WC, Section: , Level: 0
+ID: 84, Name: Women Restroom, Code: P090, Type: WC, Section: , Level: 0
+ID: 85, Name: HSKP ROOM, Code: P091, Type: , Section: , Level: 0
+ID: 86, Name: Mathematical Learning Center, Code: P092, Type: , Section: , Level: 0
+ID: 87, Name: IT Room, Code: P093, Type: , Section: , Level: 0
+ID: 88, Name: Electrical Room, Code: P094, Type: , Section: , Level: 0
+ID: 89, Name: Introductory SCI, Code: P095, Type: Lab, Section: , Level: 0
+ID: 90, Name: Faculty Research, Code: P096, Type: , Section: , Level: 0
+ID: 91, Name: Lab Support, Code: P097, Type: Lab Support, Section: , Level: 0
+ID: 92, Name: Faculty Research, Code: P098, Type: Lab, Section: , Level: 0
+ID: 93, Name: Lab Support, Code: P099, Type: Lab Support, Section: , Level: 0
+ID: 94, Name: Faculty Research, Code: P100, Type: Lab, Section: , Level: 0
+ID: 95, Name: Introductory Chemisrty, Code: P101, Type: Lab, Section: , Level: 0
+ID: 96, Name: Chemical Store, Code: P102, Type: Lab, Section: , Level: 0
+ID: 97, Name: Office, Code: P103, Type: Office, Section: , Level: 0
+ID: 98, Name: Storage, Code: P104, Type: Lab Support, Section: , Level: 0
+ID: 99, Name: Storage, Code: P105, Type: Lab Support, Section: , Level: 0
+ID: 100, Name: Faculty Research, Code: P106, Type: Lab, Section: Biology, Level: 0
+ID: 101, Name: SU Help Desk, Code: P107, Type: SU, Section: , Level: 0
+ID: 102, Name: SU Market, Code: P108, Type: SU, Section: , Level: 0
+ID: 103, Name: Biomedical Lab, Code: P109, Type: Lab, Section: Court 3, Level: 0
+ID: 104, Name: Faculty Research, Code: P113, Type: Lab, Section: Biology, Level: 0
+ID: 105, Name: Department Office, Code: 1001, Type: Office, Section: Petroleum Dpt., Level: 1
+ID: 106, Name: Chair, Code: 1002, Type: Office, Section: Petroleum Dpt., Level: 1
+ID: 107, Name: Storage Workroom, Code: 1003, Type: Office, Section: Petroleum Dpt., Level: 1
+ID: 108, Name: Lab Engineer, Code: 1004, Type: Office, Section: Petroleum Dpt., Level: 1
+ID: 109, Name: Faculty Office, Code: 1005, Type: Office, Section: Petroleum Dpt., Level: 1
+ID: 110, Name: Faculty Office, Code: 1006, Type: Office, Section: Petroleum Dpt., Level: 1
+ID: 111, Name: Faculty Office, Code: 1007, Type: Office, Section: Petroleum Dpt., Level: 1
+ID: 112, Name: GTA, Code: 1008, Type: Office, Section: Petroleum Dpt., Level: 1
+ID: 113, Name: Men Restroom, Code: 1009, Type: WC, Section: Petroleum Dpt., Level: 1
+ID: 114, Name: Women Restroom, Code: 1010, Type: WC, Section: Petroleum Dpt., Level: 1
+ID: 115, Name: Adjunct Faculty, Code: 1011, Type: Office, Section: Engineering Service Center, Level: 1
+ID: 116, Name: Adjunct Faculty, Code: 1012, Type: Office, Section: Engineering Service Center, Level: 1
+ID: 117, Name: Women Restroom, Code: 1013, Type: WC, Section: Engineering Service Center, Level: 1
+ID: 118, Name: Men Restroom, Code: 1014, Type: WC, Section: Engineering Service Center, Level: 1
+ID: 119, Name: Program Officer, Code: 1015, Type: Office, Section: Engineering Service Center, Level: 1
+ID: 120, Name: Meeting Room, Code: 1016, Type: Office, Section: Engineering Service Center, Level: 1
+ID: 121, Name: Office Center, Code: 1017, Type: Office, Section: Engineering Service Center, Level: 1
+ID: 122, Name: Storage Workroom, Code: 1018, Type: Office, Section: Engineering Service Center, Level: 1
+ID: 123, Name: Office Director, Code: 1019, Type: Office, Section: Engineering Service Center, Level: 1
+ID: 124, Name: Office Professional, Code: 1020, Type: Office, Section: Engineering Service Center, Level: 1
+ID: 125, Name: Work Design and ProductivIT Roomy, Code: 1021, Type: Lab, Section: Mechanical Dpt., Level: 1
+ID: 126, Name: Renewable Energy, Code: 1022, Type: Lab, Section: Mechanical Dpt., Level: 1
+ID: 127, Name: QualIT Roomy Control, Code: 1023, Type: Lab, Section: Mechanical Dpt., Level: 1
+ID: 128, Name: Heat Transfer and Thermodynamics, Code: 1024, Type: Lab, Section: Mechanical Dpt., Level: 1
+ID: 129, Name: Electrical Room, Code: 1025, Type: Service, Section: Mechanical Dpt., Level: 1
+ID: 130, Name: Garden, Code: 1026, Type: FreeSpace, Section: Mechanical Dpt., Level: 1
+ID: 131, Name: Mechatronics & Intelligent Systems, Code: 1027, Type: Lab, Section: Mechanical Dpt., Level: 1
+ID: 132, Name: Mechatronics & Design, Code: 1028, Type: Lab, Section: Mechanical Dpt., Level: 1
+ID: 133, Name: Lab Supervisor, Code: 1029, Type: Office, Section: Mechanical Dpt., Level: 1
+ID: 134, Name: Lab Engineer, Code: 1030, Type: Office, Section: Mechanical Dpt., Level: 1
+ID: 135, Name: Petloreum Labs, Code: 1031, Type: Lab, Section: Petroleum Dpt., Level: 1
+ID: 136, Name: Automatic Control & Mechanical Vibrations, Code: 1032, Type: Lab, Section: Mechanical Dpt., Level: 1
+ID: 137, Name: Mechanical Systems and Ergonomics, Code: 1033, Type: Lab, Section: Mechanical Dpt., Level: 1
+ID: 138, Name: Faculty Office, Code: 1034, Type: Office, Section: MACT Dpt., Level: 1
+ID: 139, Name: Faculty Office, Code: 1035, Type: Office, Section: MACT Dpt., Level: 1
+ID: 140, Name: Faculty Office, Code: 1036, Type: Office, Section: MACT Dpt., Level: 1
+ID: 141, Name: Faculty Office, Code: 1037, Type: Office, Section: MACT Dpt., Level: 1
+ID: 142, Name: Faculty Office, Code: 1038, Type: Office, Section: MACT Dpt., Level: 1
+ID: 143, Name: Faculty Office, Code: 1039, Type: Office, Section: MACT Dpt., Level: 1
+ID: 144, Name: Chair Office, Code: 1040, Type: Office, Section: MACT Dpt., Level: 1
+ID: 145, Name: Department Office, Code: 1041, Type: Office, Section: MACT Dpt., Level: 1
+ID: 146, Name: Research Staff, Code: 1042, Type: Office, Section: MACT Dpt., Level: 1
+ID: 147, Name: Storage Workroom, Code: 1043, Type: Office, Section: MACT Dpt., Level: 1
+ID: 148, Name: Meeting Room, Code: 1044, Type: Office, Section: MACT Dpt., Level: 1
+ID: 149, Name: Faculty Office, Code: 1045, Type: Office, Section: MACT Dpt., Level: 1
+ID: 150, Name: Adjunct Faculty, Code: 1046, Type: Office, Section: ArchIT Roomecture Dpt., Level: 1
+ID: 151, Name: Adjunct Faculty, Code: 1047, Type: Office, Section: ArchIT Roomecture Dpt., Level: 1
+ID: 152, Name: Adjunct Faculty, Code: 1048, Type: Office, Section: MACT Dpt., Level: 1
+ID: 153, Name: Adjunct Faculty, Code: 1049, Type: Office, Section: MACT Dpt., Level: 1
+ID: 154, Name: Electrical Room, Code: 1050, Type: Service, Section: MACT Dpt., Level: 1
+ID: 155, Name: Adjunct Faculty, Code: 1051, Type: Office, Section: MACT Dpt., Level: 1
+ID: 156, Name: IT Room, Code: 1052, Type: IT, Section: MACT Dpt., Level: 1
+ID: 157, Name: Faculty Office, Code: 1053, Type: Office, Section: MACT Dpt., Level: 1
+ID: 158, Name: GTA, Code: 1054, Type: Office, Section: MACT Dpt., Level: 1
+ID: 159, Name: Faculty Office, Code: 1055, Type: Office, Section: MACT Dpt., Level: 1
+ID: 160, Name: GTA, Code: 1056, Type: Office, Section: MACT Dpt., Level: 1
+ID: 161, Name: Faculty Office, Code: 1057, Type: Office, Section: MACT Dpt., Level: 1
+ID: 162, Name: Adjunct Faculty, Code: 1058, Type: Office, Section: MACT Dpt., Level: 1
+ID: 163, Name: Faculty Office, Code: 1059, Type: Office, Section: MACT Dpt., Level: 1
+ID: 164, Name: Kitchenette, Code: 1060, Type: Kitchenette, Section: MACT Dpt., Level: 1
+ID: 165, Name: Faculty Office, Code: 1061, Type: Office, Section: MACT Dpt., Level: 1
+ID: 166, Name: Faculty Office, Code: 1062, Type: Office, Section: MACT Dpt., Level: 1
+ID: 167, Name: Meeting Room, Code: 1063, Type: Office, Section: Petroleum Dpt., Level: 1
+ID: 168, Name: Faculty Office, Code: 1064, Type: Office, Section: Electronics Dpt., Level: 1
+ID: 169, Name: GTA, Code: 1065, Type: Office, Section: Electronics Dpt., Level: 1
+ID: 170, Name: Faculty Office, Code: 1066, Type: Office, Section: Electronics Dpt., Level: 1
+ID: 171, Name: GTA, Code: 1067, Type: Office, Section: Electronics Dpt., Level: 1
+ID: 172, Name: GTA, Code: 1068, Type: Office, Section: Electronics Dpt., Level: 1
+ID: 173, Name: Engineering Drawing, Code: 1069, Type: Lab, Section: , Level: 1
+ID: 174, Name: GTA, Code: 1070, Type: Office, Section: Electronics Dpt., Level: 1
+ID: 175, Name: KAUST Research Faculty, Code: 1071, Type: Office, Section: Architecture Dpt., Level: 1
+ID: 176, Name: GTA, Code: 1072, Type: Office, Section: Electronics Dpt., Level: 1
+ID: 177, Name: Faculty Office, Code: 1073, Type: Office, Section: Architecture Dpt., Level: 1
+ID: 178, Name: GTA, Code: 1074, Type: Office, Section: Electronics Dpt., Level: 1
+ID: 179, Name: TA Office, Code: 1075, Type: Office, Section: Architecture Dpt., Level: 1
+ID: 180, Name: Storage Workroom, Code: 1076, Type: Office, Section: Architecture Dpt., Level: 1
+ID: 181, Name: Electrical Room, Code: 1078, Type: Service, Section: , Level: 1
+ID: 182, Name: Trash Room, Code: 1079, Type: Service, Section: , Level: 1
+ID: 183, Name: Men Restroom, Code: 1080, Type: WC, Section: , Level: 1
+ID: 184, Name: Women Restroom, Code: 1081, Type: WC, Section: , Level: 1
+ID: 185, Name: HSKP, Code: 1082, Type: , Section: , Level: 1
+ID: 186, Name: Studio Design II, Code: 1083, Type: Lab, Section: Architecture Dpt., Level: 1
+ID: 187, Name: Faculty Office, Code: 1084, Type: Office, Section: Architecture Dpt., Level: 1
+ID: 188, Name: CAD Lab I, Code: 1085, Type: Lab, Section: Architecture Dpt., Level: 1
+ID: 189, Name: Studio Design III, Code: 1086, Type: Lab, Section: Architecture Dpt., Level: 1
+ID: 190, Name: Construction Computer CAD, Code: 1087, Type: Lab, Section: Construction Dpt., Level: 1
+ID: 191, Name: CAD Lab II, Code: 1088, Type: Lab, Section: Architecture Dpt., Level: 1
+ID: 192, Name: Staff Office, Code: 1089, Type: Office, Section: Construction Dpt., Level: 1
+ID: 193, Name: Electrical Room, Code: 1090, Type: Service, Section: , Level: 1
+ID: 194, Name: IT Room, Code: 1091, Type: IT, Section: , Level: 1
+ID: 195, Name: CAD Lab III, Code: 1092, Type: Lab, Section: Architecture Dpt., Level: 1
+ID: 196, Name: Reserved, Code: 1093, Type: , Section: , Level: 1
+ID: 197, Name: Reserved, Code: 1094, Type: , Section: , Level: 1
+ID: 198, Name: Meeting Room, Code: 1095, Type: Office, Section: Architecture Dpt., Level: 1
+ID: 199, Name: Advising Office, Code: 1096, Type: , Section: Architecture Dpt., Level: 1
+ID: 200, Name: Advising Office, Code: 1097, Type: , Section: Architecture Dpt., Level: 1
+ID: 201, Name: Advising Office, Code: 1098, Type: , Section: Architecture Dpt., Level: 1
+ID: 202, Name: TA Office, Code: 1099, Type: Office, Section: Architecture Dpt., Level: 1
+ID: 203, Name: TA Office, Code: 1100, Type: Office, Section: Architecture Dpt., Level: 1
+ID: 204, Name: TA Office, Code: 1101, Type: Office, Section: Architecture Dpt., Level: 1
+ID: 205, Name: Faculty Office, Code: 1102, Type: Office, Section: Physics Dpt., Level: 1
+ID: 206, Name: Faculty Office, Code: 1103, Type: Office, Section: Physics Dpt., Level: 1
+ID: 207, Name: Faculty Office, Code: 1104, Type: Office, Section: Physics Dpt., Level: 1
+ID: 208, Name: Faculty Office, Code: 1105, Type: Office, Section: Physics Dpt., Level: 1
+ID: 209, Name: Faculty Office, Code: 1106, Type: Office, Section: Physics Dpt., Level: 1
+ID: 210, Name: Faculty Office, Code: 1107, Type: Office, Section: Physics Dpt., Level: 1
+ID: 211, Name: Faculty Office, Code: 1108, Type: Office, Section: Physics Dpt., Level: 1
+ID: 212, Name: Faculty Office, Code: 1109, Type: Office, Section: Physics Dpt., Level: 1
+ID: 213, Name: Faculty Office, Code: 1110, Type: Office, Section: Physics Dpt., Level: 1
+ID: 214, Name: Faculty Office, Code: 1111, Type: Office, Section: Physics Dpt., Level: 1
+ID: 215, Name: Faculty Office, Code: 1112, Type: Office, Section: Physics Dpt., Level: 1
+ID: 216, Name: Faculty Office, Code: 1113, Type: Office, Section: Physics Dpt., Level: 1
+ID: 217, Name: Faculty Office, Code: 1114, Type: Office, Section: Physics Dpt., Level: 1
+ID: 218, Name: Assistant Office, Code: 1115, Type: Office, Section: Physics Dpt., Level: 1
+ID: 219, Name: Executive Chair Assistant, Code: 1116, Type: Office, Section: Physics Dpt., Level: 1
+ID: 220, Name: Chair Office, Code: 1117, Type: Office, Section: Physics Dpt., Level: 1
+ID: 221, Name: Storage Workroom, Code: 1118, Type: Office, Section: Physics Dpt., Level: 1
+ID: 222, Name: Meeting Room, Code: 1119, Type: Office, Section: Physics Dpt., Level: 1
+ID: 223, Name: IT Room, Code: 1120, Type: IT, Section: Physics Dpt., Level: 1
+ID: 224, Name: Professional Office, Code: 1121, Type: Office, Section: Physics Dpt., Level: 1
+ID: 225, Name: Kitchenette, Code: 1122, Type: Kitchenette, Section: Physics Dpt., Level: 1
+ID: 226, Name: Research Staff, Code: 1123, Type: Office, Section: Physics Dpt., Level: 1
+ID: 227, Name: Electrical Room, Code: 1124, Type: Service, Section: Physics Dpt., Level: 1
+ID: 228, Name: Research Staff, Code: 1125, Type: Office, Section: Physics Dpt., Level: 1
+ID: 229, Name: GRA, Code: 1126, Type: Office, Section: Physics Dpt., Level: 1
+ID: 230, Name: GRA, Code: 1127, Type: Office, Section: Physics Dpt., Level: 1
+ID: 231, Name: GTA, Code: 1128, Type: Office, Section: Physics Dpt., Level: 1
+ID: 232, Name: GTA, Code: 1129, Type: Office, Section: Physics Dpt., Level: 1
+ID: 233, Name: GTA, Code: 1130, Type: Office, Section: Physics Dpt., Level: 1
+ID: 234, Name: ROOM, Code: 1131, Type: , Section: Architecture Dpt., Level: 1
+ID: 235, Name: ROOM, Code: 1132, Type: , Section: Architecture Dpt., Level: 1
+ID: 236, Name: ROOM, Code: 1133, Type: , Section: Construction Dpt., Level: 1
+ID: 237, Name: Faculty Office, Code: 1134, Type: Office, Section: Construction Dpt., Level: 1
+ID: 238, Name: Faculty Office, Code: 1135, Type: Office, Section: Construction Dpt., Level: 1
+ID: 239, Name: Faculty Office, Code: 1136, Type: Office, Section: Construction Dpt., Level: 1
+ID: 240, Name: Faculty Office, Code: 1137, Type: Office, Section: Construction Dpt., Level: 1
+ID: 241, Name: Faculty Office, Code: 1138, Type: Office, Section: Construction Dpt., Level: 1
+ID: 242, Name: Faculty Office, Code: 1139, Type: Office, Section: Construction Dpt., Level: 1
+ID: 243, Name: Faculty Office, Code: 1140, Type: Office, Section: Construction Dpt., Level: 1
+ID: 244, Name: Faculty Office, Code: 1141, Type: Office, Section: Construction Dpt., Level: 1
+ID: 245, Name: Faculty Office, Code: 1142, Type: Office, Section: Construction Dpt., Level: 1
+ID: 246, Name: Faculty Office, Code: 1143, Type: Office, Section: Construction Dpt., Level: 1
+ID: 247, Name: Faculty Office, Code: 1144, Type: Office, Section: Construction Dpt., Level: 1
+ID: 248, Name: Faculty Office, Code: 1145, Type: Office, Section: Construction Dpt., Level: 1
+ID: 249, Name: Faculty Office, Code: 1146, Type: Office, Section: Construction Dpt., Level: 1
+ID: 250, Name: Faculty Office, Code: 1147, Type: Office, Section: Construction Dpt., Level: 1
+ID: 251, Name: Faculty Office, Code: 1148, Type: Office, Section: Construction Dpt., Level: 1
+ID: 252, Name: Faculty Office, Code: 1149, Type: Office, Section: Construction Dpt., Level: 1
+ID: 253, Name: Trash Room, Code: 1150, Type: Service, Section: , Level: 1
+ID: 254, Name: Electrical Room, Code: 1151, Type: Service, Section: , Level: 1
+ID: 255, Name: Assistant Office, Code: 1152, Type: Office, Section: Construction Dpt., Level: 1
+ID: 256, Name: Chair Office, Code: 1153, Type: Office, Section: Construction Dpt., Level: 1
+ID: 257, Name: Storage Workroom, Code: 1154, Type: Office, Section: Construction Dpt., Level: 1
+ID: 258, Name: Men Restroom, Code: 1155, Type: WC, Section: , Level: 1
+ID: 259, Name: Women Restroom, Code: 1156, Type: WC, Section: , Level: 1
+ID: 260, Name: ROOM, Code: 1157, Type: , Section: Construction Dpt., Level: 1
+ID: 261, Name: Physics Computer Lab, Code: 1158, Type: Lab, Section: , Level: 1
+ID: 262, Name: Faculty Office, Code: 1159, Type: Office, Section: , Level: 1
+ID: 263, Name: Thermoacoustics, Code: 1160, Type: Lab, Section: Physics Dpt., Level: 1
+ID: 264, Name: Computer Lab, Code: 1161, Type: Lab, Section: , Level: 1
+ID: 265, Name: FUN Lab, Code: 1162, Type: Lab, Section: Physics Dpt., Level: 1
+ID: 266, Name: IT Room, Code: 1163, Type: Service, Section: , Level: 1
+ID: 267, Name: Sensors Lab, Code: 1164, Type: Lab, Section: Physics Dpt., Level: 1
+ID: 268, Name: Computer Lab, Code: 1165, Type: Lab, Section: , Level: 1
+ID: 269, Name: Nuclear II, Code: 1166, Type: Lab, Section: Physics Dpt., Level: 1
+ID: 270, Name: Hot Room, Code: 1167, Type: Lab, Section: Physics Dpt., Level: 1
+ID: 271, Name: Prep Electronics, Code: 1168, Type: Lab Support, Section: Physics Dpt., Level: 1
+ID: 272, Name: Energy Materials II, Code: 1169, Type: Lab, Section: Physics Dpt., Level: 1
+ID: 273, Name: Intermediate Electronics, Code: 1170, Type: Lab, Section: Physics Dpt., Level: 1
+ID: 274, Name: Energy Materials I, Code: 1171, Type: Lab, Section: Physics Dpt., Level: 1
+ID: 275, Name: Active Learning, Code: 1172, Type: Lab, Section: Physics Dpt., Level: 1
+ID: 276, Name: Storage Physics I, Code: 1173, Type: Lab, Section: Physics Dpt., Level: 1
+ID: 277, Name: Lab Supervisor, Code: 1174, Type: Office, Section: Physics Dpt., Level: 1
+ID: 278, Name: Active Learning, Code: 1175, Type: Lab, Section: Physics Dpt., Level: 1
+ID: 279, Name: Lab Store, Code: 1176, Type: Lab, Section: Physics Dpt., Level: 1
+ID: 280, Name: ROOM, Code: 1177, Type: , Section: , Level: 1
+ID: 281, Name: Faculty Office, Code: 1178, Type: Office, Section: Chemistry Dpt., Level: 1
+ID: 282, Name: Faculty Office, Code: 1179, Type: Office, Section: Chemistry Dpt., Level: 1
+ID: 283, Name: Faculty Office, Code: 1180, Type: Office, Section: Chemistry Dpt., Level: 1
+ID: 284, Name: Faculty Office, Code: 1181, Type: Office, Section: Chemistry Dpt., Level: 1
+ID: 285, Name: Faculty Office, Code: 1182, Type: Office, Section: Chemistry Dpt., Level: 1
+ID: 286, Name: Graduate Research Students, Code: 1183, Type: Office, Section: Chemistry Dpt., Level: 1
+ID: 287, Name: Faculty Office, Code: 1184, Type: Office, Section: Chemistry Dpt., Level: 1
+ID: 288, Name: GTA, Code: 1185, Type: Office, Section: Chemistry Dpt., Level: 1
+ID: 289, Name: GTA, Code: 1186, Type: Office, Section: Chemistry Dpt., Level: 1
+ID: 290, Name: Adjunct Faculty, Code: 1187, Type: Office, Section: Chemistry Dpt., Level: 1
+ID: 291, Name: Faculty Office, Code: 1188, Type: Office, Section: Chemistry Dpt., Level: 1
+ID: 292, Name: Faculty Office, Code: 1189, Type: Office, Section: Chemistry Dpt., Level: 1
+ID: 293, Name: IT Room, Code: 1190, Type: IT, Section: , Level: 1
+ID: 294, Name: Adjunct Faculty, Code: 1191, Type: Office, Section: Chemistry Dpt., Level: 1
+ID: 295, Name: Faculty Office, Code: 1192, Type: Office, Section: Chemistry Dpt., Level: 1
+ID: 296, Name: Assistant Office, Code: 1193, Type: Office, Section: Chemistry Dpt., Level: 1
+ID: 297, Name: Chair Office, Code: 1194, Type: Office, Section: Chemistry Dpt., Level: 1
+ID: 298, Name: Storage Workroom, Code: 1195, Type: Office, Section: Chemistry Dpt., Level: 1
+ID: 299, Name: Meeting Room, Code: 1196, Type: Office, Section: Chemistry Dpt., Level: 1
+ID: 300, Name: Rock Lab, Code: 1197, Type: Lab, Section: Petroleum Dpt., Level: 1
+ID: 301, Name: Men Restroom, Code: 1198, Type: WC, Section: , Level: 1
+ID: 302, Name: Women Restroom, Code: 1199, Type: WC, Section: , Level: 1
+ID: 303, Name: HSKP, Code: 1200, Type: , Section: , Level: 1
+ID: 304, Name: Lab Chemist, Code: 1201, Type: Office, Section: Chemistry Dpt., Level: 1
+ID: 305, Name: IT Room, Code: 1202, Type: IT, Section: , Level: 1
+ID: 306, Name: Electrical Room, Code: 1203, Type: Service, Section: , Level: 1
+ID: 307, Name: Physical Chemistry, Code: 1204, Type: Lab, Section: Chemistry Dpt., Level: 1
+ID: 308, Name: Biochemistry, Code: 1205, Type: Lab, Section: Chemistry Dpt., Level: 1
+ID: 309, Name: Lab Support, Code: 1206, Type: Lab, Section: Chemistry Dpt., Level: 1
+ID: 310, Name: Faculty Research, Code: 1207, Type: Lab, Section: Chemistry Dpt., Level: 1
+ID: 311, Name: Preparing Room, Code: 1208, Type: Lab Support, Section: Chemistry Dpt., Level: 1
+ID: 312, Name: Faculty Research, Code: 1209, Type: Lab, Section: Chemistry Dpt., Level: 1
+ID: 313, Name: Instrumental Lab, Code: 1210, Type: Lab, Section: Chemistry Dpt., Level: 1
+ID: 314, Name: LC-MS, Code: 1211, Type: Lab, Section: Chemistry Dpt., Level: 1
+ID: 315, Name: Faculty Research, Code: 1212, Type: Lab, Section: Chemistry Dpt., Level: 1
+ID: 316, Name: Analytical Inorganic Chemistry, Code: 1213, Type: Lab, Section: Chemistry Dpt., Level: 1
+ID: 317, Name: Organic Chemistry, Code: 1214, Type: Lab, Section: Chemistry Dpt., Level: 1
+ID: 318, Name: Faculty Research, Code: 1215, Type: Lab, Section: Chemistry Dpt., Level: 1
+ID: 319, Name: X-Ray Lab, Code: 1216, Type: Lab, Section: Chemistry Dpt., Level: 1
+ID: 320, Name: Faculty Research, Code: 1217, Type: Lab, Section: Chemistry Dpt., Level: 1
+ID: 321, Name: Studio Design IV, Code: 1218, Type: Lab, Section: Architecture Dpt., Level: 1
+ID: 322, Name: PVT & Fluids, Code: 1219, Type: Lab, Section: Petroleum Dpt., Level: 1
+ID: 323, Name: Production Lab, Code: 1220, Type: Lab, Section: Petroleum Dpt., Level: 1
+ID: 324, Name: Architectural Engineering Studio, Code: 1221, Type: Lab, Section: Petroleum Dpt., Level: 1
+ID: 325, Name: Faculty Research, Code: 1222, Type: Lab, Section: Chemistry Dpt., Level: 1
+ID: 326, Name: Assistant Technicians, Code: 1223, Type: Lab Support, Section: Chemistry Dpt., Level: 1
+ID: 327, Name: Active Learning, Code: 1224, Type: Lab, Section: Chemistry Dpt., Level: 1
+ID: 328, Name: Studio Design V, Code: 1228, Type: Lab, Section: Architecture Dpt., Level: 1
+ID: 329, Name: IT Room, Code: 1270, Type: IT, Section: , Level: 1
+ID: 330, Name: Faculty Office, Code: 2001, Type: Office, Section: Mechanical Dpt., Level: 2
+ID: 331, Name: Director of the Office of Sustainable Development, Code: 2002, Type: Office, Section: Mechanical Dpt., Level: 2
+ID: 332, Name: Adjunct Office, Code: 2003, Type: Office, Section: Mechanical Dpt., Level: 2
+ID: 333, Name: GTA, Code: 2004, Type: Office, Section: Mechanical Dpt., Level: 2
+ID: 334, Name: Faculty Office, Code: 2005, Type: Office, Section: Mechanical Dpt., Level: 2
+ID: 335, Name: Adjunct Office, Code: 2006, Type: Office, Section: Mechanical Dpt., Level: 2
+ID: 336, Name: Adjunct Office, Code: 2007, Type: Office, Section: Mechanical Dpt., Level: 2
+ID: 337, Name: Technical Operations Manager, Code: 2008, Type: Office, Section: Mechanical Dpt., Level: 2
+ID: 338, Name: Faculty Office, Code: 2009, Type: Office, Section: Mechanical Dpt., Level: 2
+ID: 339, Name: Women Restroom, Code: 2010, Type: Office, Section: Mechanical Dpt., Level: 2
+ID: 340, Name: Men Restroom, Code: 2011, Type: Office, Section: Mechanical Dpt., Level: 2
+ID: 341, Name: Faculty Office, Code: 2012, Type: Office, Section: Mechanical Dpt., Level: 2
+ID: 342, Name: Faculty Office, Code: 2013, Type: Office, Section: Mechanical Dpt., Level: 2
+ID: 343, Name: Faculty Office, Code: 2014, Type: Office, Section: Mechanical Dpt., Level: 2
+ID: 344, Name: Faculty Office, Code: 2015, Type: Office, Section: Mechanical Dpt., Level: 2
+ID: 345, Name: Kitchenette, Code: 2016, Type: Kitchenette, Section: Mechanical Dpt., Level: 2
+ID: 346, Name: Faculty Office, Code: 2017, Type: Office, Section: Mechanical Dpt., Level: 2
+ID: 347, Name: Faculty Office, Code: 2018, Type: Office, Section: Mechanical Dpt., Level: 2
+ID: 348, Name: Faculty Office, Code: 2019, Type: Office, Section: Mechanical Dpt., Level: 2
+ID: 349, Name: Faculty Office, Code: 2020, Type: Office, Section: Mechanical Dpt., Level: 2
+ID: 350, Name: Faculty Office, Code: 2021, Type: Office, Section: Mechanical Dpt., Level: 2
+ID: 351, Name: Director of Robotics & Control & Smart Systems Program, Code: 2022, Type: Office, Section: Mechanical Dpt., Level: 2
+ID: 352, Name: Faculty Office, Code: 2023, Type: Office, Section: Mechanical Dpt., Level: 2
+ID: 353, Name: IT Room, Code: 2024, Type: , Section: , Level: 2
+ID: 354, Name: Faculty Office, Code: 2025, Type: Office, Section: Mechanical Dpt., Level: 2
+ID: 355, Name: Electrical Room, Code: 2026, Type: , Section: , Level: 2
+ID: 356, Name: Faculty Office, Code: 2027, Type: Office, Section: Mechanical Dpt., Level: 2
+ID: 357, Name: Meeting Room, Code: 2028, Type: Office, Section: Mechanical Dpt., Level: 2
+ID: 358, Name: Faculty Office, Code: 2029, Type: Office, Section: Mechanical Dpt., Level: 2
+ID: 359, Name: Faculty Office, Code: 2030, Type: Office, Section: Mechanical Dpt., Level: 2
+ID: 360, Name: Faculty Office, Code: 2031, Type: Office, Section: Mechanical Dpt., Level: 2
+ID: 361, Name: Adjunct Faculty Scientific Thinking, Code: 2037, Type: , Section: , Level: 2
+ID: 362, Name: Women Restroom, Code: 2038, Type: , Section: , Level: 2
+ID: 363, Name: Director of the Biotechnology Graduate Program, Code: 2039, Type: , Section: , Level: 2
+ID: 364, Name: Men Restroom, Code: 2040, Type: , Section: , Level: 2
+ID: 365, Name: Director of the Enviromental Engineering Graduate Program, Code: 2041, Type: , Section: , Level: 2
+ID: 366, Name: Meeting Room STRC, Code: 2042, Type: , Section: , Level: 2
+ID: 367, Name: YJ-STRC Financial & Administrative Manager, Code: 2043, Type: , Section: , Level: 2
+ID: 368, Name: Enviromental Engineering Water Quality, Code: 2044, Type: Lab, Section: , Level: 2
+ID: 369, Name: TTO Office, Code: 2045, Type: Office, Section: Technology Transfer, Level: 2
+ID: 370, Name: OFFICE, Code: 2046, Type: Office, Section: Technology Transfer, Level: 2
+ID: 371, Name: Storage Workroom, Code: 2047, Type: Office, Section: Technology Transfer, Level: 2
+ID: 372, Name: Enviromental Engineering Lab, Code: 2048, Type: Lab, Section: , Level: 2
+ID: 373, Name: Sustainable Development I, Code: 2049, Type: Lab, Section: , Level: 2
+ID: 374, Name: General For Undergrad, Code: 2050, Type: Lab, Section: , Level: 2
+ID: 375, Name: Engines & Energy Conversion Lab, Code: 2051, Type: Lab, Section: , Level: 2
+ID: 376, Name: Graduate General Computation, Code: 2052, Type: Lab, Section: , Level: 2
+ID: 377, Name: IT Room, Code: 2053, Type: IT, Section: , Level: 2
+ID: 378, Name: Electrical Room, Code: 2054, Type: , Section: , Level: 2
+ID: 379, Name: Technology & Innovation Lab, Code: 2055, Type: Lab, Section: Mechanical Dpt., Level: 2
+ID: 380, Name: Sustainable Development II, Code: 2056, Type: Lab, Section: Mechanical Dpt., Level: 2
+ID: 381, Name: Sustainable Development III, Code: 2057, Type: Lab, Section: Mechanical Dpt., Level: 2
+ID: 382, Name: ROOM, Code: 2058, Type: , Section: Mechanical Dpt., Level: 2
+ID: 383, Name: Polymers Lab, Code: 2059, Type: Lab, Section: Mechanical Dpt., Level: 2
+ID: 384, Name: ROOM, Code: 2060, Type: , Section: Mechanical Dpt., Level: 2
+ID: 385, Name: Ceramics Lab, Code: 2061, Type: Lab, Section: Mechanical Dpt., Level: 2
+ID: 386, Name: Lab Supervisor, Code: 2062, Type: Office, Section: Mechanical Dpt., Level: 2
+ID: 387, Name: CAD Lab III, Code: 2063, Type: , Section: Mechanical Dpt., Level: 2
+ID: 388, Name: PPDU Lab, Code: 2064, Type: , Section: , Level: 2
+ID: 389, Name: CAD Lab II, Code: 2065, Type: , Section: Mechanical Dpt., Level: 2
+ID: 390, Name: ROOM, Code: 2066, Type: , Section: , Level: 2
+ID: 391, Name: CAD Lab I, Code: 2067, Type: , Section: Mechanical Dpt., Level: 2
+ID: 392, Name: Lab Engineer, Code: 2068, Type: Office, Section: Mechanical Dpt., Level: 2
+ID: 393, Name: Faculty Office, Code: 2069, Type: Office, Section: Electronics Dpt., Level: 2
+ID: 394, Name: Chair Office, Code: 2070, Type: Office, Section: Electronics Dpt., Level: 2
+ID: 395, Name: Faculty Office, Code: 2071, Type: Office, Section: Electronics Dpt., Level: 2
+ID: 396, Name: Department Office, Code: 2072, Type: Office, Section: Electronics Dpt., Level: 2
+ID: 397, Name: Faculty Office, Code: 2073, Type: Office, Section: Electronics Dpt., Level: 2
+ID: 398, Name: Meeting Room, Code: 2074, Type: Office, Section: Electronics Dpt., Level: 2
+ID: 399, Name: Adjunct Faculty, Code: 2075, Type: Office, Section: Electronics Dpt., Level: 2
+ID: 400, Name: Storage Workroom, Code: 2076, Type: Office, Section: Electronics Dpt., Level: 2
+ID: 401, Name: Faculty Office, Code: 2077, Type: Office, Section: Electronics Dpt., Level: 2
+ID: 402, Name: Faculty Office, Code: 2078, Type: Office, Section: Electronics Dpt., Level: 2
+ID: 403, Name: Research Staff, Code: 2079, Type: Office, Section: Electronics Dpt., Level: 2
+ID: 404, Name: Lab Engineer, Code: 2080, Type: Office, Section: Electronics Dpt., Level: 2
+ID: 405, Name: Electrical Room, Code: 2081, Type: , Section: , Level: 2
+ID: 406, Name: Trash Room, Code: 2082, Type: , Section: , Level: 2
+ID: 407, Name: Men Restroom, Code: 2083, Type: , Section: , Level: 2
+ID: 408, Name: Women Restroom, Code: 2084, Type: , Section: , Level: 2
+ID: 409, Name: HSKP, Code: 2085, Type: , Section: , Level: 2
+ID: 410, Name: Research Lab, Code: 2086, Type: Lab, Section: Electronics Dpt., Level: 2
+ID: 411, Name: VLSI Lab, Code: 2087, Type: Lab, Section: Electronics Dpt., Level: 2
+ID: 412, Name: Communications Lab, Code: 2088, Type: Lab, Section: Electronics Dpt., Level: 2
+ID: 413, Name: Server Room, Code: 2089, Type: Lab Support, Section: Electronics Dpt., Level: 2
+ID: 414, Name: VSI Lab, Code: 2090, Type: Lab, Section: Electronics Dpt., Level: 2
+ID: 415, Name: Senior Project Lab, Code: 2091, Type: Lab, Section: Electronics Dpt., Level: 2
+ID: 416, Name: Student Lounge, Code: 2092, Type: , Section: , Level: 2
+ID: 417, Name: Senior Project Lab, Code: 2093, Type: Lab, Section: Electronics Dpt., Level: 2
+ID: 418, Name: Control Waves PLC Lab, Code: 2094, Type: Lab, Section: Electronics Dpt., Level: 2
+ID: 419, Name: Server Room, Code: 2095, Type: Server, Section: Electronics Dpt., Level: 2
+ID: 420, Name: Electronics Department Student Club, Code: 2096, Type: Club, Section: Electronics Dpt., Level: 2
+ID: 421, Name: Lab Engineer, Code: 2097, Type: Office, Section: Electronics Dpt., Level: 2
+ID: 422, Name: ROOM, Code: 2098, Type: ROOM, Section: Electronics Dpt., Level: 2
+ID: 423, Name: Electrical Room, Code: 2099, Type: Service, Section: , Level: 2
+ID: 424, Name: IT Room, Code: 2100, Type: IT, Section: , Level: 2
+ID: 425, Name: Microcontroller System Design Lab, Code: 2101, Type: , Section: Electronics Dpt., Level: 2
+ID: 426, Name: Electronics Lab, Code: 2102, Type: , Section: Electronics Dpt., Level: 2
+ID: 427, Name: Store, Code: 2103, Type: Lab Support, Section: Electronics Dpt., Level: 2
+ID: 428, Name: Store, Code: 2104, Type: Lab Support, Section: Electronics Dpt., Level: 2
+ID: 429, Name: Logic Design Lab, Code: 2105, Type: Lab, Section: Electronics Dpt., Level: 2
+ID: 430, Name: Circuit Analysis Lab, Code: 2106, Type: Lab, Section: Electronics Dpt., Level: 2
+ID: 431, Name: Preparation Lab, Code: 2107, Type: Lab Support, Section: Electronics Dpt., Level: 2
+ID: 432, Name: Preparation Lab, Code: 2108, Type: Lab Support, Section: Electronics Dpt., Level: 2
+ID: 433, Name: Associate Dean, Code: 2109, Type: Office, Section: , Level: 2
+ID: 434, Name: ROOM, Code: 2110, Type: , Section: , Level: 2
+ID: 435, Name: Associate Dean for Graduate Studies & Research, Code: 2111, Type: Office, Section: STRC, Level: 2
+ID: 436, Name: ROOM, Code: 2112, Type: , Section: STRC, Level: 2
+ID: 437, Name: Graduate Program Manager, Code: 2113, Type: Office, Section: STRC, Level: 2
+ID: 438, Name: Administrative Affairs Assistant, Code: 2114, Type: Office, Section: STRC, Level: 2
+ID: 439, Name: Grant Financial & Administration Manager, Code: 2115, Type: Office, Section: STRC, Level: 2
+ID: 440, Name: Director of Study Abroad Program, Code: 2116, Type: Office, Section: STRC, Level: 2
+ID: 441, Name: Director of External Affairs, Code: 2117, Type: Office, Section: STRC, Level: 2
+ID: 442, Name: OFFICE, Code: 2118, Type: Office, Section: STRC, Level: 2
+ID: 443, Name: External Liaison, Code: 2119, Type: Office, Section: STRC, Level: 2
+ID: 444, Name: SSE IT Specialist, Code: 2120, Type: Office, Section: SSE Dean Dpt., Level: 2
+ID: 445, Name: Professional Office, Code: 2121, Type: Office, Section: SSE Dean Dpt., Level: 2
+ID: 446, Name: SSE Dean, Code: 2122, Type: Office, Section: SSE Dean Dpt., Level: 2
+ID: 447, Name: Copy Room, Code: 2123, Type: Office, Section: SSE Dean Dpt., Level: 2
+ID: 448, Name: Reception Office, Code: 2124, Type: Office, Section: SSE Dean Dpt., Level: 2
+ID: 449, Name: SSE Dean Department, Code: 2125, Type: Office, Section: SSE Dean Dpt., Level: 2
+ID: 450, Name: Kitchenette, Code: 2126, Type: Kitchenette, Section: SSE Dean Dpt., Level: 2
+ID: 451, Name: Professional Office, Code: 2127, Type: Office, Section: SSE Dean Dpt., Level: 2
+ID: 452, Name: Storage, Code: 2128, Type: Storage, Section: SSE Dean Dpt., Level: 2
+ID: 453, Name: Storage Workroom, Code: 2129, Type: Office, Section: SSE Dean Dpt., Level: 2
+ID: 454, Name: Electrical Room, Code: 2130, Type: Service, Section: SSE Dean Dpt., Level: 2
+ID: 455, Name: Conference Room, Code: 2131, Type: Office, Section: SSE Dean Dpt., Level: 2
+ID: 456, Name: Department Office, Code: 2132, Type: Office, Section: CSE Dpt., Level: 2
+ID: 457, Name: Chair Assistant, Code: 2133, Type: Office, Section: CSE Dpt., Level: 2
+ID: 458, Name: Technical Manager, Code: 2134, Type: Office, Section: CSE Dpt., Level: 2
+ID: 459, Name: Technical Manager, Code: 2135, Type: Office, Section: CSE Dpt., Level: 2
+ID: 460, Name: Lab Engineer, Code: 2136, Type: Office, Section: CSE Dpt., Level: 2
+ID: 461, Name: Faculty Office, Code: 2137, Type: Office, Section: CSE Dpt., Level: 2
+ID: 462, Name: GRA, Code: 2138, Type: Office, Section: CSE Dpt., Level: 2
+ID: 463, Name: GTA, Code: 2139, Type: Office, Section: CSE Dpt., Level: 2
+ID: 464, Name: Video Room, Code: 2140, Type: , Section: CSE Dpt., Level: 2
+ID: 465, Name: Adjunct Faculty, Code: 2141, Type: Office, Section: CSE Dpt., Level: 2
+ID: 466, Name: Adjunct Faculty, Code: 2142, Type: Office, Section: CSE Dpt., Level: 2
+ID: 467, Name: Printing Room, Code: 2143, Type: Office, Section: CSE Dpt., Level: 2
+ID: 468, Name: Faculty Office, Code: 2144, Type: Office, Section: CSE Dpt., Level: 2
+ID: 469, Name: Faculty Office, Code: 2145, Type: Office, Section: CSE Dpt., Level: 2
+ID: 470, Name: Faculty Office, Code: 2146, Type: Office, Section: CSE Dpt., Level: 2
+ID: 471, Name: Faculty Office, Code: 2147, Type: Office, Section: CSE Dpt., Level: 2
+ID: 472, Name: Faculty Office, Code: 2148, Type: Office, Section: CSE Dpt., Level: 2
+ID: 473, Name: Faculty Office, Code: 2149, Type: Office, Section: CSE Dpt., Level: 2
+ID: 474, Name: Faculty Office, Code: 2150, Type: Office, Section: CSE Dpt., Level: 2
+ID: 475, Name: Faculty Office, Code: 2151, Type: Office, Section: CSE Dpt., Level: 2
+ID: 476, Name: Faculty Office, Code: 2152, Type: Office, Section: CSE Dpt., Level: 2
+ID: 477, Name: Faculty Office, Code: 2153, Type: Office, Section: CSE Dpt., Level: 2
+ID: 478, Name: Faculty Office, Code: 2154, Type: Office, Section: CSE Dpt., Level: 2
+ID: 479, Name: Faculty Office, Code: 2155, Type: Office, Section: CSE Dpt., Level: 2
+ID: 480, Name: Faculty Office, Code: 2156, Type: Office, Section: CSE Dpt., Level: 2
+ID: 481, Name: Meeting Room, Code: 2157, Type: Office, Section: CSE Dpt., Level: 2
+ID: 482, Name: Chair, Code: 2158, Type: Office, Section: CSE Dpt., Level: 2
+ID: 483, Name: Department Office, Code: 2159, Type: Office, Section: CSE Dpt., Level: 2
+ID: 484, Name: Storage Workroom, Code: 2160, Type: Office, Section: CSE Dpt., Level: 2
+ID: 485, Name: Electrical Room, Code: 2161, Type: , Section: , Level: 2
+ID: 486, Name: Trash Room, Code: 2162, Type: , Section: , Level: 2
+ID: 487, Name: Men Restroom, Code: 2163, Type: WC, Section: , Level: 2
+ID: 488, Name: Women Restroom, Code: 2164, Type: WC, Section: , Level: 2
+ID: 489, Name: Digital Design Lab, Code: 2165, Type: Lab, Section: CSE Dpt., Level: 2
+ID: 490, Name: Mobile & Pervasive Computing Lab, Code: 2166, Type: Lab, Section: CSE Dpt., Level: 2
+ID: 491, Name: Systems Engineering Lab, Code: 2167, Type: Lab, Section: CSE Dpt., Level: 2
+ID: 492, Name: Computer Architecture Lab, Code: 2168, Type: Lab, Section: CSE Dpt., Level: 2
+ID: 493, Name: IT Room, Code: 2169, Type: IT, Section: CSE Dpt., Level: 2
+ID: 494, Name: Workshop, Code: 2170, Type: Lab Support, Section: CSE Dpt., Level: 2
+ID: 495, Name: Graduate & Research Lab, Code: 2171, Type: Lab, Section: CSE Dpt., Level: 2
+ID: 496, Name: Server Room, Code: 2172, Type: Lab Support, Section: CSE Dpt., Level: 2
+ID: 497, Name: BYOD Lab, Code: 2173, Type: Lab, Section: CSE Dpt., Level: 2
+ID: 498, Name: Social Computing Lab, Code: 2174, Type: Lab, Section: CSE Dpt., Level: 2
+ID: 499, Name: General Lab I, Code: 2175, Type: Lab, Section: CSE Dpt., Level: 2
+ID: 500, Name: General Lab II, Code: 2176, Type: Lab, Section: CSE Dpt., Level: 2
+ID: 501, Name: Embedded Systems Lab, Code: 2177, Type: Lab, Section: CSE Dpt., Level: 2
+ID: 502, Name: Senior Project I, Code: 2178, Type: Lab, Section: CSE Dpt., Level: 2
+ID: 503, Name: Senior Project II, Code: 2179, Type: Lab, Section: CSE Dpt., Level: 2
+ID: 504, Name: Bio-Informatics Lab, Code: 2180, Type: Lab, Section: Biology Dpt., Level: 2
+ID: 505, Name: Faculty Office, Code: 2181, Type: Office, Section: Biology Dpt., Level: 2
+ID: 506, Name: GRA, Code: 2182, Type: Office, Section: Biology Dpt., Level: 2
+ID: 507, Name: Faculty Office, Code: 2183, Type: Office, Section: Biology Dpt., Level: 2
+ID: 508, Name: GTA, Code: 2184, Type: Office, Section: Biology Dpt., Level: 2
+ID: 509, Name: Faculty Office, Code: 2185, Type: Office, Section: Biology Dpt., Level: 2
+ID: 510, Name: Post Doctoral Office, Code: 2186, Type: Office, Section: Biology Dpt., Level: 2
+ID: 511, Name: Faculty Office, Code: 2187, Type: Office, Section: Biology Dpt., Level: 2
+ID: 512, Name: Adjunct Faculty, Code: 2188, Type: Office, Section: Biology Dpt., Level: 2
+ID: 513, Name: Faculty Office, Code: 2189, Type: Office, Section: Biology Dpt., Level: 2
+ID: 514, Name: Staff Office, Code: 2190, Type: Office, Section: Biology Dpt., Level: 2
+ID: 515, Name: Faculty Office, Code: 2191, Type: Office, Section: Biology Dpt., Level: 2
+ID: 516, Name: Faculty Office, Code: 2192, Type: Office, Section: Biology Dpt., Level: 2
+ID: 517, Name: Faculty Office, Code: 2193, Type: Office, Section: Biology Dpt., Level: 2
+ID: 518, Name: Chair Assistant, Code: 2194, Type: Office, Section: Biology Dpt., Level: 2
+ID: 519, Name: Chair, Code: 2195, Type: Office, Section: Biology Dpt., Level: 2
+ID: 520, Name: Meeting Room, Code: 2196, Type: Office, Section: Biology Dpt., Level: 2
+ID: 521, Name: Storage Workroom, Code: 2197, Type: Office, Section: Biology Dpt., Level: 2
+ID: 522, Name: Cell Biology Lab, Code: 2198, Type: Lab, Section: Biology Dpt., Level: 2
+ID: 523, Name: Plant Tissue Culture Lab, Code: 2199, Type: Lab, Section: Biology Dpt., Level: 2
+ID: 524, Name: Men Restroom, Code: 2200, Type: WC, Section: , Level: 2
+ID: 525, Name: Women Restroom, Code: 2201, Type: WC, Section: , Level: 2
+ID: 526, Name: HSKP, Code: 2202, Type: , Section: , Level: 2
+ID: 527, Name: Anatomy & Physiology & Developmental Biology Lab, Code: 2203, Type: Lab, Section: Biology Dpt., Level: 2
+ID: 528, Name: Mammalian Tissue Culture Lab, Code: 2204, Type: Lab, Section: Biology Dpt., Level: 2
+ID: 529, Name: Tissue Culture Clean Room Lab, Code: 2205, Type: Lab, Section: Biology Dpt., Level: 2
+ID: 530, Name: Lab Specialist, Code: 2206, Type: Office, Section: Biology Dpt., Level: 2
+ID: 531, Name: IT Room, Code: 2207, Type: , Section: , Level: 2
+ID: 532, Name: Electrical Room, Code: 2209, Type: , Section: , Level: 2
+ID: 533, Name: Molecular Biology & Microbiology & Immunology Lab, Code: 2210, Type: , Section: Biology Dpt., Level: 2
+ID: 534, Name: General Biology Lab, Code: 2211, Type: , Section: Biology Dpt., Level: 2
+ID: 535, Name: Lab Aids, Code: 2212, Type: Office, Section: Biology Dpt., Level: 2
+ID: 536, Name: Lab Supervisor, Code: 2213, Type: Office, Section: Biology Dpt., Level: 2
+ID: 537, Name: Preparation Lab, Code: 2214, Type: Lab Support, Section: Biology Dpt., Level: 2
+ID: 538, Name: Preparation Lab, Code: 2215, Type: Lab Support, Section: Biology Dpt., Level: 2
+ID: 539, Name: Cell Biology Genetics Lab, Code: 2216, Type: Lab, Section: Biology Dpt., Level: 2
+ID: 540, Name: Biology Diversity of Life Lab, Code: 2217, Type: Lab, Section: Biology Dpt., Level: 2
+ID: 541, Name: Preparation Lab, Code: 2218, Type: Lab Support, Section: Biology Dpt., Level: 2
+ID: 542, Name: Preparation Lab, Code: 2219, Type: Lab Support, Section: Biology Dpt., Level: 2
+ID: 543, Name: Genomics Lab, Code: 2220, Type: Lab, Section: Biology Dpt., Level: 2
+ID: 544, Name: Aquatic Biology Lab, Code: 2221, Type: Lab, Section: Biology Dpt., Level: 2
+ID: 545, Name: Botany Lab, Code: 2222, Type: Lab, Section: Biology Dpt., Level: 2
+ID: 546, Name: YJ-STRC Biotechonogy Lab, Code: 2223, Type: Lab, Section: Biology Dpt., Level: 2
+ID: 547, Name: Kitchenette, Code: 2224, Type: Kitchenette, Section: Mechanical Dpt., Level: 2
+ID: 548, Name: Studio Design VI, Code: 2225, Type: VI, Section: Architecture Dpt., Level: 2
+ID: 549, Name: PHD Computer, Code: 2227, Type: Lab, Section: , Level: 2
+ID: 550, Name: ROOM, Code: 2230, Type: ROOM, Section: , Level: 2
+ID: 551, Name: CP16, Code: CP16, Type: Classroom, Section: Classrooms, Level: 0
+ID: 552, Name: CP17, Code: CP17, Type: Classroom, Section: Classrooms, Level: 0
+ID: 553, Name: CP18, Code: CP18, Type: Classroom, Section: Classrooms, Level: 0
+ID: 554, Name: CP19, Code: CP19, Type: Classroom, Section: Classrooms, Level: 0
+ID: 555, Name: CP20, Code: CP20, Type: Classroom, Section: Classrooms, Level: 0
+ID: 556, Name: CP21, Code: CP21, Type: Classroom, Section: Classrooms, Level: 0
+ID: 557, Name: CP22, Code: CP22, Type: Classroom, Section: Classrooms, Level: 0
+ID: 558, Name: CP23, Code: CP23, Type: Classroom, Section: Classrooms, Level: 0
+ID: 559, Name: CP24, Code: CP24, Type: Classroom, Section: Classrooms, Level: 0
+ID: 560, Name: CP25, Code: CP25, Type: Classroom, Section: Classrooms, Level: 0
+ID: 561, Name: CP26, Code: CP26, Type: Classroom, Section: Classrooms, Level: 0
+ID: 562, Name: CP27, Code: CP27, Type: Classroom, Section: Classrooms, Level: 0
+ID: 563, Name: CP28, Code: CP28, Type: Classroom, Section: Classrooms, Level: 0
+ID: 564, Name: CP29, Code: CP29, Type: Classroom, Section: Classrooms, Level: 0
+ID: 565, Name: CP30, Code: CP30, Type: Classroom, Section: Classrooms, Level: 0
+ID: 566, Name: CP31, Code: CP31, Type: Classroom, Section: Classrooms, Level: 0
+ID: 567, Name: CP32, Code: CP32, Type: Classroom, Section: Classrooms, Level: 0
+ID: 568, Name: CP33, Code: CP33, Type: Classroom, Section: Classrooms, Level: 0
+ID: 569, Name: CP34, Code: CP34, Type: Classroom, Section: Classrooms, Level: 0
+ID: 570, Name: CP35, Code: CP35, Type: Classroom, Section: Classrooms, Level: 0
+ID: 571, Name: CP36, Code: CP36, Type: Classroom, Section: Classrooms, Level: 0
+ID: 572, Name: CP37, Code: CP37, Type: Classroom, Section: Classrooms, Level: 0
+ID: 573, Name: CP38, Code: CP38, Type: Classroom, Section: Classrooms, Level: 0
+ID: 574, Name: CP39, Code: CP39, Type: Classroom, Section: Classrooms, Level: 0
+ID: 575, Name: CP40, Code: CP40, Type: Classroom, Section: Classrooms, Level: 0
+ID: 576, Name: CP41, Code: CP41, Type: Classroom, Section: Classrooms, Level: 0
+ID: 577, Name: CP42, Code: CP42, Type: Classroom, Section: Classrooms, Level: 0
+ID: 578, Name: CP43, Code: CP43, Type: Classroom, Section: Classrooms, Level: 0
+ID: 579, Name: CP44, Code: CP44, Type: Classroom, Section: Classrooms, Level: 0
+ID: 580, Name: CP45, Code: CP45, Type: Classroom, Section: Classrooms, Level: 0
+ID: 581, Name: CP46, Code: CP46, Type: Classroom, Section: Classrooms, Level: 0
+ID: 582, Name: CP47, Code: CP47, Type: Classroom, Section: Classrooms, Level: 0
+ID: 583, Name: CP48, Code: CP48, Type: Classroom, Section: Classrooms, Level: 0
+ID: 584, Name: Stairs #0, Code: ST00, Type: Stairs, Section: Quick, Level: -1
+ID: 585, Name: Stairs #1, Code: ST01, Type: Stairs, Section: Physics Dpt., Level: -1
+ID: 586, Name: Stairs #2, Code: ST02, Type: Stairs, Section: Construction Dpt., Level: -1
+ID: 587, Name: Stairs #3, Code: ST03, Type: Stairs, Section: Biology Dpt., Level: -1
+ID: 588, Name: Stairs #4, Code: ST04, Type: Stairs, Section: Chemistry Dpt., Level: -1
+ID: 589, Name: Stairs #5, Code: ST05, Type: Stairs, Section: Classrooms, Level: -1
+ID: 590, Name: Stairs #6, Code: ST06, Type: Stairs, Section: SSEEntry, Level: -1
+ID: 591, Name: Stairs #7, Code: ST07, Type: Stairs, Section: SSEEntry, Level: -1
+ID: 592, Name: Stairs #8, Code: ST08, Type: Stairs, Section: Arch/Const, Level: -1
+ID: 593, Name: Stairs #9, Code: ST09, Type: Stairs, Section: Engineering Service Center, Level: -1
+ID: 594, Name: Stairs #10, Code: ST10, Type: Stairs, Section: Engineering Service Center, Level: -1
+ID: 595, Name: Stairs #11, Code: ST11, Type: Stairs, Section: Mechanical Dpt., Level: -1
+ID: 596, Name: Stairs #12, Code: ST12, Type: Stairs, Section: Stairs, Level: -1
+ID: 597, Name: Stairs #13, Code: ST13, Type: Stairs, Section: Court, Level: -1
+ID: 598, Name: Stairs #14, Code: ST14, Type: Stairs, Section: Court, Level: -1
+ID: 599, Name: Stairs #15, Code: ST15, Type: Stairs, Section: SSEEntry, Level: -1

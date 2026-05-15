@@ -15,8 +15,17 @@
                 "${fileDirname}\\GraphState.cpp",
                 "${fileDirname}\\CampusGraph.cpp",
                 "${fileDirname}\\complexity.cpp",
+                "${fileDirname}\\PathCache.cpp",
+                "${fileDirname}\\CampusData.cpp",
+                "${fileDirname}\\server.cpp",
                 "-o",
-                "${fileDirname}\\${fileBasenameNoExtension}.exe"
+                "${fileDirname}\\${fileBasenameNoExtension}.exe",
+                "-I", "D:\\Code Projects\\vcpkg\\packages\\openssl_x64-windows\\include",
+                "-L", "D:\\Code Projects\\vcpkg\\packages\\openssl_x64-windows\\lib",
+                "-lssl",
+                "-lcrypto",
+                "-lws2_32",
+                "-lcrypt32"
             ],
             "options": {
                 "cwd": "${fileDirname}"

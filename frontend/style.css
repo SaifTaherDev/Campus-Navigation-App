@@ -583,6 +583,24 @@ body.campus-mode .bathroom-btn {
 .trail-node.end   { border-color: var(--accent);  color: var(--accent);  }
 .trail-arrow { color: var(--text3); font-size: 10px; }
 
+/* Floor-change badge shown in cross-floor path trails */
+.trail-floor-change {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 6px 2px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #7c3aed22, #00968822);
+  border: 1.5px solid #7c3aed66;
+  color: #7c3aed;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
 /* COMPLEXITY */
 .complexity-bar {
   display: flex;

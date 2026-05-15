@@ -1,0 +1,1 @@
+g++ -std=c++11 LevDist.cpp LocationManager.cpp AdjacencyList.cpp Queue.cpp GraphState.cpp CampusGraph.cpp complexity.cpp PathCache.cpp CampusData.cpp server.cpp main.cpp -o https_server -I"D:\Code Projects\vcpkg\packages\openssl_x64-windows\include" -L"D:\Code Projects\vcpkg\packages\openssl_x64-windows\lib" -lssl -lcrypto -lws2_32 -lcrypt32

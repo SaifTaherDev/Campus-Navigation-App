@@ -1,0 +1,17 @@
+﻿Section ,Node name,Code,Type,Level
+Quick,Stairs #0,ST00,Stairs,-1
+Physics Dpt.,Stairs #1,ST01,Stairs,-1
+Construction Dpt.,Stairs #2,ST02,Stairs,-1
+Biology Dpt.,Stairs #3,ST03,Stairs,-1
+Chemistry Dpt.,Stairs #4,ST04,Stairs,-1
+Classrooms,Stairs #5,ST05,Stairs,-1
+SSEEntry,Stairs #6,ST06,Stairs,-1
+SSEEntry,Stairs #7,ST07,Stairs,-1
+Arch/Const,Stairs #8,ST08,Stairs,-1
+Engineering Service Center,Stairs #9,ST09,Stairs,-1
+Engineering Service Center,Stairs #10,ST10,Stairs,-1
+Mechanical Dpt.,Stairs #11,ST11,Stairs,-1
+Stairs,Stairs #12,ST12,Stairs,-1
+Court,Stairs #13,ST13,Stairs,-1
+Court,Stairs #14,ST14,Stairs,-1
+SSEEntry,Stairs #15,ST15,Stairs,-1

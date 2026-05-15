@@ -1,0 +1,226 @@
+﻿Section ,Node name,Code,Type,Level
+Petroleum Dpt.,Department Office,1001,Office,1
+Petroleum Dpt.,Chair,1002,Office,1
+Petroleum Dpt.,Storage Workroom,1003,Office,1
+Petroleum Dpt.,Lab Engineer,1004,Office,1
+Petroleum Dpt.,Faculty Office,1005,Office,1
+Petroleum Dpt.,Faculty Office,1006,Office,1
+Petroleum Dpt.,Faculty Office,1007,Office,1
+Petroleum Dpt.,GTA,1008,Office,1
+Petroleum Dpt.,Men Restroom,1009,WC,1
+Petroleum Dpt.,Women Restroom,1010,WC,1
+Engineering Service Center,Adjunct Faculty,1011,Office,1
+Engineering Service Center,Adjunct Faculty,1012,Office,1
+Engineering Service Center,Women Restroom,1013,WC,1
+Engineering Service Center,Men Restroom,1014,WC,1
+Engineering Service Center,Program Officer,1015,Office,1
+Engineering Service Center,Meeting Room,1016,Office,1
+Engineering Service Center,Office Center,1017,Office,1
+Engineering Service Center,Storage Workroom,1018,Office,1
+Engineering Service Center,Office Director,1019,Office,1
+Engineering Service Center,Office Professional,1020,Office,1
+Mechanical Dpt.,Work Design and ProductivIT Roomy ,1021,Lab,1
+Mechanical Dpt.,Renewable Energy,1022,Lab,1
+Mechanical Dpt.,QualIT Roomy Control,1023,Lab,1
+Mechanical Dpt.,Heat Transfer and Thermodynamics,1024,Lab,1
+Mechanical Dpt.,Electrical Room,1025,Service,1
+Mechanical Dpt.,Garden,1026,FreeSpace,1
+Mechanical Dpt.,Mechatronics & Intelligent Systems,1027,Lab,1
+Mechanical Dpt.,Mechatronics & Design,1028,Lab,1
+Mechanical Dpt.,Lab Supervisor,1029,Office,1
+Mechanical Dpt.,Lab Engineer,1030,Office,1
+Petroleum Dpt.,Petloreum Labs,1031,Lab,1
+Mechanical Dpt.,Automatic Control & Mechanical Vibrations,1032,Lab,1
+Mechanical Dpt.,Mechanical Systems and Ergonomics,1033,Lab,1
+MACT Dpt.,Faculty Office,1034,Office,1
+MACT Dpt.,Faculty Office,1035,Office,1
+MACT Dpt.,Faculty Office,1036,Office,1
+MACT Dpt.,Faculty Office,1037,Office,1
+MACT Dpt.,Faculty Office,1038,Office,1
+MACT Dpt.,Faculty Office,1039,Office,1
+MACT Dpt.,Chair Office,1040,Office,1
+MACT Dpt.,Department Office,1041,Office,1
+MACT Dpt.,Research Staff,1042,Office,1
+MACT Dpt.,Storage Workroom,1043,Office,1
+MACT Dpt.,Meeting Room,1044,Office,1
+MACT Dpt.,Faculty Office,1045,Office,1
+ArchIT Roomecture Dpt.,Adjunct Faculty,1046,Office,1
+ArchIT Roomecture Dpt.,Adjunct Faculty,1047,Office,1
+MACT Dpt.,Adjunct Faculty,1048,Office,1
+MACT Dpt.,Adjunct Faculty,1049,Office,1
+MACT Dpt.,Electrical Room,1050,Service,1
+MACT Dpt.,Adjunct Faculty,1051,Office,1
+MACT Dpt.,IT Room,1052,IT,1
+MACT Dpt.,Faculty Office,1053,Office,1
+MACT Dpt.,GTA,1054,Office,1
+MACT Dpt.,Faculty Office,1055,Office,1
+MACT Dpt.,GTA,1056,Office,1
+MACT Dpt.,Faculty Office,1057,Office,1
+MACT Dpt.,Adjunct Faculty,1058,Office,1
+MACT Dpt.,Faculty Office,1059,Office,1
+MACT Dpt.,Kitchenette,1060,Kitchenette,1
+MACT Dpt.,Faculty Office,1061,Office,1
+MACT Dpt.,Faculty Office,1062,Office,1
+Petroleum Dpt.,Meeting Room,1063,Office,1
+Electronics Dpt.,Faculty Office,1064,Office,1
+Electronics Dpt.,GTA,1065,Office,1
+Electronics Dpt.,Faculty Office,1066,Office,1
+Electronics Dpt.,GTA,1067,Office,1
+Electronics Dpt.,GTA,1068,Office,1
+,Engineering Drawing,1069,Lab,1
+Electronics Dpt.,GTA,1070,Office,1
+Architecture Dpt.,KAUST Research Faculty,1071,Office,1
+Electronics Dpt.,GTA,1072,Office,1
+Architecture Dpt.,Faculty Office,1073,Office,1
+Electronics Dpt.,GTA,1074,Office,1
+Architecture Dpt.,TA Office,1075,Office,1
+Architecture Dpt.,Storage Workroom,1076,Office,1
+,Electrical Room,1078,Service,1
+,Trash Room,1079,Service,1
+,Men Restroom,1080,WC,1
+,Women Restroom,1081,WC,1
+,HSKP,1082,,1
+Architecture Dpt.,Studio Design II,1083,Lab,1
+Architecture Dpt.,Faculty Office,1084,Office,1
+Architecture Dpt.,CAD Lab I,1085,Lab,1
+Architecture Dpt.,Studio Design III,1086,Lab,1
+Construction Dpt.,Construction Computer CAD,1087,Lab,1
+Architecture Dpt.,CAD Lab II,1088,Lab,1
+Construction Dpt.,Staff Office,1089,Office,1
+,Electrical Room,1090,Service,1
+,IT Room,1091,IT,1
+Architecture Dpt.,CAD Lab III,1092,Lab,1
+,Reserved,1093,,1
+,Reserved,1094,,1
+Architecture Dpt.,Meeting Room,1095,Office,1
+Architecture Dpt.,Advising Office,1096,,1
+Architecture Dpt.,Advising Office,1097,,1
+Architecture Dpt.,Advising Office,1098,,1
+Architecture Dpt.,TA Office,1099,Office,1
+Architecture Dpt.,TA Office,1100,Office,1
+Architecture Dpt.,TA Office,1101,Office,1
+Physics Dpt.,Faculty Office,1102,Office,1
+Physics Dpt.,Faculty Office,1103,Office,1
+Physics Dpt.,Faculty Office,1104,Office,1
+Physics Dpt.,Faculty Office,1105,Office,1
+Physics Dpt.,Faculty Office,1106,Office,1
+Physics Dpt.,Faculty Office,1107,Office,1
+Physics Dpt.,Faculty Office,1108,Office,1
+Physics Dpt.,Faculty Office,1109,Office,1
+Physics Dpt.,Faculty Office,1110,Office,1
+Physics Dpt.,Faculty Office,1111,Office,1
+Physics Dpt.,Faculty Office,1112,Office,1
+Physics Dpt.,Faculty Office,1113,Office,1
+Physics Dpt.,Faculty Office,1114,Office,1
+Physics Dpt.,Assistant Office,1115,Office,1
+Physics Dpt.,Executive Chair Assistant ,1116,Office,1
+Physics Dpt.,Chair Office,1117,Office,1
+Physics Dpt.,Storage Workroom,1118,Office,1
+Physics Dpt.,Meeting Room,1119,Office,1
+Physics Dpt.,IT Room,1120,IT,1
+Physics Dpt.,Professional Office,1121,Office,1
+Physics Dpt.,Kitchenette,1122,Kitchenette,1
+Physics Dpt.,Research Staff,1123,Office,1
+Physics Dpt.,Electrical Room,1124,Service,1
+Physics Dpt.,Research Staff,1125,Office,1
+Physics Dpt.,GRA,1126,Office,1
+Physics Dpt.,GRA,1127,Office,1
+Physics Dpt.,GTA,1128,Office,1
+Physics Dpt.,GTA,1129,Office,1
+Physics Dpt.,GTA,1130,Office,1
+Architecture Dpt.,ROOM,1131,,1
+Architecture Dpt.,ROOM,1132,,1
+Construction Dpt.,ROOM,1133,,1
+Construction Dpt.,Faculty Office,1134,Office,1
+Construction Dpt.,Faculty Office,1135,Office,1
+Construction Dpt.,Faculty Office,1136,Office,1
+Construction Dpt.,Faculty Office,1137,Office,1
+Construction Dpt.,Faculty Office,1138,Office,1
+Construction Dpt.,Faculty Office,1139,Office,1
+Construction Dpt.,Faculty Office,1140,Office,1
+Construction Dpt.,Faculty Office,1141,Office,1
+Construction Dpt.,Faculty Office,1142,Office,1
+Construction Dpt.,Faculty Office,1143,Office,1
+Construction Dpt.,Faculty Office,1144,Office,1
+Construction Dpt.,Faculty Office,1145,Office,1
+Construction Dpt.,Faculty Office,1146,Office,1
+Construction Dpt.,Faculty Office,1147,Office,1
+Construction Dpt.,Faculty Office,1148,Office,1
+Construction Dpt.,Faculty Office,1149,Office,1
+,Trash Room,1150,Service,1
+,Electrical Room,1151,Service,1
+Construction Dpt.,Assistant Office,1152,Office,1
+Construction Dpt.,Chair Office,1153,Office,1
+Construction Dpt.,Storage Workroom,1154,Office,1
+,Men Restroom,1155,WC,1
+,Women Restroom,1156,WC,1
+Construction Dpt.,ROOM,1157,,1
+,Physics Computer Lab,1158,Lab,1
+,Faculty Office,1159,Office,1
+Physics Dpt.,Thermoacoustics,1160,Lab,1
+,Computer Lab,1161,Lab,1
+Physics Dpt.,FUN Lab,1162,Lab,1
+,IT Room ,1163,Service,1
+Physics Dpt.,Sensors Lab,1164,Lab,1
+,Computer Lab,1165,Lab,1
+Physics Dpt.,Nuclear II,1166,Lab,1
+Physics Dpt.,Hot Room,1167,Lab,1
+Physics Dpt.,Prep Electronics,1168,Lab Support,1
+Physics Dpt.,Energy Materials II,1169,Lab,1
+Physics Dpt.,Intermediate Electronics,1170,Lab,1
+Physics Dpt.,Energy Materials I,1171,Lab,1
+Physics Dpt.,Active Learning ,1172,Lab,1
+Physics Dpt.,Storage Physics I,1173,Lab,1
+Physics Dpt.,Lab Supervisor,1174,Office,1
+Physics Dpt.,Active Learning ,1175,Lab,1
+Physics Dpt.,Lab Store,1176,Lab,1
+,ROOM,1177,,1
+Chemistry Dpt.,Faculty Office,1178,Office,1
+Chemistry Dpt.,Faculty Office,1179,Office,1
+Chemistry Dpt.,Faculty Office,1180,Office,1
+Chemistry Dpt.,Faculty Office,1181,Office,1
+Chemistry Dpt.,Faculty Office,1182,Office,1
+Chemistry Dpt.,Graduate Research Students,1183,Office,1
+Chemistry Dpt.,Faculty Office,1184,Office,1
+Chemistry Dpt.,GTA,1185,Office,1
+Chemistry Dpt.,GTA,1186,Office,1
+Chemistry Dpt.,Adjunct Faculty,1187,Office,1
+Chemistry Dpt.,Faculty Office,1188,Office,1
+Chemistry Dpt.,Faculty Office,1189,Office,1
+,IT Room ,1190,IT,1
+Chemistry Dpt.,Adjunct Faculty,1191,Office,1
+Chemistry Dpt.,Faculty Office,1192,Office,1
+Chemistry Dpt.,Assistant Office,1193,Office,1
+Chemistry Dpt.,Chair Office,1194,Office,1
+Chemistry Dpt.,Storage Workroom,1195,Office,1
+Chemistry Dpt.,Meeting Room,1196,Office,1
+Petroleum Dpt.,Rock Lab,1197,Lab,1
+,Men Restroom,1198,WC,1
+,Women Restroom,1199,WC,1
+,HSKP,1200,,1
+Chemistry Dpt.,Lab Chemist ,1201,Office,1
+,IT Room ,1202,IT,1
+,Electrical Room,1203,Service,1
+Chemistry Dpt.,Physical Chemistry,1204,Lab,1
+Chemistry Dpt.,Biochemistry,1205,Lab,1
+Chemistry Dpt.,Lab Support,1206,Lab,1
+Chemistry Dpt.,Faculty Research,1207,Lab,1
+Chemistry Dpt.,Preparing Room,1208,Lab Support,1
+Chemistry Dpt.,Faculty Research,1209,Lab,1
+Chemistry Dpt.,Instrumental Lab,1210,Lab,1
+Chemistry Dpt.,LC-MS,1211,Lab,1
+Chemistry Dpt.,Faculty Research,1212,Lab,1
+Chemistry Dpt.,Analytical Inorganic Chemistry,1213,Lab,1
+Chemistry Dpt.,Organic Chemistry,1214,Lab,1
+Chemistry Dpt.,Faculty Research,1215,Lab,1
+Chemistry Dpt.,X-Ray Lab,1216,Lab,1
+Chemistry Dpt.,Faculty Research,1217,Lab,1
+Architecture Dpt.,Studio Design IV,1218,Lab,1
+Petroleum Dpt.,PVT & Fluids,1219,Lab,1
+Petroleum Dpt.,Production Lab ,1220,Lab,1
+Petroleum Dpt.,Architectural Engineering Studio,1221,Lab,1
+Chemistry Dpt.,Faculty Research,1222,Lab,1
+Chemistry Dpt.,Assistant Technicians,1223,Lab Support,1
+Chemistry Dpt.,Active Learning ,1224,Lab,1
+Architecture Dpt.,Studio Design V,1228,Lab,1
+,IT Room ,1270,IT,1

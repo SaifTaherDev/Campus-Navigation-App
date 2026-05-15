@@ -25,6 +25,8 @@ const TYPE_COLOR = {
   campus: '#187B63',
   stairs: '#7C3AED',
   elevator: '#009688',
+  wc_m: '#1565C0',
+  wc_f: '#AD1457',
   path: '#FFD600'
 };
 
@@ -38,6 +40,8 @@ let currentFloor = 'second';
 const PATHFINDING_MODE = 'dijkstra';
 let liveLocationId = null;
 let activePathIds = [];
+// Each entry: { floor, pathIds } — one per floor segment in a cross-floor route.
+let activePathSegments = [];
 
 //  Loading from the text files
 async function loadTextFile(path) {
@@ -61,6 +65,8 @@ function nodeType(label, id) {
   if (id.startsWith('cmp_')) return 'campus';
   if (label.startsWith('ST')) return 'stairs';
   if (label.startsWith('ET')) return 'elevator';
+  if (label.endsWith('_wc_m')) return 'wc_m';
+  if (label.endsWith('_wc_f')) return 'wc_f';
   return 'room';
 }
 
@@ -254,12 +260,13 @@ const MockAPI = {
 
       distance = dist[toId] === INF ? 0 : dist[toId];
     }
-
+    dist_meters = nodes[0].floor == "campus" ? distance : distance * 3 / 200;
+    console.log(dist_meters)
     return {
       path: path.map(id => nodes.find(n => n.id === id)?.name || id),
       path_ids: path,
-      distance_meters: Math.round(distance),
-      walk_time_seconds: Math.round(distance / 1.2),
+      distance_meters: Math.round(dist_meters),
+      walk_time_seconds: Math.round(dist_meters / 1.2),
       mode,
       complexity: {
         node_visits: nodeVisits,
@@ -373,6 +380,8 @@ function cytoscapeStyle() {
     { selector: 'node[type="campus"]', style: { width: 38, height: 38, 'border-width': 3 } },
     { selector: 'node[type="stairs"]', style: { shape: 'diamond' } },
     { selector: 'node[type="elevator"]', style: { shape: 'round-rectangle' } },
+    { selector: 'node[type="wc_m"]', style: { shape: 'round-rectangle', 'background-color': TYPE_COLOR.wc_m, 'border-color': '#90CAF9', 'border-width': 3 } },
+    { selector: 'node[type="wc_f"]', style: { shape: 'round-rectangle', 'background-color': TYPE_COLOR.wc_f, 'border-color': '#F48FB1', 'border-width': 3 } },
     {
       selector: 'edge',
       style: {
@@ -529,6 +538,7 @@ function updateModeText() {
     : 'AUC - School of Sciences & Engineering';
 
   document.getElementById('floorPanel').style.display = isCampus ? 'none' : '';
+  document.getElementById('phoneLocationBtn').style.display = isCampus ? '' : 'none';
   document.getElementById('legendRoom').innerHTML = isCampus
     ? '<span class="leg-dot" style="background:#187B63"></span>Campus location'
     : '<span class="leg-dot" style="background:#3B6FE0"></span>Room / Label';
@@ -683,6 +693,7 @@ function applyFloorFilter(floor) {
 // The current floor stays selected after clearing.
 function clearHighlights() {
   activePathIds = [];
+  activePathSegments = [];
   cy.nodes('.map-node').removeClass('highlighted start end reachable dimmed');
   cy.edges().removeClass('path-edge dimmed');
   document.getElementById('resultCard').style.display = 'none';
@@ -760,6 +771,7 @@ function setActiveView(view) {
   currentView = view;
   currentFloor = view === 'campus' ? 'campus' : 'second';
   activePathIds = [];
+  activePathSegments = [];
 
   cy.nodes('.map-node').removeClass('highlighted start end reachable dimmed');
   cy.edges().removeClass('path-edge dimmed');
@@ -778,6 +790,219 @@ function setActiveView(view) {
 
 // Pathfinding
 
+// ─────────────────────────────────────────────────────────────────────────────
+//  CROSS-FLOOR ROUTING HELPERS
+// ─────────────────────────────────────────────────────────────────────────────
+
+// Runs Dijkstra from fromId and returns the nearest stairs/elevator on
+// that floor, together with the reconstructed path to it.
+function findNearestTransition(fromId, floor, nodes, edges) {
+  const floorNodes = nodes.filter(n => n.floor === floor);
+  const transitionNodes = floorNodes.filter(n => n.type === 'stairs' || n.type === 'elevator');
+  if (transitionNodes.length === 0) return null;
+
+  const adj = {};
+  floorNodes.forEach(n => { adj[n.id] = []; });
+  edges.filter(e => e.floor === floor).forEach(e => {
+    if (adj[e.from]) adj[e.from].push({ to: e.to, w: e.weight });
+    if (adj[e.to])   adj[e.to].push({ to: e.from, w: e.weight });
+  });
+
+  const INF = Infinity;
+  const dist = {}, parent = {};
+  const vis = new Set();
+  floorNodes.forEach(n => { dist[n.id] = INF; parent[n.id] = null; });
+  dist[fromId] = 0;
+
+  const heap = [[0, fromId]];
+  const push = (d, id) => { heap.push([d, id]); heap.sort((a, b) => a[0] - b[0]); };
+
+  while (heap.length) {
+    const [d, u] = heap.shift();
+    if (vis.has(u)) continue;
+    vis.add(u);
+    for (const nb of adj[u] || []) {
+      const nd = d + nb.w;
+      if (nd < dist[nb.to]) { dist[nb.to] = nd; parent[nb.to] = u; push(nd, nb.to); }
+    }
+  }
+
+  let bestNode = null, bestDist = INF;
+  transitionNodes.forEach(n => {
+    if (dist[n.id] < bestDist) { bestDist = dist[n.id]; bestNode = n; }
+  });
+  if (!bestNode) return null;
+
+  // Reconstruct path to the best transition node.
+  const path = [];
+  let cur = bestNode.id;
+  while (cur !== null && cur !== undefined) { path.unshift(cur); cur = parent[cur]; }
+  if (path[0] !== fromId) return null;
+
+  return { node: bestNode, path, distance: bestDist };
+}
+
+// Given a stair/elevator label (e.g. "ST03") find its counterpart on another floor.
+function findMatchingTransition(label, targetFloor, nodes) {
+  return nodes.find(n => n.floor === targetFloor && n.label === label) || null;
+}
+
+// Dijkstra confined to a single floor; returns { path, distance } or null.
+function runDijkstraOnFloor(fromId, toId, floor, nodes, edges) {
+  const floorNodes = nodes.filter(n => n.floor === floor);
+  const adj = {};
+  floorNodes.forEach(n => { adj[n.id] = []; });
+  edges.filter(e => e.floor === floor).forEach(e => {
+    if (adj[e.from]) adj[e.from].push({ to: e.to, w: e.weight });
+    if (adj[e.to])   adj[e.to].push({ to: e.from, w: e.weight });
+  });
+
+  const INF = Infinity;
+  const dist = {}, parent = {};
+  const vis = new Set();
+  floorNodes.forEach(n => { dist[n.id] = INF; parent[n.id] = null; });
+  dist[fromId] = 0;
+
+  const heap = [[0, fromId]];
+  const push = (d, id) => { heap.push([d, id]); heap.sort((a, b) => a[0] - b[0]); };
+
+  while (heap.length) {
+    const [d, u] = heap.shift();
+    if (vis.has(u)) continue;
+    vis.add(u);
+    if (u === toId) break;
+    for (const nb of adj[u] || []) {
+      const nd = d + nb.w;
+      if (nd < dist[nb.to]) { dist[nb.to] = nd; parent[nb.to] = u; push(nd, nb.to); }
+    }
+  }
+
+  const path = [];
+  let cur = toId;
+  while (cur !== null && cur !== undefined) { path.unshift(cur); cur = parent[cur]; }
+  if (path[0] !== fromId) return null;
+
+  return { path, distance: dist[toId] === INF ? null : dist[toId] };
+}
+
+// Orchestrates a cross-floor path: origin → nearest transition → destination.
+async function findCrossFloorPath(fromId, toId, fromFloor, toFloor) {
+  const data = sseGraphData;
+
+  // Segment 1: find nearest stair/elevator from the origin on the origin floor.
+  const transition = findNearestTransition(fromId, fromFloor, data.nodes, data.edges);
+  if (!transition) {
+    alert('No stairs or elevator is reachable from this room.');
+    return;
+  }
+
+  // Find the same stair/elevator on the destination floor.
+  const matchingNode = findMatchingTransition(transition.node.label, toFloor, data.nodes);
+  if (!matchingNode) {
+    alert(`Could not find ${transition.node.label} on the ${floorLabel(toFloor)} floor.`);
+    return;
+  }
+
+  // Segment 2: route from the matched transition to the destination.
+  const seg2 = runDijkstraOnFloor(matchingNode.id, toId, toFloor, data.nodes, data.edges);
+  if (!seg2 || seg2.path.length === 0) {
+    alert('No path found from the staircase/elevator to the destination on that floor.');
+    return;
+  }
+
+  const seg1Ids = transition.path;
+  const seg2Ids = seg2.path;
+  const totalDist = Math.round((transition.distance || 0) + (seg2.distance || 0));
+
+  activePathSegments = [
+    { floor: fromFloor, pathIds: seg1Ids },
+    { floor: toFloor,   pathIds: seg2Ids }
+  ];
+  // Combine for any code that still uses activePathIds (e.g. reset view).
+  activePathIds = [...seg1Ids, ...seg2Ids];
+
+  // Paint segment 1 on the origin floor.
+  highlightPath(seg1Ids);
+  setActiveFloorButton(fromFloor);
+  applyFloorFilter(fromFloor);
+  updatePathFloorButtonsMulti(activePathSegments);
+  showResultCrossFloor(seg1Ids, seg2Ids, totalDist, transition.node.label, fromFloor, toFloor);
+}
+
+// Builds floor-switch buttons that re-paint only the segment for each floor.
+function updatePathFloorButtonsMulti(segments) {
+  const holder = document.getElementById('pathFloorControls');
+  holder.innerHTML = '';
+
+  segments.forEach(segment => {
+    const button = document.createElement('button');
+    button.className = 'map-action-btn';
+    button.textContent = `${floorLabel(segment.floor)} Floor`;
+    button.addEventListener('click', () => {
+      cy.nodes('.map-node').removeClass('highlighted start end reachable dimmed');
+      cy.edges().removeClass('path-edge dimmed');
+      highlightPath(segment.pathIds);
+      setActiveFloorButton(segment.floor);
+      applyFloorFilter(segment.floor);
+    });
+    holder.appendChild(button);
+  });
+}
+
+// Result card for cross-floor paths.
+function showResultCrossFloor(seg1Ids, seg2Ids, totalDist, transitionLabel, fromFloor, toFloor) {
+  document.getElementById('resultCard').style.display  = 'block';
+  document.querySelector('#resultCard .result-header').style.display = 'none';
+  document.getElementById('pathLabel').style.display   = 'block';
+  document.getElementById('resultStats').style.display = 'none';
+
+  document.getElementById('statDist').textContent  = totalDist;
+  document.getElementById('statHops').textContent  = Math.max(0, seg1Ids.length + seg2Ids.length - 2);
+  document.getElementById('statMode').textContent  = 'DIJ';
+
+  const trail = document.getElementById('pathTrail');
+  trail.innerHTML = '';
+
+  const addTrailNode = (id, cls) => {
+    const node  = sseGraphData.nodes.find(n => n.id === id);
+    const label = node?.name || id;
+    const item  = document.createElement('span');
+    item.className = `trail-node ${cls}`;
+    item.textContent = label;
+    item.title = label;
+    trail.appendChild(item);
+  };
+
+  const addArrow = () => {
+    const arrow = document.createElement('span');
+    arrow.className = 'trail-arrow';
+    arrow.textContent = '>';
+    trail.appendChild(arrow);
+  };
+
+  // Segment 1
+  seg1Ids.forEach((id, i) => {
+    addTrailNode(id, i === 0 ? 'start' : '');
+    if (i < seg1Ids.length - 1) addArrow();
+  });
+
+  // Floor-change badge
+  const typeIcon = transitionLabel.startsWith('ET') ? '🛗' : '🪜';
+  const badge = document.createElement('span');
+  badge.className = 'trail-floor-change';
+  badge.textContent = `${typeIcon} ${transitionLabel}  ›  ${floorLabel(toFloor)} Floor`;
+  trail.appendChild(badge);
+
+  // Segment 2
+  seg2Ids.forEach((id, i) => {
+    if (i === 0) addArrow();
+    addTrailNode(id, i === seg2Ids.length - 1 ? 'end' : '');
+    if (i < seg2Ids.length - 1) addArrow();
+  });
+
+  setComplexityReport('');
+}
+
 // On mobile, close 'route'  after  path is found.
 function closeMobileRoutePanel() {
   if (window.innerWidth > 768) return;
@@ -787,6 +1012,114 @@ function closeMobileRoutePanel() {
 
   sidebar.classList.remove('mobile-open');
   routeToggle.textContent = 'Route';
+}
+
+// Finds the nearest bathroom of the selected gender on the current floor using
+// Dijkstra from the live location (or the selected "From" room as fallback).
+// Only works in SSE mode; campus mode has no bathroom data.
+async function findNearestBathroom() {
+  if (currentView === 'campus') {
+    alert('Bathroom finder is only available in SSE Building mode.');
+    return;
+  }
+
+  // Resolve origin: prefer live location, fall back to the From select.
+  const originId = liveLocationId || document.getElementById('fromSelect').value;
+  if (!originId) {
+    alert('Please set your live location (or select an origin room) so we know where you are.');
+    return;
+  }
+
+  // Which floor the origin is on — must match current floor view.
+  const originFloor = floorFromId(originId);
+
+  // Resolve chosen gender from the active bathroom option button.
+  const activeOption = document.querySelector('.bathroom-option.active');
+  const gender = activeOption ? activeOption.dataset.gender : 'M';
+  const targetType = gender === 'F' ? 'wc_f' : 'wc_m';
+
+  const data = sseGraphData;
+  const floorNodes = data.nodes.filter(n => n.floor === originFloor);
+  const bathroomNodes = floorNodes.filter(n => n.type === targetType);
+
+  if (bathroomNodes.length === 0) {
+    alert(`No ${gender === 'F' ? "women's" : "men's"} bathrooms found on the ${floorLabel(originFloor)} floor.`);
+    return;
+  }
+
+  // Build adjacency list for Dijkstra confined to this floor.
+  const adj = {};
+  floorNodes.forEach(n => { adj[n.id] = []; });
+  data.edges.filter(e => e.floor === originFloor).forEach(e => {
+    if (adj[e.from]) adj[e.from].push({ to: e.to, w: e.weight });
+    if (adj[e.to])   adj[e.to].push({ to: e.from, w: e.weight });
+  });
+
+  // Dijkstra from the origin.
+  const INF = Infinity;
+  const dist = {}, parent = {};
+  const vis = new Set();
+  floorNodes.forEach(n => { dist[n.id] = INF; parent[n.id] = null; });
+  dist[originId] = 0;
+
+  const heap = [[0, originId]];
+  const push = (d, id) => { heap.push([d, id]); heap.sort((a, b) => a[0] - b[0]); };
+
+  while (heap.length) {
+    const [d, u] = heap.shift();
+    if (vis.has(u)) continue;
+    vis.add(u);
+    for (const nb of adj[u] || []) {
+      const nd = d + nb.w;
+      if (nd < dist[nb.to]) { dist[nb.to] = nd; parent[nb.to] = u; push(nd, nb.to); }
+    }
+  }
+
+  // Pick the bathroom with the smallest distance.
+  let bestNode = null, bestDist = INF;
+  bathroomNodes.forEach(n => {
+    if (dist[n.id] < bestDist) { bestDist = dist[n.id]; bestNode = n; }
+  });
+
+  if (!bestNode || bestDist === INF) {
+    alert('Could not find a reachable bathroom on this floor.');
+    return;
+  }
+
+  // Reconstruct path.
+  const path = [];
+  let cur = bestNode.id;
+  while (cur !== null && cur !== undefined) { path.unshift(cur); cur = parent[cur]; }
+  if (path[0] !== originId) {
+    alert('Could not reconstruct a path to the nearest bathroom.');
+    return;
+  }
+
+  clearHighlights();
+  activePathIds = path;
+  activePathSegments = [{ floor: originFloor, pathIds: path }];
+  highlightPath(path);
+  updatePathFloorButtons(path);
+  setActiveFloorButton(originFloor);
+  applyFloorFilter(originFloor);
+
+  const genderLabel = gender === 'F' ? "Women's" : "Men's";
+  showResult({
+    path_ids: path,
+    distance_meters: Math.round(bestDist * 3 / 200),
+    walk_time_seconds: Math.round(bestDist * 3 / 200 / 1.2),
+    mode: 'dijkstra',
+    complexity: { node_visits: vis.size, edge_traversals: 0, cache_hit: false },
+    _title: `Nearest ${genderLabel} Bathroom`
+  });
+
+  // Update result card title to clarify this is a bathroom route.
+  document.querySelector('#resultCard .result-header').style.display = 'flex';
+  document.getElementById('resultTitle').textContent = `Nearest ${genderLabel} Bathroom`;
+  document.getElementById('resultStats').style.display = 'grid';
+  document.getElementById('pathLabel').style.display = 'none';
+
+  closeMobileRoutePanel();
 }
 
 // Reading the selected rooms, asking for a path, and drawing it.
@@ -799,18 +1132,29 @@ async function findPath() {
 
   clearHighlights();
 
-  const result = await API.shortest(fromId, toId, PATHFINDING_MODE);
-  const pathIds = result.path_ids;
-  if (pathIds.length === 0) { alert('No path found.'); return; }
+  const fromFloor = floorFromId(fromId);
+  const toFloor   = floorFromId(toId);
 
-  activePathIds = pathIds;
-  highlightPath(pathIds);
-  updatePathFloorButtons(pathIds);
+  // Campus mode and same-floor routes use the standard single-segment flow.
+  if (currentView === 'campus' || fromFloor === toFloor) {
+    const result = await API.shortest(fromId, toId, PATHFINDING_MODE);
+    const pathIds = result.path_ids;
+    if (pathIds.length === 0) { alert('No path found.'); return; }
 
-  const firstFloor = floorFromId(pathIds[0]);
-  setActiveFloorButton(firstFloor);
-  applyFloorFilter(firstFloor);
-  showResult({ ...result, path_ids: pathIds });
+    activePathIds = pathIds;
+    activePathSegments = [{ floor: fromFloor, pathIds }];
+    highlightPath(pathIds);
+    updatePathFloorButtons(pathIds);
+
+    const firstFloor = floorFromId(pathIds[0]);
+    setActiveFloorButton(firstFloor);
+    applyFloorFilter(firstFloor);
+    showResult({ ...result, path_ids: pathIds });
+  } else {
+    // Different floors: route to nearest stairs/elevator then continue on new floor.
+    await findCrossFloorPath(fromId, toId, fromFloor, toFloor);
+  }
+
   closeMobileRoutePanel();
 }
 
@@ -819,7 +1163,7 @@ function showResult(r) {
   document.getElementById('resultCard').style.display = 'block';
   document.querySelector('#resultCard .result-header').style.display = 'none';
   document.getElementById('pathLabel').style.display = 'block';
-  document.getElementById('resultStats').style.display = 'none';
+  document.getElementById('resultStats').style.display = 'grid';
 
   document.getElementById('statDist').textContent = r.distance_meters ?? '-';
   document.getElementById('statTime').textContent =
@@ -971,8 +1315,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 
   document.getElementById('bathroomBtn').addEventListener('click', () => {
-    // This is intentionally empty. Will be implemented server side. Currently M and F only allow gender choice
-    // and will not trigger on this trigger (supposedly).
+    findNearestBathroom();
   });
 
   document.querySelectorAll('.bathroom-option').forEach(option => {
@@ -996,6 +1339,72 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('clearBtn').addEventListener('click', clearHighlights);
   document.getElementById('reachBtn').addEventListener('click', showReachable);
   document.getElementById('setLiveBtn').addEventListener('click', setLiveLocation);
+  document.getElementById('phoneLocationBtn').addEventListener('click', async function updateToPhoneLocation() {
+    const url = 'https://localhost:8080/get-location'; // Replace with public URL if desired
+
+    // Campus image bounds and dimensions
+    const IMG_WIDTH  = 899;
+    const IMG_HEIGHT = 554;
+    const TOP_LEFT_LAT  = 30.023181;  const TOP_LEFT_LNG  = 31.499336;
+    const BOT_RIGHT_LAT = 30.016417;  const BOT_RIGHT_LNG = 31.501222;
+
+    const LAT_SPAN = TOP_LEFT_LAT - BOT_RIGHT_LAT;  // degrees south across image
+    const LNG_SPAN = BOT_RIGHT_LNG - TOP_LEFT_LNG;  // degrees east  across image
+
+    try {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+
+      const data = await response.json();
+      const lat = data.latitude;
+      const lng = data.longitude;
+
+      // Map lat/lng to pixel coordinates on 2scale.png.
+      // Latitude decreases downward; longitude increases rightward.
+      const px = ((lng - TOP_LEFT_LNG) / LNG_SPAN) * IMG_WIDTH;
+      const py = ((TOP_LEFT_LAT - lat) / LAT_SPAN) * IMG_HEIGHT;
+
+      // Find the campus node whose (x, y) position is closest to (px, py).
+      const campusNodes = campusGraphData.nodes;
+      let nearestNode = null;
+      let nearestDist = Infinity;
+
+      campusNodes.forEach(node => {
+        const dx = node.x - px;
+        const dy = node.y - py;
+        const d  = Math.sqrt(dx * dx + dy * dy);
+        if (d < nearestDist) {
+          nearestDist = d;
+          nearestNode = node;
+        }
+      });
+
+      if (!nearestNode) {
+        alert('Could not determine location — no campus nodes loaded.');
+        return;
+      }
+
+      // Update live location to the nearest node.
+      await API.setLocation(nearestNode.name);
+
+      if (liveLocationId !== null) cy.getElementById(liveLocationId).removeClass('live');
+
+      liveLocationId = nearestNode.id;
+      cy.getElementById(nearestNode.id).addClass('live');
+      document.getElementById('liveDot').classList.add('active');
+      document.getElementById('liveLabel').textContent = nearestNode.name;
+
+      // Sync the live-select dropdown to the matched node.
+      const liveSelect = document.getElementById('liveSelect');
+      if ([...liveSelect.options].some(o => o.value === nearestNode.id)) {
+        liveSelect.value = nearestNode.id;
+      }
+
+    } catch (error) {
+      console.error("There was a problem fetching the phone location:", error);
+      alert('Could not fetch phone location. Check the server URL and try again.');
+    }
+  });
   document.getElementById('zoomInBtn').addEventListener('click', () => zoomBy(1.2));
   document.getElementById('zoomOutBtn').addEventListener('click', () => zoomBy(0.8));
   document.getElementById('resetViewBtn').addEventListener('click', () => {
