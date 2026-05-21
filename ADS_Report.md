@@ -133,7 +133,7 @@ This was it for the data extraction. Finally, below you can see screenshots of t
 <img width="854" height="214" alt="WhatsApp Image 2026-05-21 at 03 45 23" src="https://github.com/user-attachments/assets/8d60990a-7309-49a9-8d71-e499258c15f8" />
 <img width="960" height="487" alt="image" src="https://github.com/user-attachments/assets/cb7959cd-2a44-4bd9-be78-e6a968758a2c" />
 <img width="965" height="487" alt="image" src="https://github.com/user-attachments/assets/a754e7e5-902f-4c18-9e1d-e6194097b875" />
-<img width="1677" height="960" alt="image" src="https://github.com/user-attachments/assets/63564f11-d13e-42b9-a840-d9fc17151af0" />
+<img width="100%" alt="image" src="https://github.com/user-attachments/assets/63564f11-d13e-42b9-a840-d9fc17151af0" />
 
 
 ## 1.7 Analysis and Critique
