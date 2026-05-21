@@ -85,10 +85,10 @@ Then, we manually annotated the floor plans and the campus map. This was achieve
 <table>
   <tr>
     <td>
-      <img width="2064" height="1038" alt="image" src="https://github.com/user-attachments/assets/05baabfb-b001-4b45-a41e-4cde20e3eda0" />
+      <img width="1917" height="1038" alt="1" src="https://github.com/user-attachments/assets/c306fa8c-bb03-4b31-b8fe-e1a4804e8266" />
     </td>
     <td>
-     <img width="2079" height="1036" alt="image" src="https://github.com/user-attachments/assets/efdc7a26-666b-4bca-bac9-607055182bdf" />
+     <img width="1919" height="1036" alt="2" src="https://github.com/user-attachments/assets/d205b58d-05d8-4dbf-9f2a-29956109faaa" />
     </td>
   </tr>
 </table>
