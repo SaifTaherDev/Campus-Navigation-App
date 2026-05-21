@@ -67,7 +67,74 @@ The main output data includes route paths, total weighted distance, and the high
 
 ## 1.6 Experimental Results
 
-*Please put images here Saif. They specifically want our results of processing the input data in text, tabular or graphical forms*
+First, we procured PDF files of the SSE floor plans and the AUC campus map. You can find these files in "Supporting Files/Floor & Sattelite Images". Then we converted these PDF files into a PNG format, like so:
+
+<table>
+  <tr>
+    <td>
+      <img style="width: 50vw" alt="first" src="https://github.com/user-attachments/assets/09faa541-2fb9-41ad-8fec-49e380667c7a" />
+    </td>
+    <td>
+      <img style="width: 50vw" alt="2scale" src="https://github.com/user-attachments/assets/2cdf3a80-5b4f-4d37-aee4-578ca57ca2c4" />
+    </td>
+  </tr>
+</table>
+
+Then, we manually annotated the floor plans and the campus map. This was achieved via the yED graph making tool, which was immsensely useful:
+
+<table>
+  <tr>
+    <td>
+      <img width="2064" height="1038" alt="image" src="https://github.com/user-attachments/assets/05baabfb-b001-4b45-a41e-4cde20e3eda0" />
+    </td>
+    <td>
+     <img width="2079" height="1036" alt="image" src="https://github.com/user-attachments/assets/efdc7a26-666b-4bca-bac9-607055182bdf" />
+    </td>
+  </tr>
+</table>
+
+As for the campus map, we needed to perform an additional step: To figure out where to draw the location of the user on the map, we would need to translate from latitude/longitude to (x, y) values on the image itself. Therefore, we set up the top-left corner of the image to be the (0, 0) point, used Photoshop to superimpose our map on top of a satellite photo of the campus from Google Earth Pro, and lined up the two photos perfectly to figure out the latitude/longitude corresponding to the top-left and bottom-right corners of the map. From this, we can do a simple linear interpolation of the user's latitude/longitude to figure out where to draw them on the map.
+
+<table>
+  <tr>
+    <td>
+      <img width="956" height="952" alt="earth_pro" src="https://github.com/user-attachments/assets/995f02c4-3c97-45b6-ac21-d0b7d702955a" />
+    </td>
+    <td>
+     <img width="1919" height="1037" alt="image" src="https://github.com/user-attachments/assets/69291b1e-ac7e-407d-aaaa-cfb52856e45f" />
+    </td>
+  </tr>
+</table>
+
+Now that we have used all these photos and images to produce annotated graphs, we now need to extract the data incoded in the yED graphs and convert it into a code-friendly .TXT file format. Luckliy, this was trivial to accomplish because the .GML file format used by yED follows a very straightforward JSON-isque structure (check the first screenshot below). Therefore, we wrote a simple Python script (check the second screenshot) to read the data from the .GML files and convert it to two .TXT files: one for vertex data and another for edge data (Check the third and fourth screenshots below). You can find this script in "Supporting Files/Floor & Campus Data/extract_floor_Data.py".
+
+<table>
+  <tr>
+    <td>
+      <img width="612" height="1042" alt="image" src="https://github.com/user-attachments/assets/0327347a-7be4-4151-8491-349f91d8c44f" />
+    </td>
+    <td>
+      <img width="908" height="945" alt="image" src="https://github.com/user-attachments/assets/5267ca95-ab51-45b1-9b46-0669c45174fe" />
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <img width="666" height="298" alt="image" src="https://github.com/user-attachments/assets/a4dce489-f685-44cf-837b-dc7cfe341506" />
+    </td>
+    <td>
+      <img width="561" height="259" alt="image" src="https://github.com/user-attachments/assets/f4e878ca-002b-4693-8707-080eccd47da9" />
+    </td>
+  </tr>
+</table>
+
+This was it for the data extraction. Finally, below you can see screenshots of the (1) Kotlin mobile app that was used for live location tracking, (2) the C++ SSL server that was used to receive the live location data from the Kotlin app, (3) the ngrok gateway that was used to connect the C++ server with the internet so that the Kotlin app could send live location updates over WAN, and (4) the GUI of our app itself.
+
+<img width="540" height="1092" alt="WhatsApp Image 2026-05-21 at 03 45 33" src="https://github.com/user-attachments/assets/39cc9c6d-46f8-4871-87ca-0bd12b9d0211" />
+<img width="854" height="214" alt="WhatsApp Image 2026-05-21 at 03 45 23" src="https://github.com/user-attachments/assets/8d60990a-7309-49a9-8d71-e499258c15f8" />
+<img width="960" height="487" alt="image" src="https://github.com/user-attachments/assets/cb7959cd-2a44-4bd9-be78-e6a968758a2c" />
+<img width="965" height="487" alt="image" src="https://github.com/user-attachments/assets/a754e7e5-902f-4c18-9e1d-e6194097b875" />
+<img width="1677" height="960" alt="image" src="https://github.com/user-attachments/assets/63564f11-d13e-42b9-a840-d9fc17151af0" />
+
 
 ## 1.7 Analysis and Critique
 
