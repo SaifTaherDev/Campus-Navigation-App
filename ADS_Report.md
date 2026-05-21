@@ -106,7 +106,7 @@ As for the campus map, we needed to perform an additional step: To figure out wh
   </tr>
 </table>
 
-Now that we have used all these photos and images to produce annotated graphs, we now need to extract the data incoded in the yED graphs and convert it into a code-friendly .TXT file format. Luckliy, this was trivial to accomplish because the .GML file format used by yED follows a very straightforward JSON-isque structure (check the first screenshot below). Therefore, we wrote a simple Python script (check the second screenshot) to read the data from the .GML files and convert it to two .TXT files: one for vertex data and another for edge data (Check the third and fourth screenshots below). You can find this script in "Supporting Files/Floor & Campus Data/extract_floor_Data.py".
+Now that we have used all these photos and images to produce annotated graphs, we now need to extract the data incoded in the yED graphs and convert it into a code-friendly .TXT file format. Luckliy, this was trivial to accomplish because the .GML file format used by yED follows a very straightforward JSON-isque structure (check the first screenshot below). Therefore, we wrote a simple Python script (check the second screenshot) to read the data from the .GML files and convert it to two .TXT files: one for vertex data and another for edge data (Check the third and fourth screenshots below). You can find this script in "Supporting Files/Floor & Campus Data/extract_floor_data.py".
 
 <table>
   <tr>
