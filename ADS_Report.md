@@ -67,7 +67,7 @@ The main output data includes route paths, total weighted distance, and the high
 
 ## 1.6 Experimental Results
 
-First, we procured PDF files of the SSE floor plans and the AUC campus map. You can find these files in "Supporting Files/Floor & Sattelite Images". Then we converted these PDF files into a PNG format, like so:
+First, we procured PDF files of the SSE floor plans and the AUC campus map. You can find these files in "Supporting Files/Floor & Satellite Images". Then we converted these PDF files into a PNG format, like so:
 
 <table>
   <tr>
