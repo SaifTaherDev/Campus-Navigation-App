@@ -147,7 +147,7 @@ The final image shows campus-level navigation with the shortest path highlighted
 
 Below is the "Find Nearest Bathroom" feature, which highlights the closest restroom to the selected position on the map.
 
-<img width="100%" alt="Find nearest bathroom feature" src="https://github.com/user-attachments/assets/63564f11-d13e-42b9-a840-d9fc17151af0" />
+<img width="1631" height="900" alt="bathroom" src="https://github.com/user-attachments/assets/6f8297ad-bd2e-49a3-a6f8-310aeb6556cd" />
 
 Finally, below you can see screenshots of the (1) Kotlin mobile app that was used for live location tracking, (2) the C++ SSL server that was used to receive the live location data from the Kotlin app, (3) the ngrok gateway that was used to connect the C++ server with the internet so that the Kotlin app could send live location updates over WAN.
 
