@@ -127,6 +127,23 @@ Now that we have used all these photos and images to produce annotated graphs, w
   </tr>
 </table>
 
+Below are examples of the navigation output shown in the frontend. The first image shows a single-floor navigation route inside SSE. The next two images show a cross-floor route, with the path split across the source floor and the destination floor. The final image shows campus-level navigation with the shortest path highlighted across buildings.
+
+<img width="100%" alt="Single-floor navigation example inside SSE" src="Supporting%20Files/Navigation/floor.png" />
+
+<table>
+  <tr>
+    <td>
+      <img width="100%" alt="Cross-floor navigation (source floor)" src="Supporting%20Files/Navigation/cross1.png" />
+    </td>
+    <td>
+      <img width="100%" alt="Cross-floor navigation (destination floor)" src="Supporting%20Files/Navigation/cross2.png" />
+    </td>
+  </tr>
+</table>
+
+<img width="100%" alt="Campus navigation with highlighted shortest path" src="Supporting%20Files/Navigation/campus.png" />
+
 This was it for the data extraction. Finally, below you can see screenshots of the (1) Kotlin mobile app that was used for live location tracking, (2) the C++ SSL server that was used to receive the live location data from the Kotlin app, (3) the ngrok gateway that was used to connect the C++ server with the internet so that the Kotlin app could send live location updates over WAN, and (4) the GUI of our app itself.
 
 <img width="540" height="1092" alt="WhatsApp Image 2026-05-21 at 03 45 33" src="https://github.com/user-attachments/assets/39cc9c6d-46f8-4871-87ca-0bd12b9d0211" />
