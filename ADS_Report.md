@@ -123,9 +123,12 @@ The main output data includes route paths, total weighted distance, and the high
 
 ## 1.6 Experimental Results
 
-Below are examples of the navigation output shown in the frontend. The first image shows a single-floor navigation route inside SSE. The next two images show a cross-floor route, with the path split across the source floor and the destination floor. The final image shows campus-level navigation with the shortest path highlighted across buildings.
+Below are examples of the navigation output shown in the frontend. 
+The first image shows a single-floor navigation route inside SSE.
 
 <img width="100%" alt="Single-floor navigation example inside SSE" src="Supporting%20Files/Navigation/floor.png" />
+
+The next two images show a cross-floor route, with the path split across the source floor and the destination floor.
 
 <table>
   <tr>
@@ -137,6 +140,8 @@ Below are examples of the navigation output shown in the frontend. The first ima
     </td>
   </tr>
 </table>
+
+The final image shows campus-level navigation with the shortest path highlighted across buildings.
 
 <img width="100%" alt="Campus navigation with highlighted shortest path" src="Supporting%20Files/Navigation/campus.png" />
 
@@ -172,7 +177,7 @@ Campus Navigation Lite demonstrates how graph algorithms and custom data structu
 
 ## Acknowledgements
 
-We also acknowledge the Campus Planning office for providing us with the SSE Plans. We also acknowledge the literature cited below for our choice of implementing Djikstra via a MinHeap with Lazy Deletion. We would also like to acknowledge the Cytoscape.js project for the browser graph visualization library used in the frontend, and yEd for allowing us to annotate the floor plans in an efficient manner.
+We acknowledge the Campus Planning office for providing the SSE plans, and we thank the authors of the literature cited below for informing our choice to implement Dijkstra with a min-heap and lazy deletion. We also acknowledge the Cytoscape.js project for the frontend graph visualization library and yEd for enabling efficient floor-plan annotation.
 
 ## References
 
