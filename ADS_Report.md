@@ -93,6 +93,8 @@ Fifth, Dijkstra's algorithm is used to compute the shortest route between a sele
 
 Finally, the frontend visualizes the result. The browser interface loads the graph text files, floor images, and campus map images, then displays the nodes, edges, and selected route on top of the maps. Users can choose a source and destination, view the highlighted path, and switch between floors for cross-floor routes. Users can only cross floors using stairs/elevators (If you are crossing a floor, Dijkstra finds the shortest pair to a stair/elevator then the shortest path from there to the room needed). The frontend also has some quality-of-life features for the user: LiveLocation (for campus-level navigation only), and 'Find Nearest Bathroom' for Internal Building Navigation (where you need to set your current live location in the building). The frontend is responsive, so the app could also be used on a phone. The Live Location feature works by using a small Kotlin app on the user's phone to send live location updates to a C++ HTTPS server that was built using the `cpp-httplib` library (Hirose, n.d.). The JSON body of GET/POST requests was processed using the `nlohmann/json` library, which enabled the use of JSON in C++ directly (Lohmann, n.d.). The HTTPS server was accessible from the WAN using a public `ngrok` gateway (ngrok, n.d.). Whenever the phone sent location updates to the server via POST requests, the server updated a local copy of the user's location data and kept it on standby. On the frontend, whenever the user requested to find the shortest path from their live location, the frontend would make a GET request for the user's current location that the HTTPS server had on standby. Afterwards, the location of the user's phone would be interpolated and drawn on the campus map as explained above.
 
+<br/><br/><br/><br/>
+
 ## 1.4 Specification of Algorithms 
 
 ### Dijkstra with Lazy Binary Min-Heap
@@ -104,6 +106,8 @@ When Dijkstra runs, all distances are initialized to infinity except the source,
 This lazy min-heap design avoids implementing `decrease-key`. A heap with explicit `decrease-key` would require tracking each node's current position inside the heap and updating that index after every swap. Lazy deletion keeps the heap implementation simpler: old entries remain in the heap and are skipped later. This can add extra heap entries, but it is appropriate for the project graph size and keeps the custom data-structure code easier to reason about.
 
 With a binary heap, Dijkstra's algorithm is commonly bounded by `O((V + E) \log V)` time on an adjacency-list graph and `O(V + E)` auxiliary storage. This is appropriate for our project because our campus graphs are sparse: even though each SSE floor has over 600 nodes, each node is only connected to nearby walkable points rather than to most other nodes. Fibonacci heaps can improve the theoretical bound for decrease-key-heavy workloads, but that advantage is less important for sparse graphs and does not always lead to faster practical performance because implementation complexity, memory locality, and cache behavior matter (Larkin et al., 2014; Lewis, 2023).
+
+<br/><br/>
 
 ### Path Reconstruction
 
