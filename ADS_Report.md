@@ -33,7 +33,7 @@ Second, the physical layouts were converted into graph data using yEd. The floor
 
 Third, Dijkstra's algorithm is used to compute the shortest route between a selected source and destination. Since the graph edges have weights representing approximate walking distance or traversal cost, Dijkstra's algorithm is suitable because it finds the shortest path in a graph with nonnegative edge weights.
 
-Finally, the frontend visualizes the result. The browser interface loads the graph text files, floor images, and campus map images, then displays the nodes, edges, and selected route on top of the maps. Users can choose a source and destination, view the highlighted path, and switch between floors for cross-floor routes. You can obviously only cross floors using stairs/elevators (If you are crossing a floor, Dijkstra finds the shortest pair to a stair/elevator then the shortest path from there to the room needed). The front-end also has some quality-of-life features for the user: LiveLocation (for Campus Navigation), and 'Find Nearest Bathroom' for Campus Navigation. The frontend is responsive thus the app could also be used on your phone.
+Finally, the frontend visualizes the result. The browser interface loads the graph text files, floor images, and campus map images, then displays the nodes, edges, and selected route on top of the maps. Users can choose a source and destination, view the highlighted path, and switch between floors for cross-floor routes. You can obviously only cross floors using stairs/elevators (If you are crossing a floor, Dijkstra finds the shortest pair to a stair/elevator then the shortest path from there to the room needed). The front-end also has some quality-of-life features for the user: LiveLocation (for Campus Navigation), and 'Find Nearest Bathroom' for Campus Navigation. The frontend is responsive thus the app could also be used on your phone. The Live Location feature works by using a small Kotlin app on the user's phone to send live location updates to a C++ HTTPS server that was built using the `cpp-httplib` library. The JSON body of GET/POST requests was processed using the `nlohmann/json` library, which enabled the use of JSON in C++ directly. The HTTPS server was accessible from the WAN using a public `ngrok` gateway. Whenever the phone sent location updates to the server via POST requests, the server updated a local copy of the user's location data and kept it on stand-by. On the front end, whenever the user requested to find the shortest path from their live location, the frontend would make a GET request for the user's current location that the HTTPS server had on stand-by. Afterwards, the location of the user's phone would be interpolated and drawn on the campus map (for more details on the interpolation process, check section 1.6 below).
 
 ## 1.4 Specification of Algorithms 
 
@@ -163,6 +163,14 @@ We also acknowledge the Campus Planning office for providing us with the SSE Pla
 Larkin, D. H., Sen, S., & Tarjan, R. E. (2014). A back-to-basics empirical study of priority queues. *Proceedings of the Sixteenth Workshop on Algorithm Engineering and Experiments*, 61-72. https://doi.org/10.1137/1.9781611973198.7
 
 Lewis, R. (2023). *A comparison of Dijkstra's algorithm using Fibonacci heaps, binary heaps, and self-balancing binary trees*. arXiv. https://doi.org/10.48550/arXiv.2303.10034
+
+`https://cytoscape.org/` <-- Used for the frontend's UI.
+
+`https://github.com/yhirose/cpp-httplib` <-- Used for the C++ HTTPS server.
+
+`https://github.com/nlohmann/json` <-- Used for JSON processing in C++.
+
+`https://ngrok.com/` <-- Used for providing a WAN gateway to the user's phone for live location tracking.
 
 ## Appendix: Listing of Implementation Code
 
