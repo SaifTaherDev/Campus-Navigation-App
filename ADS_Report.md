@@ -78,12 +78,14 @@ Fourth, the annotated graphs were exported from yEd in .GML format and converted
       <img width="908" height="945" alt="image" src="https://github.com/user-attachments/assets/5267ca95-ab51-45b1-9b46-0669c45174fe" />
     </td>
   </tr>
+</table>
+<table>
   <tr>
     <td>
-      <img width="666" height="298" alt="image" src="https://github.com/user-attachments/assets/a4dce489-f685-44cf-837b-dc7cfe341506" />
+      <img width="600" src="https://github.com/user-attachments/assets/a4dce489-f685-44cf-837b-dc7cfe341506" />
     </td>
     <td>
-      <img width="561" height="259" alt="image" src="https://github.com/user-attachments/assets/f4e878ca-002b-4693-8707-080eccd47da9" />
+      <img width="561" src="https://github.com/user-attachments/assets/f4e878ca-002b-4693-8707-080eccd47da9" />
     </td>
   </tr>
 </table>
