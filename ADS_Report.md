@@ -94,7 +94,7 @@ Fifth, Dijkstra's algorithm is used to compute the shortest route between a sele
 
 Finally, the frontend visualizes the result. The browser interface loads the graph text files, floor images, and campus map images, then displays the nodes, edges, and selected route on top of the maps. Users can choose a source and destination, view the highlighted path, and switch between floors for cross-floor routes. You can obviously only cross floors using stairs/elevators (If you are crossing a floor, Dijkstra finds the shortest pair to a stair/elevator then the shortest path from there to the room needed). The front-end also has some quality-of-life features for the user: LiveLocation (for Campus Navigation), and 'Find Nearest Bathroom' for Campus Navigation. The frontend is responsive thus the app could also be used on your phone. The Live Location feature works by using a small Kotlin app on the user's phone to send live location updates to a C++ HTTPS server that was built using the `cpp-httplib` library. The JSON body of GET/POST requests was processed using the `nlohmann/json` library, which enabled the use of JSON in C++ directly. The HTTPS server was accessible from the WAN using a public `ngrok` gateway. Whenever the phone sent location updates to the server via POST requests, the server updated a local copy of the user's location data and kept it on stand-by. On the front end, whenever the user requested to find the shortest path from their live location, the frontend would make a GET request for the user's current location that the HTTPS server had on stand-by. Afterwards, the location of the user's phone would be interpolated and drawn on the campus map as explained above.
 
-<br/><br/>
+<br/><br/><br/><br/>
 
 ## 1.4 Specification of Algorithms 
 
