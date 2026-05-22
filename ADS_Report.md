@@ -3,18 +3,17 @@
 
 ## Abstract
 
-Campus Navigation Lite is a graph-based navigation system for the American University in Cairo campus, with the current implementation focusing on the School of Sciences and Engineering building and a campus overview map. The project models locations as vertices and walkable connections as weighted edges, then uses Dijkstra (implemented via a MinHeap with Lazy Deletion) to find the shortest path. The system combines a C++ backend, custom data structures, and a browser-based map interface. 
+Campus Navigation Lite is a graph-based navigation system for the American University in Cairo campus, with the current implementation focusing on the School of Sciences and Engineering building and a campus overview map. The project models locations as vertices and walkable connections as weighted edges, then uses Dijkstra, implemented using a min-heap with lazy deletion, to find the shortest path. The system combines a C++ backend, custom data structures, and a browser-based map interface to visualize the result.
 
 ## Keywords
 
-Campus navigation; graph algorithms; Dijkstra's algorithm; min-heap; path caching; adjacency list; Cytoscape.js; American University
-in Cairo.
+Campus navigation; indoor navigation; graph algorithms; Dijkstra's algorithm; min-heap; path caching; adjacency list; Cytoscape.js; American University in Cairo.
 
 ## 1.1 Introduction
 
-Large campus buildings can be difficult to navigate for new students, visitors, and even regular users / students moving between unfamiliar departments. Indoor navigation is especially challenging because room numbering is not always intuitive, and there are so many hallways to get lost in. This makes campus navigation a suitable problem for graph modeling. The abstraction of a campus/building to a graph would allow the use of standard graph algorithms to answer the practical navigation questions, such as what path should be taken to reach a destination.
+Large campus buildings can be difficult to navigate for new students, visitors, and even regular students moving between unfamiliar departments. Indoor navigation is especially challenging because room numbering is not always intuitive, and there are so many hallways to get lost in. This makes campus navigation a suitable problem for graph modeling. The abstraction of a campus/building to a graph would allow the use of standard graph algorithms to answer the practical navigation questions, such as what path should be taken to reach a destination.
 
-Campus Navigation Lite applies this graph-based approach to the AUC campus navigation problem. For Campus navigation, each building is a node. For Internal Building Navigation, every room is a node (identified by its code). The edges are the walkable paths you can take, and the weights are the distance. Our users can then use the app to easily navigate the supported locations. We currently have entirely mapped SSE based on its blueprints and have basic campus navigation implemented. The backend is implemented in C++ using custom data structures, while the frontend visualizes the graph in a browser map using Cytoscape.js, an open-source graph visualization library.
+Campus Navigation Lite applies this graph-based approach to the AUC campus navigation problem. For Campus navigation, each building is a node. For Internal Building Navigation, every room is a node (identified by its code). The edges are the walkable paths you can take, and the weights are the distance. Our users can then use the app to easily navigate the supported locations. We currently have entirely mapped SSE based on its blueprints and have basic campus navigation implemented. The backend is implemented in C++ using custom data structures, while the frontend visualizes the graph in a browser map using Cytoscape.js, an open-source graph visualization library (Cytoscape Consortium, n.d.).
 
 As this is an Applied Data Structures course, instead of relying only on standard library containers, the implementation includes project-specific versions of vectors, queues, hash maps, adjacency lists, graph state storage, min-heaps, and path caches.
 
@@ -28,7 +27,7 @@ Therefore, the goal of Campus Navigation Lite was to design and implement a grap
 
 ## 1.3 Methodology
 
-First, the required map data was collected. The SSE floor plans were acquired from the AUC Campus Planning office, while the general campus map was obtained from the AUC website. These plans provided the base layouts needed to model both indoor building navigation and broader campus movement. The PDF files were then converted into PNG images for annotation.
+First, the required map data was collected. The SSE floor plans were acquired from the AUC Campus Planning office, while the general campus map was obtained from the AUC website (The American University in Cairo, n.d.). These plans provided the base layouts needed to model both indoor building navigation and broader campus movement. The PDF files were then converted into PNG images for annotation.
 
 <table>
   <tr>
@@ -92,7 +91,7 @@ Fourth, the annotated graphs were exported from yEd in .GML format and converted
 
 Fifth, Dijkstra's algorithm is used to compute the shortest route between a selected source and destination. Since the graph edges have weights representing approximate walking distance or traversal cost, Dijkstra's algorithm is suitable because it finds the shortest path in a graph with non-negative edge weights.
 
-Finally, the frontend visualizes the result. The browser interface loads the graph text files, floor images, and campus map images, then displays the nodes, edges, and selected route on top of the maps. Users can choose a source and destination, view the highlighted path, and switch between floors for cross-floor routes. You can only cross floors using stairs/elevators (If you are crossing a floor, Dijkstra finds the shortest pair to a stair/elevator then the shortest path from there to the room needed). The frontend also has some quality-of-life features for the user: LiveLocation (for Campus Navigation), and 'Find Nearest Bathroom' for Campus Navigation. The frontend is responsive thus the app could also be used on your phone. The Live Location feature works by using a small Kotlin app on the user's phone to send live location updates to a C++ HTTPS server that was built using the `cpp-httplib` library. The JSON body of GET/POST requests was processed using the `nlohmann/json` library, which enabled the use of JSON in C++ directly. The HTTPS server was accessible from the WAN using a public `ngrok` gateway. Whenever the phone sent location updates to the server via POST requests, the server updated a local copy of the user's location data and kept it on standby. On the frontend, whenever the user requested to find the shortest path from their live location, the frontend would make a GET request for the user's current location that the HTTPS server had on stand-by. Afterwards, the location of the user's phone would be interpolated and drawn on the campus map as explained above.
+Finally, the frontend visualizes the result. The browser interface loads the graph text files, floor images, and campus map images, then displays the nodes, edges, and selected route on top of the maps. Users can choose a source and destination, view the highlighted path, and switch between floors for cross-floor routes. Users can only cross floors using stairs/elevators (If you are crossing a floor, Dijkstra finds the shortest pair to a stair/elevator then the shortest path from there to the room needed). The frontend also has some quality-of-life features for the user: LiveLocation (for campus-level navigation only), and 'Find Nearest Bathroom' for Internal Building Navigation (where you need to set your current live location in the building). The frontend is responsive, so the app could also be used on a phone. The Live Location feature works by using a small Kotlin app on the user's phone to send live location updates to a C++ HTTPS server that was built using the `cpp-httplib` library (Hirose, n.d.). The JSON body of GET/POST requests was processed using the `nlohmann/json` library, which enabled the use of JSON in C++ directly (Lohmann, n.d.). The HTTPS server was accessible from the WAN using a public `ngrok` gateway (ngrok, n.d.). Whenever the phone sent location updates to the server via POST requests, the server updated a local copy of the user's location data and kept it on standby. On the frontend, whenever the user requested to find the shortest path from their live location, the frontend would make a GET request for the user's current location that the HTTPS server had on standby. Afterwards, the location of the user's phone would be interpolated and drawn on the campus map as explained above.
 
 ## 1.4 Specification of Algorithms 
 
@@ -169,6 +168,7 @@ Finally, below you can see screenshots of the (1) Kotlin mobile app that was use
 <img width="960" height="487" alt="image" src="https://github.com/user-attachments/assets/cb7959cd-2a44-4bd9-be78-e6a968758a2c" />
 <img width="965" height="487" alt="image" src="https://github.com/user-attachments/assets/a754e7e5-902f-4c18-9e1d-e6194097b875" />
 
+These examples show that the system works across the main navigation cases we wanted to support: routes within one SSE floor, routes across different SSE floors, and routes across the campus map. They also show that the frontend does not just return a list of nodes or distances, but turns the shortest path into something the user can actually follow visually on the map. The cross-floor example is especially important because it shows that the route is correctly split by floor and that movement between floors is only done through stairs or elevators. The nearest-bathroom and live-location examples also show that the system is not limited to basic source-destination routing, but also supports more practical navigation features that a student might actually need.
 
 ## 1.7 Analysis and Critique
 
@@ -177,6 +177,8 @@ Overall, the project successfully produced a graph-based campus navigation solut
 The strongest part of the project is the detailed SSE implementation. Since the SSE floor plans were manually annotated, the system can provide room-level navigation across the supported SSE floors. This makes navigation inside SSE exceedingly simple compared to reading a floor plan manually, guessing room locations from room codes, or asking for directions. The use of internal nodes also makes the graph more realistic because paths follow actual walkable routes rather than simply connecting rooms directly.
 
 Another strength is that the frontend makes the graph usable for students. The route is displayed visually on top of the floor or campus map. This is important because a shortest path is much more helpful when the user can actually see where to go. The floor-switching behavior for cross-floor routes, the restriction that floors can only be crossed through stairs or elevators, LiveLocation for campus navigation, and the ``Find Nearest Bathroom'' feature all make the system more practical as a navigation tool.
+
+Dijkstra's algorithm was also suitable for this project because the graph uses non-negative edge weights and the main goal is to find the shortest route between two locations. Since the weights represent approximate walking distances, Dijkstra's algorithm fits the problem naturally. The lazy min-heap implementation also works well here because the campus and SSE graphs are sparse. It provides efficient shortest-path computation while avoiding unnecessary implementation complexity for the scale of the project.
 
 However, the project also has some limitations. The campus-level navigation is still basic compared to the SSE indoor navigation. While SSE is modeled in detail, the general campus map only supports a simpler overview of buildings and paths. This means the current system is strongest as an SSE navigation tool, not yet as a complete AUC-wide navigation system. Also, no building is represented internally other than SSE.
 
@@ -205,6 +207,8 @@ Lewis, R. (2023). *A comparison of Dijkstra’s algorithm using Fibonacci heaps,
 Lohmann, N. (n.d.). *JSON for Modern C++*. GitHub. https://github.com/nlohmann/json
 
 ngrok. (n.d.). *ngrok*. https://ngrok.com/
+
+The American University in Cairo. (n.d.). *Maps*. https://www.aucegypt.edu/maps
 
 ## Appendix: Listing of Implementation Code
 
