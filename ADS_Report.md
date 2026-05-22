@@ -176,21 +176,21 @@ Campus Navigation Lite demonstrates how graph algorithms and custom data structu
 
 ## Acknowledgements
 
-We acknowledge the Campus Planning office for providing the SSE plans, and we thank the authors of the literature cited below for informing our choice to implement Dijkstra with a min-heap and lazy deletion. We also acknowledge the Cytoscape.js project for the frontend graph visualization library and yEd for enabling efficient floor-plan annotation.
+We acknowledge the Campus Planning Office for providing the SSE plans. We also thank Larkin et al. (2014) and Lewis (2023) for informing our choice to implement Dijkstra’s algorithm with a min-heap and lazy deletion. We acknowledge the Cytoscape.js project for the frontend graph visualization library, yEd for enabling efficient floor-plan annotation, cpp-httplib for supporting the C++ HTTP/HTTPS server, JSON for Modern C++ for JSON processing, and ngrok for providing a WAN gateway that allowed live location tracking from the user’s phone.
 
 ## References
 
-Larkin, D. H., Sen, S., & Tarjan, R. E. (2014). A back-to-basics empirical study of priority queues. *Proceedings of the Sixteenth Workshop on Algorithm Engineering and Experiments*, 61-72. https://doi.org/10.1137/1.9781611973198.7
+Cytoscape Consortium. (n.d.). *Cytoscape.js*. https://cytoscape.org/
 
-Lewis, R. (2023). *A comparison of Dijkstra's algorithm using Fibonacci heaps, binary heaps, and self-balancing binary trees*. arXiv. https://doi.org/10.48550/arXiv.2303.10034
+Hirose, Y. (n.d.). *cpp-httplib*. GitHub. https://github.com/yhirose/cpp-httplib
 
-`https://cytoscape.org/` <-- Used for the frontend's UI.
+Larkin, D. H., Sen, S., & Tarjan, R. E. (2014). *A back-to-basics empirical study of priority queues*. arXiv. https://doi.org/10.48550/arXiv.1403.0252
 
-`https://github.com/yhirose/cpp-httplib` <-- Used for the C++ HTTPS server.
+Lewis, R. (2023). *A comparison of Dijkstra’s algorithm using Fibonacci heaps, binary heaps, and self-balancing binary trees*. arXiv. https://doi.org/10.48550/arXiv.2303.10034
 
-`https://github.com/nlohmann/json` <-- Used for JSON processing in C++.
+Lohmann, N. (n.d.). *JSON for Modern C++*. GitHub. https://github.com/nlohmann/json
 
-`https://ngrok.com/` <-- Used for providing a WAN gateway to the user's phone for live location tracking.
+ngrok. (n.d.). *ngrok*. https://ngrok.com/
 
 ## Appendix: Listing of Implementation Code
 
