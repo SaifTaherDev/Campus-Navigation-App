@@ -1,4 +1,5 @@
 # Project 7: Campus Navigation Lite Report
+**Group Members:**  Aboubakr Lotfy, Saif Taher, Ali Mohammed, Habiba Seif, and Malak Elsayed
 
 ## Abstract
 
