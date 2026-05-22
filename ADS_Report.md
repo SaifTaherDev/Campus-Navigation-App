@@ -105,7 +105,9 @@ When Dijkstra runs, all distances are initialized to infinity except the source,
 This lazy min-heap design avoids implementing `decrease-key`. A heap with explicit `decrease-key` would require tracking each node's current position inside the heap and updating that index after every swap. Lazy deletion keeps the heap implementation simpler: old entries remain in the heap and are skipped later. This can add extra heap entries, but it is appropriate for the project graph size and keeps the custom data-structure code easier to reason about.
 
 With a binary heap, Dijkstra's algorithm is commonly bounded by `O((V + E) \log V)` time on an adjacency-list graph and `O(V + E)` auxiliary storage. This is appropriate for our project because our campus graphs are sparse: even though each SSE floor has over 600 nodes, each node is only connected to nearby walkable points rather than to most other nodes. Fibonacci heaps can improve the theoretical bound for decrease-key-heavy workloads, but that advantage is less important for sparse graphs and does not always lead to faster practical performance because implementation complexity, memory locality, and cache behavior matter (Larkin et al., 2014; Lewis, 2023).
-<br/>
+
+<br/><br/>
+
 ### Path Reconstruction
 
 Dijkstra records a `parent` array. Once the destination is reached, the system reconstructs the route by walking backward from destination to source through the parent chain, then reversing the sequence. This reconstruction takes `O(V)` time in the worst case and stores the returned path as a sequence of location names or IDs.
@@ -154,7 +156,7 @@ Below is the "Find Nearest Bathroom" feature, which highlights the closest restr
 
 Finally, below you can see screenshots of the (1) Kotlin mobile app that was used for live location tracking, (2) the C++ SSL server that was used to receive the live location data from the Kotlin app, (3) the ngrok gateway that was used to connect the C++ server with the internet so that the Kotlin app could send live location updates over WAN.
 
-<img height="600" alt="WhatsApp Image 2026-05-21 at 03 45 33" src="https://github.com/user-attachments/assets/39cc9c6d-46f8-4871-87ca-0bd12b9d0211" />
+<img height="500" alt="WhatsApp Image 2026-05-21 at 03 45 33" src="https://github.com/user-attachments/assets/39cc9c6d-46f8-4871-87ca-0bd12b9d0211" />
 <img width="854" height="214" alt="WhatsApp Image 2026-05-21 at 03 45 23" src="https://github.com/user-attachments/assets/8d60990a-7309-49a9-8d71-e499258c15f8" />
 <img width="960" height="487" alt="image" src="https://github.com/user-attachments/assets/cb7959cd-2a44-4bd9-be78-e6a968758a2c" />
 <img width="965" height="487" alt="image" src="https://github.com/user-attachments/assets/a754e7e5-902f-4c18-9e1d-e6194097b875" />
