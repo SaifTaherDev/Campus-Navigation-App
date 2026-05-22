@@ -144,7 +144,7 @@ The next two images show a cross-floor route, with the path split across the sou
   </tr>
 </table>
 
-The final image shows campus-level navigation with the shortest path highlighted across buildings.
+The next image shows campus-level navigation with the shortest path highlighted across buildings.
 
 <img width="100%" alt="Campus navigation with highlighted shortest path" src="Supporting%20Files/Navigation/campus.png" />
 
