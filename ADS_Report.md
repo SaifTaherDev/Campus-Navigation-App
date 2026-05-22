@@ -27,11 +27,67 @@ Therefore, the goal of Campus Navigation Lite was to design and implement a grap
 
 ## 1.3 Methodology
 
-First, the required map data was collected. The SSE floor plans were acquired from the AUC Campus Planning office, while the general campus map was obtained from the AUC website. These plans provided the base layouts needed to model both indoor building navigation and broader campus movement.
+First, the required map data was collected. The SSE floor plans were acquired from the AUC Campus Planning office, while the general campus map was obtained from the AUC website. These plans provided the base layouts needed to model both indoor building navigation and broader campus movement. The PDF files were then converted into PNG images for annotation.
 
-Second, the physical layouts were converted into graph data using yEd. The floor plans were manually annotated. 'Internal' Nodes were used to keep track of the actual walkable paths but were left unlabelled. They are used as points to go through from location A to location B. They themselves can't be picked as sources or destinations. Actual Nodes were then placed on rooms, stairs, and elevators. For rooms, if the room only had one entrance, their node was placed on top of that entrance. If they had multiple entrances, then each entrance had an Internal Node that connected to that room's Actual Node at its center.  All these were connected together; these edges represent the actual walkable paths between nearby points.
+<table>
+  <tr>
+    <td>
+      <img style="width: 50vw" alt="first" src="https://github.com/user-attachments/assets/09faa541-2fb9-41ad-8fec-49e380667c7a" />
+    </td>
+    <td>
+      <img style="width: 50vw" alt="2scale" src="https://github.com/user-attachments/assets/2cdf3a80-5b4f-4d37-aee4-578ca57ca2c4" />
+    </td>
+  </tr>
+</table>
 
-Third, Dijkstra's algorithm is used to compute the shortest route between a selected source and destination. Since the graph edges have weights representing approximate walking distance or traversal cost, Dijkstra's algorithm is suitable because it finds the shortest path in a graph with nonnegative edge weights.
+Second, the physical layouts were converted into graph data using yEd. The floor plans were manually annotated. 'Internal' Nodes were used to keep track of the actual walkable paths but were left unlabelled. They are used as points to go through from location A to location B. They themselves can't be picked as sources or destinations. Actual Nodes were then placed on rooms, stairs, and elevators. For rooms, if the room only had one entrance, their node was placed on top of that entrance. If they had multiple entrances, then each entrance had an Internal Node that connected to that room's Actual Node at its center. All these were connected together; these edges represent the actual walkable paths between nearby points.
+
+<table>
+  <tr>
+    <td>
+      <img width="1917" height="1038" alt="1" src="https://github.com/user-attachments/assets/c306fa8c-bb03-4b31-b8fe-e1a4804e8266" />
+    </td>
+    <td>
+     <img width="1919" height="1036" alt="2" src="https://github.com/user-attachments/assets/d205b58d-05d8-4dbf-9f2a-29956109faaa" />
+    </td>
+  </tr>
+</table>
+
+Third, the campus map was georeferenced so that live GPS coordinates could be mapped onto the campus image. We set the top-left corner to (0, 0), then aligned the campus map on top of a satellite image in Photoshop to determine the latitude/longitude of the top-left and bottom-right corners. This allowed us to linearly interpolate latitude/longitude into image coordinates for drawing the live location.
+
+<table>
+  <tr>
+    <td>
+      <img width="956" height="952" alt="earth_pro" src="https://github.com/user-attachments/assets/995f02c4-3c97-45b6-ac21-d0b7d702955a" />
+    </td>
+    <td>
+     <img width="1919" height="1037" alt="image" src="https://github.com/user-attachments/assets/69291b1e-ac7e-407d-aaaa-cfb52856e45f" />
+    </td>
+  </tr>
+</table>
+
+Fourth, the annotated graphs were exported from yEd in .GML format and converted into the .TXT files used by the frontend. We wrote a small Python script to parse the GML structure and extract two outputs: a vertex file (node ID, coordinates, label) and an edge file (connections and weights). You can find this script in "Supporting Files/Floor & Campus Data/extract_floor_data.py".
+
+<table>
+  <tr>
+    <td>
+      <img width="612" height="1042" alt="image" src="https://github.com/user-attachments/assets/0327347a-7be4-4151-8491-349f91d8c44f" />
+    </td>
+    <td>
+      <img width="908" height="945" alt="image" src="https://github.com/user-attachments/assets/5267ca95-ab51-45b1-9b46-0669c45174fe" />
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <img width="666" height="298" alt="image" src="https://github.com/user-attachments/assets/a4dce489-f685-44cf-837b-dc7cfe341506" />
+    </td>
+    <td>
+      <img width="561" height="259" alt="image" src="https://github.com/user-attachments/assets/f4e878ca-002b-4693-8707-080eccd47da9" />
+    </td>
+  </tr>
+</table>
+
+Fifth, Dijkstra's algorithm is used to compute the shortest route between a selected source and destination. Since the graph edges have weights representing approximate walking distance or traversal cost, Dijkstra's algorithm is suitable because it finds the shortest path in a graph with nonnegative edge weights.
 
 Finally, the frontend visualizes the result. The browser interface loads the graph text files, floor images, and campus map images, then displays the nodes, edges, and selected route on top of the maps. Users can choose a source and destination, view the highlighted path, and switch between floors for cross-floor routes. You can obviously only cross floors using stairs/elevators (If you are crossing a floor, Dijkstra finds the shortest pair to a stair/elevator then the shortest path from there to the room needed). The front-end also has some quality-of-life features for the user: LiveLocation (for Campus Navigation), and 'Find Nearest Bathroom' for Campus Navigation. The frontend is responsive thus the app could also be used on your phone. The Live Location feature works by using a small Kotlin app on the user's phone to send live location updates to a C++ HTTPS server that was built using the `cpp-httplib` library. The JSON body of GET/POST requests was processed using the `nlohmann/json` library, which enabled the use of JSON in C++ directly. The HTTPS server was accessible from the WAN using a public `ngrok` gateway. Whenever the phone sent location updates to the server via POST requests, the server updated a local copy of the user's location data and kept it on stand-by. On the front end, whenever the user requested to find the shortest path from their live location, the frontend would make a GET request for the user's current location that the HTTPS server had on stand-by. Afterwards, the location of the user's phone would be interpolated and drawn on the campus map (for more details on the interpolation process, check section 1.6 below).
 
@@ -66,66 +122,6 @@ The visual data consists of floor and campus images, including `first.png`, `pla
 The main output data includes route paths, total weighted distance, and the highlighted visual paths in the browser interface. 
 
 ## 1.6 Experimental Results
-
-First, we procured PDF files of the SSE floor plans and the AUC campus map. You can find these files in "Supporting Files/Floor & Satellite Images". Then we converted these PDF files into a PNG format, like so:
-
-<table>
-  <tr>
-    <td>
-      <img style="width: 50vw" alt="first" src="https://github.com/user-attachments/assets/09faa541-2fb9-41ad-8fec-49e380667c7a" />
-    </td>
-    <td>
-      <img style="width: 50vw" alt="2scale" src="https://github.com/user-attachments/assets/2cdf3a80-5b4f-4d37-aee4-578ca57ca2c4" />
-    </td>
-  </tr>
-</table>
-
-Then, we manually annotated the floor plans and the campus map. This was achieved via the yED graph making tool, which was immsensely useful:
-
-<table>
-  <tr>
-    <td>
-      <img width="1917" height="1038" alt="1" src="https://github.com/user-attachments/assets/c306fa8c-bb03-4b31-b8fe-e1a4804e8266" />
-    </td>
-    <td>
-     <img width="1919" height="1036" alt="2" src="https://github.com/user-attachments/assets/d205b58d-05d8-4dbf-9f2a-29956109faaa" />
-    </td>
-  </tr>
-</table>
-
-As for the campus map, we needed to perform an additional step: To figure out where to draw the location of the user on the map, we would need to translate from latitude/longitude to (x, y) values on the image itself. Therefore, we set up the top-left corner of the image to be the (0, 0) point, used Photoshop to superimpose our map on top of a satellite photo of the campus from Google Earth Pro, and lined up the two photos perfectly to figure out the latitude/longitude corresponding to the top-left and bottom-right corners of the map. From this, we can do a simple linear interpolation of the user's latitude/longitude to figure out where to draw them on the map.
-
-<table>
-  <tr>
-    <td>
-      <img width="956" height="952" alt="earth_pro" src="https://github.com/user-attachments/assets/995f02c4-3c97-45b6-ac21-d0b7d702955a" />
-    </td>
-    <td>
-     <img width="1919" height="1037" alt="image" src="https://github.com/user-attachments/assets/69291b1e-ac7e-407d-aaaa-cfb52856e45f" />
-    </td>
-  </tr>
-</table>
-
-Now that we have used all these photos and images to produce annotated graphs, we now need to extract the data incoded in the yED graphs and convert it into a code-friendly .TXT file format. Luckliy, this was trivial to accomplish because the .GML file format used by yED follows a very straightforward JSON-isque structure (check the first screenshot below). Therefore, we wrote a simple Python script (check the second screenshot) to read the data from the .GML files and convert it to two .TXT files: one for vertex data and another for edge data (Check the third and fourth screenshots below). You can find this script in "Supporting Files/Floor & Campus Data/extract_floor_data.py".
-
-<table>
-  <tr>
-    <td>
-      <img width="612" height="1042" alt="image" src="https://github.com/user-attachments/assets/0327347a-7be4-4151-8491-349f91d8c44f" />
-    </td>
-    <td>
-      <img width="908" height="945" alt="image" src="https://github.com/user-attachments/assets/5267ca95-ab51-45b1-9b46-0669c45174fe" />
-    </td>
-  </tr>
-  <tr>
-    <td>
-      <img width="666" height="298" alt="image" src="https://github.com/user-attachments/assets/a4dce489-f685-44cf-837b-dc7cfe341506" />
-    </td>
-    <td>
-      <img width="561" height="259" alt="image" src="https://github.com/user-attachments/assets/f4e878ca-002b-4693-8707-080eccd47da9" />
-    </td>
-  </tr>
-</table>
 
 Below are examples of the navigation output shown in the frontend. The first image shows a single-floor navigation route inside SSE. The next two images show a cross-floor route, with the path split across the source floor and the destination floor. The final image shows campus-level navigation with the shortest path highlighted across buildings.
 
