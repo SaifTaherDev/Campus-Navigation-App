@@ -152,12 +152,22 @@ The final image shows campus-level navigation with the shortest path highlighted
 
 Below is the "Find Nearest Bathroom" feature, which highlights the closest restroom to the selected position on the map.
 
-<img width="1631" height="900" alt="bathroom" src="https://github.com/user-attachments/assets/6f8297ad-bd2e-49a3-a6f8-310aeb6556cd" />
+<img width="1631" height="900" alt="Shortest path from current location to nearest restroom is highlighted" src="https://github.com/user-attachments/assets/6f8297ad-bd2e-49a3-a6f8-310aeb6556cd" />
 
 Finally, below you can see screenshots of the (1) Kotlin mobile app that was used for live location tracking, (2) the C++ SSL server that was used to receive the live location data from the Kotlin app, (3) the ngrok gateway that was used to connect the C++ server with the internet so that the Kotlin app could send live location updates over WAN.
 
-<img height="500" alt="WhatsApp Image 2026-05-21 at 03 45 33" src="https://github.com/user-attachments/assets/39cc9c6d-46f8-4871-87ca-0bd12b9d0211" />
-<img width="854" height="214" alt="WhatsApp Image 2026-05-21 at 03 45 23" src="https://github.com/user-attachments/assets/8d60990a-7309-49a9-8d71-e499258c15f8" />
+<table>
+  <tr>
+    <td>
+     <img height="500" alt="Kotlin app asking for permission to track precise live location" src="https://github.com/user-attachments/assets/39cc9c6d-46f8-4871-87ca-0bd12b9d0211" />
+    </td>
+    <td>
+    <img width="600" alt="Kotlin app tracking live location in the notifications tray" src="https://github.com/user-attachments/assets/8d60990a-7309-49a9-8d71-e499258c15f8" />
+    </td>
+  </tr>
+</table>
+
+
 <img width="960" height="487" alt="image" src="https://github.com/user-attachments/assets/cb7959cd-2a44-4bd9-be78-e6a968758a2c" />
 <img width="965" height="487" alt="image" src="https://github.com/user-attachments/assets/a754e7e5-902f-4c18-9e1d-e6194097b875" />
 
